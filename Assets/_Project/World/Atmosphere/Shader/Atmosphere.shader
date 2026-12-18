@@ -9,6 +9,7 @@ Shader "Custom/Atmosphere" //todo credit seb
             "RenderPipeline" = "UniversalPipeline"
         }
 
+
         Pass
         {
             Name "Atmosphere"
@@ -24,6 +25,9 @@ Shader "Custom/Atmosphere" //todo credit seb
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "../../../Utils/Shaders/Math.cginc"
+
+
+
             TEXTURE2D_X(_BlitTexture);
             SAMPLER(sampler_BlitTexture);
 
@@ -35,6 +39,11 @@ Shader "Custom/Atmosphere" //todo credit seb
 
             TEXTURE2D(_BakedStarMap);
             SAMPLER(sampler_BakedStarMap);
+
+            TEXTURE2D(_Ramp);
+            SAMPLER(sampler_ramp);
+
+
 
 
             struct attributes
@@ -211,6 +220,12 @@ Shader "Custom/Atmosphere" //todo credit seb
                 return final_col;
             }
 
+            float4 SampleRamp(float t) 
+            {
+              t = saturate(t);
+              return SAMPLE_TEXTURE2D(_Ramp, sampler_ramp, float2(t, 0.5));
+            }
+
 
             half4 frag(varyings input) : SV_Target
             {
@@ -256,12 +271,56 @@ Shader "Custom/Atmosphere" //todo credit seb
                     //TODO add configurable star brightness, color and background color
                 }
 
+                
 
-                float dst_to_scene = length(sceneWorldPos - ray_origin);
+
+
+                float3 to_scene = sceneWorldPos - ray_origin;
+
+                float dst_to_scene = length(to_scene);
+
+                float3 ray_to_center = planet_center - ray_origin;
+                float dst_to_center = length(ray_to_center);
 
                 float2 atmosphere_hit = ray_sphere(planet_center, atmosphere_radius, ray_origin, ray_dir);
                 float dst_to_atmosphere = atmosphere_hit.x;
                 float dst_through_atmosphere = min(atmosphere_hit.y, dst_to_scene - dst_to_atmosphere);
+
+                bool in_atmosphere = abs(dst_to_center) < atmosphere_radius;
+                if (in_atmosphere || true) {
+                  float dot_to_center = dot(normalize(to_scene), normalize(ray_to_center));
+
+                  float3 c = planet_center;
+                  float3 o = ray_origin;
+                  float3 d = ray_dir;
+                  float R = atmosphere_radius;
+
+                  float3 m = o-c;
+
+                  float b = 2.0 * dot(m,d);
+                  float q = dot(m, m)-dot(R, R);
+                  float a = dot(d, d);
+
+                  float t1 = (-b-sqrt(pow(b, 2)-4*a*q))/(2*a);
+                  float t2 = (-b+sqrt(pow(b, 2)-4*a*q))/(2*a); //TODO: extract to function
+                  float t=0;
+
+                  if (t1 > 0 || t2 > 0) {
+                    if (t1 < 0) t1 = t2;
+                    if (t2 < 0) t2 = t1;
+                    t = min(t1, t2);
+                  }
+
+                  float3 n = ((o+d*t)-c)/R;
+
+                  if (dst_through_atmosphere > 0) {
+                    float atmosphere_factor = max(dst_through_atmosphere, 1.0) / 500.0;
+                  return half4(SampleRamp(dot(normalize(n), normalize(dir_to_sun))) * atmosphere_factor + original_color.rgb * (1.0-atmosphere_factor), 1.0);
+                  } else {
+                      return original_color;
+                    }
+                }
+
 
 
                 if (dst_through_atmosphere > 0)
