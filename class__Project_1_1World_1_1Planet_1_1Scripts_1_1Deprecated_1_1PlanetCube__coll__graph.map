@@ -1,9 +1,7 @@
 <map id="_Project.World.Planet.Scripts.Deprecated.PlanetCube" name="_Project.World.Planet.Scripts.Deprecated.PlanetCube">
-<area shape="rect" id="Node000001" title=" " alt="" coords="20,196,232,236"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,101,129,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,136,117,195,113,197,79,139"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1TerrainFace.html" title=" " alt="" coords="153,93,365,133"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,144,153,198,149,194,222,139"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="230,5,289,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="262,44,262,93,257,93,257,44"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="57,123,269,168"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,51,148,122,143,123,86,56"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1TerrainFace.html" title=" " alt="" coords="153,5,365,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="234,61,183,124,179,120,229,63"/>
 </map>

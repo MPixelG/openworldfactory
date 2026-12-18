@@ -1,7 +1,7 @@
 <map id="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSphericalNoiseSamplingJob.Execute" name="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSphericalNoiseSamplingJob.Execute">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,45,273,100"/>
-<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#aef82546c479456b23856e87bfe908f52" title=" " alt="" coords="321,5,609,60"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,54,307,49,308,55,274,59"/>
-<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html#a1f27e76005b8e85e19a533670ab6d373" title=" " alt="" coords="331,84,599,139"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="274,86,318,91,317,96,273,91"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,273,110"/>
+<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#aef82546c479456b23856e87bfe908f52" title=" " alt="" coords="321,5,608,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,59,308,56,303,58,274,64"/>
+<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html#a1f27e76005b8e85e19a533670ab6d373" title=" " alt="" coords="331,91,598,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,94,318,102,313,102,273,99"/>
 </map>

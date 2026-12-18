@@ -1,7 +1,7 @@
 <map id="_Project.World.Atmosphere.Shader.AtmosphereSettings.GetOrCreateOpticalDepthTexture" name="_Project.World.Atmosphere.Shader.AtmosphereSettings.GetOrCreateOpticalDepthTexture">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,45,249,100"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#aee4e2a7dfc851ab990219fe241c2d591" title=" " alt="" coords="307,5,546,60"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,54,293,48,294,53,250,59"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a3a9148afbda108023506e4ec7da259b1" title=" " alt="" coords="297,84,556,139"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="250,86,284,90,283,96,249,91"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,48,249,110"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#aee4e2a7dfc851ab990219fe241c2d591" title=" " alt="" coords="306,5,544,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,59,293,55,288,56,250,64"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a3a9148afbda108023506e4ec7da259b1" title=" " alt="" coords="297,91,554,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,94,284,101,278,101,249,99"/>
 </map>

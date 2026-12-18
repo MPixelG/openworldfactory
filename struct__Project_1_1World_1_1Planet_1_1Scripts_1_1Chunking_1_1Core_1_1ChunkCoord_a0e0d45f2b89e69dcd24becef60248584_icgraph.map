@@ -1,0 +1,15 @@
+<map id="_Project.World.Planet.Scripts.Chunking.Core.ChunkCoord.ChunkCoord" name="_Project.World.Planet.Scripts.Chunking.Core.ChunkCoord.ChunkCoord">
+<area shape="rect" id="Node000001" title=" " alt="" coords="371,179,653,223"/>
+<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html#a11f747d1ae0a7f7d0ce6ea39eb804e3f" title=" " alt="" coords="41,5,287,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,168,406,115,365,88,322,65,288,52,287,47,324,60,368,83,409,111,478,168"/>
+<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html#afc6fe20da6e0a685c28b117bc4a1e211" title=" " alt="" coords="41,75,287,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="438,173,322,134,279,123,278,117,323,129,443,172"/>
+<area shape="rect" id="Node000004" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html#a0b6e77bb659ec3cbdda319b58c5cca47" title=" " alt="" coords="20,144,308,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="353,186,308,183,307,178,358,185"/>
+<area shape="rect" id="Node000005" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html#a5626b7f160d0cd4d7155dfa0f2efd8cc" title=" " alt="" coords="27,213,301,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="353,218,302,225,301,219,358,216"/>
+<area shape="rect" id="Node000006" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html#a7841ed66c4dce0d5959896cd66dbfa79" title=" " alt="" coords="24,283,304,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="438,230,323,273,279,285,278,280,322,268,443,228"/>
+<area shape="rect" id="Node000007" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html#a11fe2b499e941abfbf313e15c8eaa11f" title="parses the chunk coord from a given string in the format &quot;ChunkCoord(x,y)&quot;" alt="" coords="5,352,323,397"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="478,233,409,291,368,319,324,342,293,354,291,349,322,337,365,314,406,287,473,235"/>
+</map>

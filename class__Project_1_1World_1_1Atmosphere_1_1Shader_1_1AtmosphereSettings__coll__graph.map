@@ -1,7 +1,5 @@
 <map id="_Project.World.Atmosphere.Shader.AtmosphereSettings" name="_Project.World.Atmosphere.Shader.AtmosphereSettings">
-<area shape="rect" id="Node000001" title=" " alt="" coords="27,240,230,280"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,135,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,44,127,239,121,240,74,45"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="159,5,218,31"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,45,136,240,131,239,180,44"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,207,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="42,5,170,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,108,81,104,79,104,51"/>
 </map>

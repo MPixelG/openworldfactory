@@ -1,29 +1,29 @@
 <map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1620,275,1915,329"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="1205,145,1329,171"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1343,167,1415,181,1507,201,1597,227,1708,272,1706,277,1595,233,1506,206,1414,186,1342,172"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html" title=" " alt="" coords="1135,195,1400,249"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1414,243,1620,276,1619,281,1413,248"/>
-<area shape="rect" id="Node000004" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html" title=" " alt="" coords="634,241,895,296"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="909,253,1134,232,1135,237,909,258"/>
-<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html" title=" " alt="" coords="184,182,463,222"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="470,221,634,246,633,252,469,227"/>
-<area shape="rect" id="Node000009" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html" title=" " alt="" coords="632,163,897,217"/>
-<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="476,195,632,191,632,196,476,201"/>
-<area shape="rect" id="Node000010" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html" title="Manages asynchronous octree building with job scheduling." alt="" coords="635,84,894,139"/>
-<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="434,177,635,135,636,140,435,182"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="5,229,135,255"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="148,227,196,219,197,225,149,232"/>
-<area shape="rect" id="Node000007" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html" title=" " alt="" coords="193,259,454,313"/>
-<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="149,253,193,261,192,266,148,258"/>
-<area shape="poly" id="edge15_Node000001_Node000007" title=" " alt="" coords="468,296,632,306,905,312,1178,312,1620,304,1620,310,1178,318,905,317,632,311,468,301"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="468,285,608,282,634,280,634,286,608,287,468,291"/>
-<area shape="rect" id="Node000008" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html" title=" " alt="" coords="635,5,894,60"/>
-<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="908,40,958,51,1008,68,1055,91,1098,121,1108,137,1111,153,1113,168,1122,181,1137,192,1134,197,1118,185,1108,170,1105,154,1103,139,1094,125,1052,95,1006,73,956,57,907,46"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="911,197,1135,211,1134,216,911,202"/>
-<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="908,136,1097,177,1160,192,1159,197,1095,182,907,142"/>
-<area shape="rect" id="Node000011" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html" title="a struct that represents an octree. it contains a list of octree nodes and the min and max bounds of ..." alt="" coords="194,77,453,132"/>
-<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="466,104,635,107,635,112,466,109"/>
-<area shape="rect" id="Node000012" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1FrustumCullingSystem.html" title=" " alt="" coords="1120,372,1415,427"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="1428,390,1512,380,1595,365,1653,348,1706,327,1708,332,1654,353,1597,370,1513,386,1429,395"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1625,275,1918,336"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="1209,166,1332,194"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1348,187,1468,206,1602,236,1702,274,1697,274,1600,241,1467,211,1348,192"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html" title=" " alt="" coords="1138,219,1402,280"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1418,263,1627,289,1622,289,1418,269"/>
+<area shape="rect" id="Node000004" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html" title=" " alt="" coords="635,261,896,323"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="911,286,1099,273,1141,271,1135,272,1100,278,912,291"/>
+<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html" title=" " alt="" coords="183,191,460,236"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="467,236,637,268,632,270,467,242"/>
+<area shape="rect" id="Node000009" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html" title=" " alt="" coords="633,176,898,238"/>
+<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="475,209,635,208,630,210,476,214"/>
+<area shape="rect" id="Node000010" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html" title="Manages asynchronous octree building with job scheduling." alt="" coords="637,91,894,152"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="443,185,484,176,639,146,634,149,485,181,445,190"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,248,134,275"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="147,244,203,235,199,238,150,249"/>
+<area shape="rect" id="Node000007" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html" title=" " alt="" coords="192,285,452,347"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="148,276,194,287,189,289,149,281"/>
+<area shape="poly" id="edge15_Node000001_Node000007" title=" " alt="" coords="468,324,633,332,908,335,1181,331,1627,314,1622,315,1181,336,908,341,633,337,468,329"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="467,317,609,312,638,312,632,313,609,317,468,322"/>
+<area shape="rect" id="Node000008" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html" title=" " alt="" coords="636,5,895,67"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="910,34,961,42,1012,56,1060,79,1102,110,1111,122,1115,135,1115,158,1114,182,1118,193,1126,204,1141,219,1136,218,1122,207,1113,195,1109,182,1109,158,1110,135,1106,125,1098,114,1057,83,1010,61,960,47,910,39"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="913,217,1140,238,1135,239,913,222"/>
+<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="910,138,1005,158,1101,188,1125,203,1158,218,1152,218,1122,208,1099,193,1004,163,910,143"/>
+<area shape="rect" id="Node000011" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html" title="a struct that represents an octree. it contains a list of octree nodes and the min and max bounds of ..." alt="" coords="193,61,450,123"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="465,99,639,112,634,114,466,104"/>
+<area shape="rect" id="Node000012" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1FrustumCullingSystem.html" title=" " alt="" coords="1124,397,1417,459"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="1432,428,1517,420,1600,401,1635,388,1669,371,1726,338,1731,336,1671,376,1637,393,1602,406,1518,425,1433,433"/>
 </map>

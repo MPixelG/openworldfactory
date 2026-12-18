@@ -1,0 +1,5 @@
+var class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase =
+[
+    [ "GetMaterial", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html#a3620d2a84488318cf147a923333fba07", null ],
+    [ "materials", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html#a8117d38e72e29ee9a8bbb9b62f43a472", null ]
+];
