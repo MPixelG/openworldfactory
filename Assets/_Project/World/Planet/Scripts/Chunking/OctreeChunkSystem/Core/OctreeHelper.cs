@@ -5,7 +5,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 {
     public static class OctreeHelper
     {
-        public static OctreeNode? GetNodeAtPosition(this Octree octree, ulong mortonCode)
+        public static OctreeNode? GetNodeAtPosition(this Octree octree, Morton128 mortonCode)
         {
             bool containsValue =
                 octree.IndexLookup.TryGetValue(mortonCode,
@@ -16,8 +16,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
             return octree.Nodes[nodeIndex]; // get the node at the given morton code by using the index lookup to find its position in the node list
         }
 
-        public static Bounds GetBounds(this Octree octree, ulong mortonCode)
-        {
+        public static Bounds GetBounds(this Octree octree, Morton128 mortonCode)
+        { 
             byte depth = mortonCode.GetDepth();
 
             int nodeSize = 1 << (octree.MaxDepth - depth);

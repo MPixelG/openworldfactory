@@ -3,15 +3,15 @@ using UnityEngine;
 
 namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity
 {
-    public class PlanetSettings : MonoBehaviour
-    {
-        public PlanetConfig config;
-        
-        public event Action<PlanetConfig> OnSettingsChanged;
+  public class PlanetSettings : MonoBehaviour
+  {
+    public PlanetConfig config;
 
-        private void OnValidate()
-        {
-            OnSettingsChanged?.Invoke(config);
-        }
+    public event Action<PlanetConfig> OnSettingsChanged;
+
+    private void OnValidate()
+    {
+      OnSettingsChanged?.Invoke(config);
     }
+  }
 }

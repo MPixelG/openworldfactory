@@ -17,13 +17,13 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     private Octree _tree;
     private readonly ParallelBurstSamplerSettings _settings;
 
-    private readonly Queue<NativeList<ulong>> _pendingNodes;
+    private readonly Queue<NativeList<Morton128>> _pendingNodes;
 
 
     public OctreeBuilder(int3 min, int3 max, byte maxDepth, ParallelBurstSamplerSettings settings)
     {
       _settings = settings;
-      _pendingNodes = new Queue<NativeList<ulong>>();
+      _pendingNodes = new Queue<NativeList<Morton128>>();
 
       _tree = new Octree
       {
@@ -31,16 +31,17 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
         Max = max,
         MaxDepth = maxDepth,
         Nodes = new NativeList<OctreeNode>(Allocator.Persistent),
-        IndexLookup = new NativeHashMap<ulong, int>(1024, Allocator.Persistent)
+        IndexLookup = new NativeHashMap<Morton128, int>(1024, Allocator.Persistent)
       };
     }
 
     public void Build()
     {
-      BuildNode(new int3(0, 0, 0).EncodeToMorton(0), new MinMaxValue() { Min = float.NegativeInfinity, Max = float.PositiveInfinity }, _tree.MaxDepth);
+      //FIXME: always uses lod 0
+      BuildNode(new int3(0, 0, 0).EncodeToMorton(0, 0), new MinMaxValue() { Min = float.NegativeInfinity, Max = float.PositiveInfinity }, _tree.MaxDepth);
     }
 
-    private void BuildNode(ulong mortonCode, MinMaxValue minMaxValue, byte maxDepth)
+    private void BuildNode(Morton128 mortonCode, MinMaxValue minMaxValue, byte maxDepth)
     {
       byte depth = mortonCode.GetDepth();
 
@@ -65,18 +66,21 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 
       for (int i = 0; i < 8; i++)
       {
-        Enqueue(mortonCode.AppendChild((byte)i));
+        Enqueue(mortonCode.AppendChild((byte)i, 0)); //FIXME: always uses lod 0
       }
     }
 
     private const int MaxJobBatchSize = 26214400;
-    private void Enqueue(ulong morton)
+    private void Enqueue(Morton128 morton)
     {
-      NativeList<ulong>? currentBatch = _pendingNodes.Count == 0 ? null : _pendingNodes.Last();
+      NativeList<Morton128>? currentBatch = _pendingNodes.Count == 0 ? null : _pendingNodes.Last();
       if (currentBatch == null || currentBatch.Value.Length >= MaxJobBatchSize)
       {
-        NativeList<ulong> newBatch = new NativeList<ulong>(Allocator.Persistent);
-        newBatch.Add(morton);
+        NativeList<Morton128> newBatch = new(Allocator.Persistent)
+        {
+            morton
+        };
+
         _pendingNodes.Enqueue(newBatch);
       }
       else currentBatch.Value.Add(morton);
@@ -179,7 +183,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 
       while (_pendingNodes.Count > 0)
       {
-        NativeList<ulong> nodeList = _pendingNodes.Dequeue();
+        NativeList<Morton128> nodeList = _pendingNodes.Dequeue();
         nodeList.Dispose();
       }
     }
@@ -188,7 +192,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     {
       public JobHandle Handle;
       public NativeArray<MinMaxValue> MinMaxValues;
-      public NativeList<ulong> Mortons;
+      public NativeList<Morton128> Mortons;
 
       public void Dispose()
       {

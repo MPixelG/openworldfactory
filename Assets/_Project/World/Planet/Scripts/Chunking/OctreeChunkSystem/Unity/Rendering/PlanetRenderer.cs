@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data;
-using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity;
 using _Project.World.Planet.Scripts.MarchingCubes.Materials;
 using _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
+namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering
 {
   public class PlanetRenderer : MonoBehaviour
   {
@@ -26,7 +25,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
     private MaterialDatabase _materialDatabase;
 
 
-    private readonly Dictionary<ulong, Mesh> _chunkMeshes = new();
+    private readonly Dictionary<Morton128, Mesh> _chunkMeshes = new();
 
 
     public void SetPlanetManager(PlanetManager planetManager)
@@ -43,7 +42,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
     }
 
 
-    private void OnChunkChange(ChunkChange change)
+    private void OnChunkChange(ChunkChange change) //TODO: remove old chunk first to prevent memory leaks
     {
       switch (change.ChangeType)
       {
@@ -75,7 +74,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
     private void OnEnable()
     {
       _frustumCullingSystem = new FrustumCullingSystem();
-      _chunkMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
     }
 
     private void Update()
@@ -91,8 +89,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
       if (drawMesh) DrawChunks();
     }
 
-    private Material _chunkMaterial;
-
 
     private void DrawChunks()
     {
@@ -104,7 +100,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
 
       int drawCalls = 0;
 
-      foreach (ulong chunkMeshesCoord in _chunkMeshes.Keys)
+      foreach (var (chunkMeshesCoord, mesh) in _chunkMeshes)
       {
         byte depth = chunkMeshesCoord.GetDepth();
         if (depth < minDrawDepth || depth > maxDrawDepth) continue;
@@ -115,7 +111,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
         float3 localPos = chunkMeshesCoord.DecodeToCoord();
         float3 worldPos = min + localPos * nodeSize;
 
-        Mesh mesh = _chunkMeshes[chunkMeshesCoord];
         if (mesh.vertexCount == 0) continue;
 
         float3 size = max - min;
@@ -129,9 +124,14 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
           {
             continue;
           }
+          Bounds chunkBounds = new(
+              (Vector3)(worldPos + nodeSize * 0.5f),
+              (Vector3)nodeSize
+          );
+
           var renderParams = new RenderParams(material)
           {
-            worldBounds = new Bounds(min + size * 0.5f, size)
+            worldBounds = chunkBounds
           };
 
           Graphics.RenderMesh(
@@ -158,7 +158,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering
 
       int maxOctreeSize = 1 << maxDepth;
 
-      foreach (ulong chunkMeshesCoord in _chunkMeshes.Keys)
+      foreach (Morton128 chunkMeshesCoord in _chunkMeshes.Keys)
       {
         byte depth = chunkMeshesCoord.GetDepth();
         if (depth < minDrawDepth || depth > maxDrawDepth) continue;
