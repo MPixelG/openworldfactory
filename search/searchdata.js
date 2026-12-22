@@ -6,10 +6,10 @@ var indexSectionsWithContent =
   3: "abcdfhmnopstuvw",
   4: "abcdefghilmnopqrstuv",
   5: "_abcdefghiklmnoprstvw",
-  6: "bdr",
+  6: "bd",
   7: "cnostv",
   8: "acdefglmqrstuw",
-  9: "finoptv",
+  9: "filnoptv",
   10: "co"
 };
 

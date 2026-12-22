@@ -126,8 +126,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:ad150bd1e935921d886708b04cb80d88f" id="r_ad150bd1e935921d886708b04cb80d88f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad150bd1e935921d886708b04cb80d88f">BuildNode</a> (ulong mortonCode, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue.html">MinMaxValue</a> minMaxValue, byte maxDepth)</td></tr>
-<tr class="memitem:ac7ed4b52e0ad29325ca4f68d76213b5e" id="r_ac7ed4b52e0ad29325ca4f68d76213b5e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7ed4b52e0ad29325ca4f68d76213b5e">Enqueue</a> (ulong morton)</td></tr>
+<tr class="memitem:a397a0e8aeed118ccefa3cf1944563f5d" id="r_a397a0e8aeed118ccefa3cf1944563f5d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a397a0e8aeed118ccefa3cf1944563f5d">BuildNode</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue.html">MinMaxValue</a> minMaxValue, byte maxDepth)</td></tr>
+<tr class="memitem:a834c1ff273296d9329db9da38b559459" id="r_a834c1ff273296d9329db9da38b559459"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a834c1ff273296d9329db9da38b559459">Enqueue</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> morton)</td></tr>
 <tr class="memitem:ad4183cc81cf7c99542cef618480b415e" id="r_ad4183cc81cf7c99542cef618480b415e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4183cc81cf7c99542cef618480b415e">StartNewJobs</a> ()</td></tr>
 <tr class="memitem:a76e6599e2ad3a672e06550aed6421e4b" id="r_a76e6599e2ad3a672e06550aed6421e4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76e6599e2ad3a672e06550aed6421e4b">CompleteCompletedNodePresets</a> ()</td></tr>
 <tr class="memitem:abd929932781a40f1ab81aad889ce7ce0" id="r_abd929932781a40f1ab81aad889ce7ce0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd929932781a40f1ab81aad889ce7ce0">AddNode</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html">OctreeNode</a> node)</td></tr>
@@ -136,7 +136,7 @@ Private Member Functions</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a24bbb672c3823826eedec4288a94dc10" id="r_a24bbb672c3823826eedec4288a94dc10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html">Octree</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24bbb672c3823826eedec4288a94dc10">_tree</a></td></tr>
 <tr class="memitem:adfc4a99c5a69471b4474d531be1e4322" id="r_adfc4a99c5a69471b4474d531be1e4322"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html">ParallelBurstSamplerSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfc4a99c5a69471b4474d531be1e4322">_settings</a></td></tr>
-<tr class="memitem:ac6f4377e4ef8ed0c13d69db2a7ec5d32" id="r_ac6f4377e4ef8ed0c13d69db2a7ec5d32"><td class="memItemLeft" align="right" valign="top">readonly Queue&lt; NativeList&lt; ulong &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6f4377e4ef8ed0c13d69db2a7ec5d32">_pendingNodes</a></td></tr>
+<tr class="memitem:a3e5f05e955297553a1e0ca7862c4b722" id="r_a3e5f05e955297553a1e0ca7862c4b722"><td class="memItemLeft" align="right" valign="top">readonly Queue&lt; NativeList&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e5f05e955297553a1e0ca7862c4b722">_pendingNodes</a></td></tr>
 <tr class="memitem:a774370a8025a0011547db7cc33a1e575" id="r_a774370a8025a0011547db7cc33a1e575"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_1_1RunningJob.html">RunningJob</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a774370a8025a0011547db7cc33a1e575">_runningJobs</a> = new()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
@@ -190,7 +190,7 @@ Static Private Attributes</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00023">23</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   24</span>    {</div>
 <div class="line"><span class="lineno">   25</span>      _settings = settings;</div>
-<div class="line"><span class="lineno">   26</span>      _pendingNodes = <span class="keyword">new</span> Queue&lt;NativeList&lt;ulong&gt;&gt;();</div>
+<div class="line"><span class="lineno">   26</span>      _pendingNodes = <span class="keyword">new</span> Queue&lt;NativeList&lt;Morton128&gt;&gt;();</div>
 <div class="line"><span class="lineno">   27</span> </div>
 <div class="line"><span class="lineno">   28</span>      _tree = <span class="keyword">new</span> Octree</div>
 <div class="line"><span class="lineno">   29</span>      {</div>
@@ -198,7 +198,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   31</span>        Max = max,</div>
 <div class="line"><span class="lineno">   32</span>        MaxDepth = maxDepth,</div>
 <div class="line"><span class="lineno">   33</span>        Nodes = <span class="keyword">new</span> NativeList&lt;OctreeNode&gt;(Allocator.Persistent),</div>
-<div class="line"><span class="lineno">   34</span>        IndexLookup = <span class="keyword">new</span> NativeHashMap&lt;ulong, int&gt;(1024, Allocator.Persistent)</div>
+<div class="line"><span class="lineno">   34</span>        IndexLookup = <span class="keyword">new</span> NativeHashMap&lt;Morton128, int&gt;(1024, Allocator.Persistent)</div>
 <div class="line"><span class="lineno">   35</span>      };</div>
 <div class="line"><span class="lineno">   36</span>    }</div>
 </div><!-- fragment -->
@@ -230,16 +230,16 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00166">166</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  167</span>    {</div>
-<div class="line"><span class="lineno">  168</span>      <span class="keywordtype">int</span> index = _tree.Nodes.Length;</div>
-<div class="line"><span class="lineno">  169</span>      _tree.Nodes.Add(node);</div>
-<div class="line"><span class="lineno">  170</span>      _tree.IndexLookup[node.MortonCode] = index;</div>
-<div class="line"><span class="lineno">  171</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00170">170</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  171</span>    {</div>
+<div class="line"><span class="lineno">  172</span>      <span class="keywordtype">int</span> index = _tree.Nodes.Length;</div>
+<div class="line"><span class="lineno">  173</span>      _tree.Nodes.Add(node);</div>
+<div class="line"><span class="lineno">  174</span>      _tree.IndexLookup[node.MortonCode] = index;</div>
+<div class="line"><span class="lineno">  175</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeNode_8cs_source.html#l00015">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.MortonCode</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00043">BuildNode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00044">BuildNode()</a>.</p>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
@@ -247,7 +247,7 @@ Static Private Attributes</h2></td></tr>
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abd929932781a40f1ab81aad889ce7ce0_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abd929932781a40f1ab81aad889ce7ce0_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abd929932781a40f1ab81aad889ce7ce0_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abd929932781a40f1ab81aad889ce7ce0_icgraph">
 <area shape="rect" title=" " alt="" coords="993,48,1251,110"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ad150bd1e935921d886708b04cb80d88f" title=" " alt="" coords="688,48,945,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a397a0e8aeed118ccefa3cf1944563f5d" title=" " alt="" coords="688,48,945,110"/>
 <area shape="poly" title=" " alt="" coords="975,79,946,81,946,76,980,79"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abb4ca11563744de7cfe452dcbe99cc01" title=" " alt="" coords="347,5,604,67"/>
 <area shape="poly" title=" " alt="" coords="670,61,604,55,604,50,676,61"/>
@@ -285,10 +285,11 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00038">38</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   39</span>    {</div>
-<div class="line"><span class="lineno">   40</span>      BuildNode(<span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0), <span class="keyword">new</span> MinMaxValue() { Min = <span class="keywordtype">float</span>.NegativeInfinity, Max = float.PositiveInfinity }, _tree.MaxDepth);</div>
-<div class="line"><span class="lineno">   41</span>    }</div>
+<div class="line"><span class="lineno">   40</span>      <span class="comment">//FIXME: always uses lod 0</span></div>
+<div class="line"><span class="lineno">   41</span>      BuildNode(<span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0, 0), <span class="keyword">new</span> MinMaxValue() { Min = <span class="keywordtype">float</span>.NegativeInfinity, Max = float.PositiveInfinity }, _tree.MaxDepth);</div>
+<div class="line"><span class="lineno">   42</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00043">BuildNode()</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00044">BuildNode()</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
@@ -296,19 +297,19 @@ Static Private Attributes</h2></td></tr>
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abb4ca11563744de7cfe452dcbe99cc01_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abb4ca11563744de7cfe452dcbe99cc01_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abb4ca11563744de7cfe452dcbe99cc01_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_abb4ca11563744de7cfe452dcbe99cc01_cgraph">
 <area shape="rect" title=" " alt="" coords="5,48,263,110"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ad150bd1e935921d886708b04cb80d88f" title=" " alt="" coords="311,48,568,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a397a0e8aeed118ccefa3cf1944563f5d" title=" " alt="" coords="311,48,568,110"/>
 <area shape="poly" title=" " alt="" coords="263,76,297,78,292,79,264,81"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abd929932781a40f1ab81aad889ce7ce0" title=" " alt="" coords="616,5,873,67"/>
 <area shape="poly" title=" " alt="" coords="568,58,603,56,598,57,569,63"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ac7ed4b52e0ad29325ca4f68d76213b5e" title=" " alt="" coords="616,91,873,152"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a834c1ff273296d9329db9da38b559459" title=" " alt="" coords="616,91,873,152"/>
 <area shape="poly" title=" " alt="" coords="569,94,603,101,598,101,568,100"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="ad150bd1e935921d886708b04cb80d88f" name="ad150bd1e935921d886708b04cb80d88f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad150bd1e935921d886708b04cb80d88f">&#9670;&#160;</a></span>BuildNode()</h2>
+<a id="a397a0e8aeed118ccefa3cf1944563f5d" name="a397a0e8aeed118ccefa3cf1944563f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a397a0e8aeed118ccefa3cf1944563f5d">&#9670;&#160;</a></span>BuildNode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -319,7 +320,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.BuildNode </td>
           <td>(</td>
-          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>mortonCode</em></span>, </td>
+          <td class="paramtype"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a></td>          <td class="paramname"><span class="paramname"><em>mortonCode</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -339,49 +340,49 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00043">43</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   44</span>    {</div>
-<div class="line"><span class="lineno">   45</span>      <span class="keywordtype">byte</span> depth = mortonCode.GetDepth();</div>
-<div class="line"><span class="lineno">   46</span> </div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00044">44</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span>    {</div>
+<div class="line"><span class="lineno">   46</span>      <span class="keywordtype">byte</span> depth = mortonCode.GetDepth();</div>
 <div class="line"><span class="lineno">   47</span> </div>
-<div class="line"><span class="lineno">   48</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a> state = minMaxValue.Max &lt; BurstMeshGenerator.IsoLevel</div>
-<div class="line"><span class="lineno">   49</span>          ? OctreeNodeState.Full</div>
-<div class="line"><span class="lineno">   50</span>          : minMaxValue.Min &gt; BurstMeshGenerator.IsoLevel</div>
-<div class="line"><span class="lineno">   51</span>              ? OctreeNodeState.Empty</div>
-<div class="line"><span class="lineno">   52</span>              : <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>.Mixed;</div>
-<div class="line"><span class="lineno">   53</span> </div>
-<div class="line"><span class="lineno">   54</span>      <span class="keywordtype">bool</span> isValidNode = depth &lt;= maxDepth &amp;&amp; state == <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>.Mixed;</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>      OctreeNode node = <span class="keyword">new</span> OctreeNode</div>
-<div class="line"><span class="lineno">   57</span>      {</div>
-<div class="line"><span class="lineno">   58</span>        MortonCode = mortonCode,</div>
-<div class="line"><span class="lineno">   59</span>        State = state,</div>
-<div class="line"><span class="lineno">   60</span>        ChildMask = isValidNode ? (byte)0xFF : (byte)0</div>
-<div class="line"><span class="lineno">   61</span>      };</div>
-<div class="line"><span class="lineno">   62</span> </div>
-<div class="line"><span class="lineno">   63</span>      AddNode(node);</div>
-<div class="line"><span class="lineno">   64</span>      <span class="keywordflow">if</span> (!isValidNode) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   65</span> </div>
-<div class="line"><span class="lineno">   66</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 8; i++)</div>
-<div class="line"><span class="lineno">   67</span>      {</div>
-<div class="line"><span class="lineno">   68</span>        Enqueue(mortonCode.AppendChild((<span class="keywordtype">byte</span>)i));</div>
-<div class="line"><span class="lineno">   69</span>      }</div>
-<div class="line"><span class="lineno">   70</span>    }</div>
+<div class="line"><span class="lineno">   48</span> </div>
+<div class="line"><span class="lineno">   49</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a> state = minMaxValue.Max &lt; BurstMeshGenerator.IsoLevel</div>
+<div class="line"><span class="lineno">   50</span>          ? OctreeNodeState.Full</div>
+<div class="line"><span class="lineno">   51</span>          : minMaxValue.Min &gt; BurstMeshGenerator.IsoLevel</div>
+<div class="line"><span class="lineno">   52</span>              ? OctreeNodeState.Empty</div>
+<div class="line"><span class="lineno">   53</span>              : <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>.Mixed;</div>
+<div class="line"><span class="lineno">   54</span> </div>
+<div class="line"><span class="lineno">   55</span>      <span class="keywordtype">bool</span> isValidNode = depth &lt;= maxDepth &amp;&amp; state == <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>.Mixed;</div>
+<div class="line"><span class="lineno">   56</span> </div>
+<div class="line"><span class="lineno">   57</span>      OctreeNode node = <span class="keyword">new</span> OctreeNode</div>
+<div class="line"><span class="lineno">   58</span>      {</div>
+<div class="line"><span class="lineno">   59</span>        MortonCode = mortonCode,</div>
+<div class="line"><span class="lineno">   60</span>        State = state,</div>
+<div class="line"><span class="lineno">   61</span>        ChildMask = isValidNode ? (byte)0xFF : (byte)0</div>
+<div class="line"><span class="lineno">   62</span>      };</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>      AddNode(node);</div>
+<div class="line"><span class="lineno">   65</span>      <span class="keywordflow">if</span> (!isValidNode) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   66</span> </div>
+<div class="line"><span class="lineno">   67</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 8; i++)</div>
+<div class="line"><span class="lineno">   68</span>      {</div>
+<div class="line"><span class="lineno">   69</span>        Enqueue(mortonCode.AppendChild((<span class="keywordtype">byte</span>)i, 0)); <span class="comment">//FIXME: always uses lod 0</span></div>
+<div class="line"><span class="lineno">   70</span>      }</div>
+<div class="line"><span class="lineno">   71</span>    }</div>
 <div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_html_ac78846f4b47a61aebfd3cfea48b7de4b"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNodeState</a></div><div class="ttdeci">OctreeNodeState</div><div class="ttdef"><b>Definition</b> <a href="OctreeNode_8cs_source.html#l00046">OctreeNode.cs:47</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00166">AddNode()</a>, <a class="el" href="OctreeNode_8cs_source.html#l00049">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Empty</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00073">Enqueue()</a>, and <a class="el" href="OctreeNode_8cs_source.html#l00050">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Full</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00170">AddNode()</a>, <a class="el" href="OctreeNode_8cs_source.html#l00049">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Empty</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00074">Enqueue()</a>, and <a class="el" href="OctreeNode_8cs_source.html#l00050">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Full</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00038">Build()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00141">CompleteCompletedNodePresets()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00038">Build()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00145">CompleteCompletedNodePresets()</a>.</p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_cgraph">
+<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_cgraph">
 <area shape="rect" title=" " alt="" coords="5,48,263,110"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abd929932781a40f1ab81aad889ce7ce0" title=" " alt="" coords="311,5,568,67"/>
 <area shape="poly" title=" " alt="" coords="263,58,298,56,293,57,264,63"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ac7ed4b52e0ad29325ca4f68d76213b5e" title=" " alt="" coords="311,91,568,152"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a834c1ff273296d9329db9da38b559459" title=" " alt="" coords="311,91,568,152"/>
 <area shape="poly" title=" " alt="" coords="263,94,298,101,292,102,263,100"/>
 </map>
 </div>
@@ -389,8 +390,8 @@ Static Private Attributes</h2></td></tr>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-4-content" class="dyncontent" style="display:none;">
-<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_icgraph" loading="lazy" alt=""/></div>
-<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ad150bd1e935921d886708b04cb80d88f_icgraph">
+<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a397a0e8aeed118ccefa3cf1944563f5d_icgraph">
 <area shape="rect" title=" " alt="" coords="688,48,945,110"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abb4ca11563744de7cfe452dcbe99cc01" title=" " alt="" coords="347,5,604,67"/>
 <area shape="poly" title=" " alt="" coords="670,61,604,55,604,50,676,61"/>
@@ -426,34 +427,34 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00141">141</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  142</span>    {</div>
-<div class="line"><span class="lineno">  143</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = _runningJobs.Count - 1; i &gt;= 0; i--)</div>
-<div class="line"><span class="lineno">  144</span>      {</div>
-<div class="line"><span class="lineno">  145</span>        var job = _runningJobs[i];</div>
-<div class="line"><span class="lineno">  146</span> </div>
-<div class="line"><span class="lineno">  147</span>        <span class="keywordflow">if</span> (!job.Handle.IsCompleted)</div>
-<div class="line"><span class="lineno">  148</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  149</span> </div>
-<div class="line"><span class="lineno">  150</span>        job.Handle.Complete();</div>
-<div class="line"><span class="lineno">  151</span> </div>
-<div class="line"><span class="lineno">  152</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = job.MinMaxValues.Length - 1; j &gt;= 0; --j)</div>
-<div class="line"><span class="lineno">  153</span>        {</div>
-<div class="line"><span class="lineno">  154</span>          BuildNode(job.Mortons[j],</div>
-<div class="line"><span class="lineno">  155</span>              job.MinMaxValues[j],</div>
-<div class="line"><span class="lineno">  156</span>              _tree.MaxDepth);</div>
-<div class="line"><span class="lineno">  157</span>        }</div>
-<div class="line"><span class="lineno">  158</span> </div>
-<div class="line"><span class="lineno">  159</span>        job.MinMaxValues.Dispose();</div>
-<div class="line"><span class="lineno">  160</span>        job.Mortons.Dispose();</div>
-<div class="line"><span class="lineno">  161</span> </div>
-<div class="line"><span class="lineno">  162</span>        _runningJobs.RemoveAt(i);</div>
-<div class="line"><span class="lineno">  163</span>      }</div>
-<div class="line"><span class="lineno">  164</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00145">145</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  146</span>    {</div>
+<div class="line"><span class="lineno">  147</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = _runningJobs.Count - 1; i &gt;= 0; i--)</div>
+<div class="line"><span class="lineno">  148</span>      {</div>
+<div class="line"><span class="lineno">  149</span>        var job = _runningJobs[i];</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>        <span class="keywordflow">if</span> (!job.Handle.IsCompleted)</div>
+<div class="line"><span class="lineno">  152</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>        job.Handle.Complete();</div>
+<div class="line"><span class="lineno">  155</span> </div>
+<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = job.MinMaxValues.Length - 1; j &gt;= 0; --j)</div>
+<div class="line"><span class="lineno">  157</span>        {</div>
+<div class="line"><span class="lineno">  158</span>          BuildNode(job.Mortons[j],</div>
+<div class="line"><span class="lineno">  159</span>              job.MinMaxValues[j],</div>
+<div class="line"><span class="lineno">  160</span>              _tree.MaxDepth);</div>
+<div class="line"><span class="lineno">  161</span>        }</div>
+<div class="line"><span class="lineno">  162</span> </div>
+<div class="line"><span class="lineno">  163</span>        job.MinMaxValues.Dispose();</div>
+<div class="line"><span class="lineno">  164</span>        job.Mortons.Dispose();</div>
+<div class="line"><span class="lineno">  165</span> </div>
+<div class="line"><span class="lineno">  166</span>        _runningJobs.RemoveAt(i);</div>
+<div class="line"><span class="lineno">  167</span>      }</div>
+<div class="line"><span class="lineno">  168</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00086">_runningJobs</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00043">BuildNode()</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00090">_runningJobs</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00044">BuildNode()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00088">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00092">Update()</a>.</p>
 <div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
@@ -461,11 +462,11 @@ Static Private Attributes</h2></td></tr>
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a76e6599e2ad3a672e06550aed6421e4b_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a76e6599e2ad3a672e06550aed6421e4b_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a76e6599e2ad3a672e06550aed6421e4b_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a76e6599e2ad3a672e06550aed6421e4b_cgraph">
 <area shape="rect" title=" " alt="" coords="5,48,335,110"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ad150bd1e935921d886708b04cb80d88f" title=" " alt="" coords="383,48,640,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a397a0e8aeed118ccefa3cf1944563f5d" title=" " alt="" coords="383,48,640,110"/>
 <area shape="poly" title=" " alt="" coords="335,76,370,79,364,79,335,81"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abd929932781a40f1ab81aad889ce7ce0" title=" " alt="" coords="688,5,945,67"/>
 <area shape="poly" title=" " alt="" coords="640,58,675,56,670,57,641,63"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ac7ed4b52e0ad29325ca4f68d76213b5e" title=" " alt="" coords="688,91,945,152"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a834c1ff273296d9329db9da38b559459" title=" " alt="" coords="688,91,945,152"/>
 <area shape="poly" title=" " alt="" coords="641,94,675,101,670,101,640,100"/>
 </map>
 </div>
@@ -506,26 +507,26 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00173">173</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  174</span>    {</div>
-<div class="line"><span class="lineno">  175</span>      <span class="keywordflow">foreach</span> (var job <span class="keywordflow">in</span> _runningJobs)</div>
-<div class="line"><span class="lineno">  176</span>      {</div>
-<div class="line"><span class="lineno">  177</span>        job.Dispose();</div>
-<div class="line"><span class="lineno">  178</span>      }</div>
-<div class="line"><span class="lineno">  179</span> </div>
-<div class="line"><span class="lineno">  180</span>      <span class="keywordflow">while</span> (_pendingNodes.Count &gt; 0)</div>
-<div class="line"><span class="lineno">  181</span>      {</div>
-<div class="line"><span class="lineno">  182</span>        NativeList&lt;ulong&gt; nodeList = _pendingNodes.Dequeue();</div>
-<div class="line"><span class="lineno">  183</span>        nodeList.Dispose();</div>
-<div class="line"><span class="lineno">  184</span>      }</div>
-<div class="line"><span class="lineno">  185</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00177">177</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  178</span>    {</div>
+<div class="line"><span class="lineno">  179</span>      <span class="keywordflow">foreach</span> (var job <span class="keywordflow">in</span> _runningJobs)</div>
+<div class="line"><span class="lineno">  180</span>      {</div>
+<div class="line"><span class="lineno">  181</span>        job.Dispose();</div>
+<div class="line"><span class="lineno">  182</span>      }</div>
+<div class="line"><span class="lineno">  183</span> </div>
+<div class="line"><span class="lineno">  184</span>      <span class="keywordflow">while</span> (_pendingNodes.Count &gt; 0)</div>
+<div class="line"><span class="lineno">  185</span>      {</div>
+<div class="line"><span class="lineno">  186</span>        NativeList&lt;Morton128&gt; nodeList = _pendingNodes.Dequeue();</div>
+<div class="line"><span class="lineno">  187</span>        nodeList.Dispose();</div>
+<div class="line"><span class="lineno">  188</span>      }</div>
+<div class="line"><span class="lineno">  189</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00020">_pendingNodes</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00086">_runningJobs</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00020">_pendingNodes</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00090">_runningJobs</a>.</p>
 
 </div>
 </div>
-<a id="ac7ed4b52e0ad29325ca4f68d76213b5e" name="ac7ed4b52e0ad29325ca4f68d76213b5e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac7ed4b52e0ad29325ca4f68d76213b5e">&#9670;&#160;</a></span>Enqueue()</h2>
+<a id="a834c1ff273296d9329db9da38b559459" name="a834c1ff273296d9329db9da38b559459"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a834c1ff273296d9329db9da38b559459">&#9670;&#160;</a></span>Enqueue()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -536,7 +537,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.Enqueue </td>
           <td>(</td>
-          <td class="paramtype">ulong</td>          <td class="paramname"><span class="paramname"><em>morton</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a></td>          <td class="paramname"><span class="paramname"><em>morton</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -547,29 +548,32 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00073">73</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   74</span>    {</div>
-<div class="line"><span class="lineno">   75</span>      NativeList&lt;ulong&gt;? currentBatch = _pendingNodes.Count == 0 ? null : _pendingNodes.Last();</div>
-<div class="line"><span class="lineno">   76</span>      <span class="keywordflow">if</span> (currentBatch == <span class="keyword">null</span> || currentBatch.Value.Length &gt;= MaxJobBatchSize)</div>
-<div class="line"><span class="lineno">   77</span>      {</div>
-<div class="line"><span class="lineno">   78</span>        NativeList&lt;ulong&gt; newBatch = <span class="keyword">new</span> NativeList&lt;ulong&gt;(Allocator.Persistent);</div>
-<div class="line"><span class="lineno">   79</span>        newBatch.Add(morton);</div>
-<div class="line"><span class="lineno">   80</span>        _pendingNodes.Enqueue(newBatch);</div>
-<div class="line"><span class="lineno">   81</span>      }</div>
-<div class="line"><span class="lineno">   82</span>      <span class="keywordflow">else</span> currentBatch.Value.Add(morton);</div>
-<div class="line"><span class="lineno">   83</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00074">74</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   75</span>    {</div>
+<div class="line"><span class="lineno">   76</span>      NativeList&lt;Morton128&gt;? currentBatch = _pendingNodes.Count == 0 ? null : _pendingNodes.Last();</div>
+<div class="line"><span class="lineno">   77</span>      <span class="keywordflow">if</span> (currentBatch == <span class="keyword">null</span> || currentBatch.Value.Length &gt;= MaxJobBatchSize)</div>
+<div class="line"><span class="lineno">   78</span>      {</div>
+<div class="line"><span class="lineno">   79</span>        NativeList&lt;Morton128&gt; newBatch = <span class="keyword">new</span>(Allocator.Persistent)</div>
+<div class="line"><span class="lineno">   80</span>        {</div>
+<div class="line"><span class="lineno">   81</span>            morton</div>
+<div class="line"><span class="lineno">   82</span>        };</div>
+<div class="line"><span class="lineno">   83</span> </div>
+<div class="line"><span class="lineno">   84</span>        _pendingNodes.Enqueue(newBatch);</div>
+<div class="line"><span class="lineno">   85</span>      }</div>
+<div class="line"><span class="lineno">   86</span>      <span class="keywordflow">else</span> currentBatch.Value.Add(morton);</div>
+<div class="line"><span class="lineno">   87</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00020">_pendingNodes</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00072">MaxJobBatchSize</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00020">_pendingNodes</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00073">MaxJobBatchSize</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00043">BuildNode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00044">BuildNode()</a>.</p>
 <div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-7-content" class="dyncontent" style="display:none;">
-<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ac7ed4b52e0ad29325ca4f68d76213b5e_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ac7ed4b52e0ad29325ca4f68d76213b5e_icgraph" loading="lazy" alt=""/></div>
-<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ac7ed4b52e0ad29325ca4f68d76213b5e_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_ac7ed4b52e0ad29325ca4f68d76213b5e_icgraph">
+<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a834c1ff273296d9329db9da38b559459_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a834c1ff273296d9329db9da38b559459_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a834c1ff273296d9329db9da38b559459_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_a834c1ff273296d9329db9da38b559459_icgraph">
 <area shape="rect" title=" " alt="" coords="993,48,1251,110"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ad150bd1e935921d886708b04cb80d88f" title=" " alt="" coords="688,48,945,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a397a0e8aeed118ccefa3cf1944563f5d" title=" " alt="" coords="688,48,945,110"/>
 <area shape="poly" title=" " alt="" coords="975,79,946,81,946,76,980,79"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abb4ca11563744de7cfe452dcbe99cc01" title=" " alt="" coords="347,5,604,67"/>
 <area shape="poly" title=" " alt="" coords="670,61,604,55,604,50,676,61"/>
@@ -605,13 +609,13 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00100">100</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  101</span>    {</div>
-<div class="line"><span class="lineno">  102</span>      <span class="keywordflow">if</span> (!IsDone()) <span class="keywordflow">return</span> <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  103</span>      <span class="keywordflow">return</span> _tree;</div>
-<div class="line"><span class="lineno">  104</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00104">104</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  105</span>    {</div>
+<div class="line"><span class="lineno">  106</span>      <span class="keywordflow">if</span> (!IsDone()) <span class="keywordflow">return</span> <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  107</span>      <span class="keywordflow">return</span> _tree;</div>
+<div class="line"><span class="lineno">  108</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00094">IsDone()</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00098">IsDone()</a>.</p>
 <div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary" style="display:block;">
 </div>
@@ -649,13 +653,13 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00094">94</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   95</span>    {</div>
-<div class="line"><span class="lineno">   96</span>      <span class="keywordflow">return</span> _pendingNodes.Count == 0 &amp;&amp;</div>
-<div class="line"><span class="lineno">   97</span>             _runningJobs.Count == 0;</div>
-<div class="line"><span class="lineno">   98</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00098">98</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   99</span>    {</div>
+<div class="line"><span class="lineno">  100</span>      <span class="keywordflow">return</span> _pendingNodes.Count == 0 &amp;&amp;</div>
+<div class="line"><span class="lineno">  101</span>             _runningJobs.Count == 0;</div>
+<div class="line"><span class="lineno">  102</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00100">GetReadyTree()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00104">GetReadyTree()</a>.</p>
 <div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary" style="display:block;">
 </div>
@@ -693,41 +697,41 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00109">109</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  110</span>    {</div>
-<div class="line"><span class="lineno">  111</span>      <span class="keywordflow">while</span> (_runningJobs.Count &lt; MaxConcurrentJobs &amp;&amp;</div>
-<div class="line"><span class="lineno">  112</span>             _pendingNodes.Count &gt; 0)</div>
-<div class="line"><span class="lineno">  113</span>      {</div>
-<div class="line"><span class="lineno">  114</span>        var mortons = _pendingNodes.Dequeue();</div>
-<div class="line"><span class="lineno">  115</span> </div>
-<div class="line"><span class="lineno">  116</span>        var values = <span class="keyword">new</span> NativeArray&lt;MinMaxValue&gt;(</div>
-<div class="line"><span class="lineno">  117</span>            mortons.Length,</div>
-<div class="line"><span class="lineno">  118</span>            Allocator.Persistent);</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00113">113</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  114</span>    {</div>
+<div class="line"><span class="lineno">  115</span>      <span class="keywordflow">while</span> (_runningJobs.Count &lt; MaxConcurrentJobs &amp;&amp;</div>
+<div class="line"><span class="lineno">  116</span>             _pendingNodes.Count &gt; 0)</div>
+<div class="line"><span class="lineno">  117</span>      {</div>
+<div class="line"><span class="lineno">  118</span>        var mortons = _pendingNodes.Dequeue();</div>
 <div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>        var tmp = values;</div>
-<div class="line"><span class="lineno">  121</span> </div>
-<div class="line"><span class="lineno">  122</span>        var job = _settings.CreateMinMaxSamplers(</div>
-<div class="line"><span class="lineno">  123</span>            mortons,</div>
-<div class="line"><span class="lineno">  124</span>            _tree.Min,</div>
-<div class="line"><span class="lineno">  125</span>            _tree.Max,</div>
-<div class="line"><span class="lineno">  126</span>            SampleResolution,</div>
-<div class="line"><span class="lineno">  127</span>            _tree.MaxDepth,</div>
-<div class="line"><span class="lineno">  128</span>            ref tmp);</div>
-<div class="line"><span class="lineno">  129</span> </div>
-<div class="line"><span class="lineno">  130</span>        values = tmp;</div>
-<div class="line"><span class="lineno">  131</span> </div>
-<div class="line"><span class="lineno">  132</span>        _runningJobs.Add(<span class="keyword">new</span> RunningJob</div>
-<div class="line"><span class="lineno">  133</span>        {</div>
-<div class="line"><span class="lineno">  134</span>          Handle = job.Schedule(mortons.Length, 64),</div>
-<div class="line"><span class="lineno">  135</span>          MinMaxValues = values,</div>
-<div class="line"><span class="lineno">  136</span>          Mortons = mortons</div>
-<div class="line"><span class="lineno">  137</span>        });</div>
-<div class="line"><span class="lineno">  138</span>      }</div>
-<div class="line"><span class="lineno">  139</span>    }</div>
+<div class="line"><span class="lineno">  120</span>        var values = <span class="keyword">new</span> NativeArray&lt;MinMaxValue&gt;(</div>
+<div class="line"><span class="lineno">  121</span>            mortons.Length,</div>
+<div class="line"><span class="lineno">  122</span>            Allocator.Persistent);</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>        var tmp = values;</div>
+<div class="line"><span class="lineno">  125</span> </div>
+<div class="line"><span class="lineno">  126</span>        var job = _settings.CreateMinMaxSamplers(</div>
+<div class="line"><span class="lineno">  127</span>            mortons,</div>
+<div class="line"><span class="lineno">  128</span>            _tree.Min,</div>
+<div class="line"><span class="lineno">  129</span>            _tree.Max,</div>
+<div class="line"><span class="lineno">  130</span>            SampleResolution,</div>
+<div class="line"><span class="lineno">  131</span>            _tree.MaxDepth,</div>
+<div class="line"><span class="lineno">  132</span>            ref tmp);</div>
+<div class="line"><span class="lineno">  133</span> </div>
+<div class="line"><span class="lineno">  134</span>        values = tmp;</div>
+<div class="line"><span class="lineno">  135</span> </div>
+<div class="line"><span class="lineno">  136</span>        _runningJobs.Add(<span class="keyword">new</span> RunningJob</div>
+<div class="line"><span class="lineno">  137</span>        {</div>
+<div class="line"><span class="lineno">  138</span>          Handle = job.Schedule(mortons.Length, 64),</div>
+<div class="line"><span class="lineno">  139</span>          MinMaxValues = values,</div>
+<div class="line"><span class="lineno">  140</span>          Mortons = mortons</div>
+<div class="line"><span class="lineno">  141</span>        });</div>
+<div class="line"><span class="lineno">  142</span>      }</div>
+<div class="line"><span class="lineno">  143</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00020">_pendingNodes</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00086">_runningJobs</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00018">_settings</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00107">MaxConcurrentJobs</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00106">SampleResolution</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00020">_pendingNodes</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00090">_runningJobs</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00018">_settings</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00017">_tree</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00111">MaxConcurrentJobs</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00110">SampleResolution</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00088">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00092">Update()</a>.</p>
 <div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary" style="display:block;">
 </div>
@@ -765,13 +769,13 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00088">88</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   89</span>    {</div>
-<div class="line"><span class="lineno">   90</span>      CompleteCompletedNodePresets();</div>
-<div class="line"><span class="lineno">   91</span>      StartNewJobs();</div>
-<div class="line"><span class="lineno">   92</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00092">92</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   93</span>    {</div>
+<div class="line"><span class="lineno">   94</span>      CompleteCompletedNodePresets();</div>
+<div class="line"><span class="lineno">   95</span>      StartNewJobs();</div>
+<div class="line"><span class="lineno">   96</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00141">CompleteCompletedNodePresets()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">References <a class="el" href="OctreeBuilder_8cs_source.html#l00145">CompleteCompletedNodePresets()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 <div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary" style="display:block;">
 </div>
@@ -783,11 +787,11 @@ Static Private Attributes</h2></td></tr>
 <area shape="poly" title=" " alt="" coords="262,103,298,101,293,102,263,108"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ad4183cc81cf7c99542cef618480b415e" title=" " alt="" coords="347,133,604,195"/>
 <area shape="poly" title=" " alt="" coords="263,135,334,146,329,147,263,140"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ad150bd1e935921d886708b04cb80d88f" title=" " alt="" coords="688,48,945,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a397a0e8aeed118ccefa3cf1944563f5d" title=" " alt="" coords="688,48,945,110"/>
 <area shape="poly" title=" " alt="" coords="640,76,675,79,670,79,641,81"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abd929932781a40f1ab81aad889ce7ce0" title=" " alt="" coords="993,5,1251,67"/>
 <area shape="poly" title=" " alt="" coords="946,58,980,56,975,57,946,63"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#ac7ed4b52e0ad29325ca4f68d76213b5e" title=" " alt="" coords="993,91,1251,152"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a834c1ff273296d9329db9da38b559459" title=" " alt="" coords="993,91,1251,152"/>
 <area shape="poly" title=" " alt="" coords="946,94,980,101,975,101,946,100"/>
 </map>
 </div>
@@ -795,8 +799,8 @@ Static Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="ac6f4377e4ef8ed0c13d69db2a7ec5d32" name="ac6f4377e4ef8ed0c13d69db2a7ec5d32"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac6f4377e4ef8ed0c13d69db2a7ec5d32">&#9670;&#160;</a></span>_pendingNodes</h2>
+<a id="a3e5f05e955297553a1e0ca7862c4b722" name="a3e5f05e955297553a1e0ca7862c4b722"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e5f05e955297553a1e0ca7862c4b722">&#9670;&#160;</a></span>_pendingNodes</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -805,7 +809,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly Queue&lt;NativeList&lt;ulong&gt; &gt; _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder._pendingNodes</td>
+          <td class="memname">readonly Queue&lt;NativeList&lt;<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a>&gt; &gt; _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder._pendingNodes</td>
         </tr>
       </table>
   </td>
@@ -817,7 +821,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00020">20</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00173">Dispose()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00073">Enqueue()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00023">OctreeBuilder()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00177">Dispose()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00074">Enqueue()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00023">OctreeBuilder()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 
 </div>
 </div>
@@ -841,9 +845,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00086">86</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00090">90</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00141">CompleteCompletedNodePresets()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00173">Dispose()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00145">CompleteCompletedNodePresets()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00177">Dispose()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 
 </div>
 </div>
@@ -869,7 +873,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00018">18</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00023">OctreeBuilder()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00023">OctreeBuilder()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 
 </div>
 </div>
@@ -895,7 +899,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00017">17</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00166">AddNode()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00038">Build()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00141">CompleteCompletedNodePresets()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00100">GetReadyTree()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00023">OctreeBuilder()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00170">AddNode()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00038">Build()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00145">CompleteCompletedNodePresets()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00104">GetReadyTree()</a>, <a class="el" href="OctreeBuilder_8cs_source.html#l00023">OctreeBuilder()</a>, and <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 
 </div>
 </div>
@@ -919,9 +923,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00107">107</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00111">111</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 
 </div>
 </div>
@@ -945,9 +949,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00072">72</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00073">73</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00073">Enqueue()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00074">Enqueue()</a>.</p>
 
 </div>
 </div>
@@ -971,9 +975,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00106">106</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OctreeBuilder_8cs_source.html#l00110">110</a> of file <a class="el" href="OctreeBuilder_8cs_source.html">OctreeBuilder.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00109">StartNewJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00113">StartNewJobs()</a>.</p>
 
 </div>
 </div>

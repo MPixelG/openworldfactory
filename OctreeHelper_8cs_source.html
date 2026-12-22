@@ -99,7 +99,7 @@ $(function(){initNavTree('OctreeHelper_8cs_source.html','',''); });
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>{</div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class </span>OctreeHelper</div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    {</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>        <span class="keyword">public</span> <span class="keyword">static</span> OctreeNode? GetNodeAtPosition(<span class="keyword">this</span> Octree octree, ulong mortonCode)</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>        <span class="keyword">public</span> <span class="keyword">static</span> OctreeNode? GetNodeAtPosition(<span class="keyword">this</span> Octree octree, Morton128 mortonCode)</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>        {</div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>            <span class="keywordtype">bool</span> containsValue =</div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>                octree.IndexLookup.TryGetValue(mortonCode,</div>
@@ -110,8 +110,8 @@ $(function(){initNavTree('OctreeHelper_8cs_source.html','',''); });
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>            <span class="keywordflow">return</span> octree.Nodes[nodeIndex]; <span class="comment">// get the node at the given morton code by using the index lookup to find its position in the node list</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        }</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keyword">public</span> <span class="keyword">static</span> Bounds GetBounds(<span class="keyword">this</span> Octree octree, ulong mortonCode)</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keyword">public</span> <span class="keyword">static</span> Bounds GetBounds(<span class="keyword">this</span> Octree octree, Morton128 mortonCode)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        { </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>            <span class="keywordtype">byte</span> depth = mortonCode.GetDepth();</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>            <span class="keywordtype">int</span> nodeSize = 1 &lt;&lt; (octree.MaxDepth - depth);</div>
@@ -133,7 +133,7 @@ $(function(){initNavTree('OctreeHelper_8cs_source.html','',''); });
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        }</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
-<div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_html"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core</a></div><div class="ttdef"><b>Definition</b> <a href="MortonCodeHelper_8cs_source.html#l00004">MortonCodeHelper.cs:5</a></div></div>
+<div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_html"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core</a></div><div class="ttdef"><b>Definition</b> <a href="Morton_8cs_source.html#l00005">Morton.cs:6</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -92,11 +92,24 @@ $(function(){initNavTree('struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunk
   <div class="headertitle"><div class="title">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Collaboration diagram for _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+<div class="center"><img src="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode__coll__graph.png" border="0" usemap="#a__Project_8World_8Planet_8Scripts_8Chunking_8OctreeChunkSystem_8Core_8OctreeNode_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a__Project_8World_8Planet_8Scripts_8Chunking_8OctreeChunkSystem_8Core_8OctreeNode_coll__map" id="a__Project_8World_8Planet_8Scripts_8Chunking_8OctreeChunkSystem_8Core_8OctreeNode_coll__map">
+<area shape="rect" title=" " alt="" coords="5,217,263,279"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html" title=" " alt="" coords="5,82,263,144"/>
+<area shape="poly" title=" " alt="" coords="136,158,137,217,131,216,132,161"/>
+<area shape="rect" title=" " alt="" coords="89,5,179,33"/>
+<area shape="poly" title=" " alt="" coords="135,46,137,82,131,81,133,51"/>
+</map>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:ae66ac275dcdae6efcc8d1ab0e6ea273e" id="r_ae66ac275dcdae6efcc8d1ab0e6ea273e"><td class="memItemLeft" align="right" valign="top">ulong&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae66ac275dcdae6efcc8d1ab0e6ea273e">MortonCode</a></td></tr>
-<tr class="memdesc:ae66ac275dcdae6efcc8d1ab0e6ea273e"><td class="mdescLeft">&#160;</td><td class="mdescRight">the morton code of the node is a unique identifier for the node that encodes its position in the octree. it is calculated by using 3 bits per layer. since every node has 8 child nodes, we can use 3 bits to encode which child node it is. so the first 3 bits of the morton code would indicate which child node of the root node it is, the next 3 bits would indicate which child node of that node it is and so on. this way we can easily calculate the morton code of any node by just shifting the bits and adding the child index at each layer. for example, you could represent a morton code of 0b010110011101 as 2535, indicating that its child index 2, then 5, then 3 and then 5 of the root node. and theres another problem that might occur. since hashing (and thus the use in a hash map as a key for example) is way faster if only one ulong is used we need to also store the depth in that morton code however theres a problem. for the computer 0b000000 and 0b000000000 is the same, even though the second one has a deeper depth. we can resolve that problem by adding a leading 1 (sentinel bit) at the end of our code. so it would be 0b0000001 and 0000000001, so the computer knows the difference.  <br /></td></tr>
+<tr class="memitem:a7cbe8f98618d4aa03d697d629553523c" id="r_a7cbe8f98618d4aa03d697d629553523c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cbe8f98618d4aa03d697d629553523c">MortonCode</a></td></tr>
+<tr class="memdesc:a7cbe8f98618d4aa03d697d629553523c"><td class="mdescLeft">&#160;</td><td class="mdescRight">the morton code of the node is a unique identifier for the node that encodes its position in the octree. it is calculated by using 3 bits per layer. since every node has 8 child nodes, we can use 3 bits to encode which child node it is. so the first 3 bits of the morton code would indicate which child node of the root node it is, the next 3 bits would indicate which child node of that node it is and so on. this way we can easily calculate the morton code of any node by just shifting the bits and adding the child index at each layer. for example, you could represent a morton code of 0b010110011101 as 2535, indicating that its child index 2, then 5, then 3 and then 5 of the root node. and theres another problem that might occur. since hashing (and thus the use in a hash map as a key for example) is way faster if only one ulong is used we need to also store the depth in that morton code however theres a problem. for the computer 0b000000 and 0b000000000 is the same, even though the second one has a deeper depth. we can resolve that problem by adding a leading 1 (sentinel bit) at the end of our code. so it would be 0b0000001 and 0000000001, so the computer knows the difference.  <br /></td></tr>
 <tr class="memitem:ad6710a7aceeb3e0fb784d7afdb7376e7" id="r_ad6710a7aceeb3e0fb784d7afdb7376e7"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6710a7aceeb3e0fb784d7afdb7376e7">ChildMask</a></td></tr>
 <tr class="memdesc:ad6710a7aceeb3e0fb784d7afdb7376e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">an octree node can have up to 8 children. every bit of this byte represents one child. so 0b01010001 would indicate that that node has a bottom left front, top left front and top left back child, but no other children. this is how i chose to count the corners:  <br /></td></tr>
 <tr class="memitem:a40ecb0ef3fa3d3a6c0acbcb36e631b1a" id="r_a40ecb0ef3fa3d3a6c0acbcb36e631b1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40ecb0ef3fa3d3a6c0acbcb36e631b1a">State</a></td></tr>
@@ -131,18 +144,18 @@ Public Attributes</h2></td></tr>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00033">33</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="FrustumCullingSystem_8cs_source.html#l00048">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.FrustumCullingSystem.Traverse()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="FrustumCullingSystem_8cs_source.html#l00051">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.FrustumCullingSystem.Traverse()</a>.</p>
 
 </div>
 </div>
-<a id="ae66ac275dcdae6efcc8d1ab0e6ea273e" name="ae66ac275dcdae6efcc8d1ab0e6ea273e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae66ac275dcdae6efcc8d1ab0e6ea273e">&#9670;&#160;</a></span>MortonCode</h2>
+<a id="a7cbe8f98618d4aa03d697d629553523c" name="a7cbe8f98618d4aa03d697d629553523c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cbe8f98618d4aa03d697d629553523c">&#9670;&#160;</a></span>MortonCode</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ulong _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.MortonCode</td>
+          <td class="memname"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.MortonCode</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -151,7 +164,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00015">15</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00166">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00050">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00170">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00052">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.Update()</a>.</p>
 
 </div>
 </div>
@@ -171,7 +184,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00043">43</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00150">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer.OnDrawGizmos()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00150">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.OnDrawGizmos()</a>.</p>
 
 </div>
 </div>

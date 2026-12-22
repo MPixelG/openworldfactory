@@ -1,9 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
 <area shape="rect" id="Node000000" title=" " alt="" coords="5,100,119,127"/>
 <area shape="rect" id="Node000001" href="$struct__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapGenerator2D_1_1BurstLatLongSamplingJob.html" title=" " alt="" coords="199,5,460,67"/>
-<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="117,92,166,76,208,66,204,69,167,81,120,97"/>
+<area shape="poly" id="edge6_Node000000_Node000001" title=" " alt="" coords="117,92,166,76,208,66,204,69,167,81,120,97"/>
 <area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html" title=" " alt="" coords="167,91,493,136"/>
-<area shape="poly" id="edge6_Node000000_Node000002" title=" " alt="" coords="134,111,168,112,164,115,135,116"/>
+<area shape="poly" id="edge7_Node000000_Node000002" title=" " alt="" coords="134,111,168,112,164,115,135,116"/>
 <area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html" title=" " alt="" coords="196,160,464,222"/>
-<area shape="poly" id="edge7_Node000000_Node000003" title=" " alt="" coords="119,130,167,146,209,159,203,160,166,151,119,135"/>
+<area shape="poly" id="edge8_Node000000_Node000003" title=" " alt="" coords="119,130,167,146,209,159,203,160,166,151,119,135"/>
 </map>

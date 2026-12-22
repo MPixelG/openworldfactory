@@ -581,7 +581,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   82</span>                _settings == <span class="keyword">null</span> ||</div>
 <div class="line"><span class="lineno">   83</span>                _settings.opticalDepthCompute == <span class="keyword">null</span> || _settings.starMapCompute == <span class="keyword">null</span>)</div>
 <div class="line"><span class="lineno">   84</span>            {</div>
-<div class="line"><span class="lineno">   85</span>                <a class="code hl_typedef" href="ChunkGenerationPipeline_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log(<span class="stringliteral">&quot;ERROR IN RECORDING RENDER GRAPH FOR THE ATMOSPHERE: OpticalDepth&quot;</span>);</div>
+<div class="line"><span class="lineno">   85</span>                <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log(<span class="stringliteral">&quot;ERROR IN RECORDING RENDER GRAPH FOR THE ATMOSPHERE: OpticalDepth&quot;</span>);</div>
 <div class="line"><span class="lineno">   86</span>                <span class="keywordflow">return</span>;</div>
 <div class="line"><span class="lineno">   87</span>            }</div>
 <div class="line"><span class="lineno">   88</span> </div>
@@ -591,7 +591,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   92</span>            <span class="comment">// We cannot sample the back buffer as a texture.</span></div>
 <div class="line"><span class="lineno">   93</span>            <span class="keywordflow">if</span> (resourceData.isActiveTargetBackBuffer)</div>
 <div class="line"><span class="lineno">   94</span>            {</div>
-<div class="line"><span class="lineno">   95</span>                <a class="code hl_typedef" href="ChunkGenerationPipeline_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogWarning(</div>
+<div class="line"><span class="lineno">   95</span>                <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogWarning(</div>
 <div class="line"><span class="lineno">   96</span>                    <span class="stringliteral">&quot;AtmospherePass skipped because the active target is the back buffer.&quot;</span></div>
 <div class="line"><span class="lineno">   97</span>                );</div>
 <div class="line"><span class="lineno">   98</span> </div>
@@ -677,7 +677,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  178</span> </div>
 <div class="line"><span class="lineno">  179</span>            resourceData.cameraColor = destination;</div>
 <div class="line"><span class="lineno">  180</span>        }</div>
-<div class="ttc" id="aChunkGenerationPipeline_8cs_html_a0100be52d45f14348918ea69ec09f959"><div class="ttname"><a href="ChunkGenerationPipeline_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a></div><div class="ttdeci">UnityEngine.Debug Debug</div><div class="ttdef"><b>Definition</b> <a href="ChunkGenerationPipeline_8cs_source.html#l00014">ChunkGenerationPipeline.cs:14</a></div></div>
+<div class="ttc" id="aPlanetManager_8cs_html_a0100be52d45f14348918ea69ec09f959"><div class="ttname"><a href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a></div><div class="ttdeci">UnityEngine.Debug Debug</div><div class="ttdef"><b>Definition</b> <a href="PlanetManager_8cs_source.html#l00008">PlanetManager.cs:8</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="AtmospherePass_8cs_source.html#l00013">_material</a>, <a class="el" href="AtmospherePass_8cs_source.html#l00014">_settings</a>, <a class="el" href="AtmospherePass_8cs_source.html#l00345">AddFullscreenPasses()</a>, <a class="el" href="AtmospherePass_8cs_source.html#l00183">AddOpticalDepthComputePass()</a>, <a class="el" href="AtmospherePass_8cs_source.html#l00266">AddStarMapComputePass()</a>, and <a class="el" href="AtmosphereController_8cs_source.html#l00007">_Project.World.Atmosphere.Shader.AtmosphereController.Instance</a>.</p>
 <div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>

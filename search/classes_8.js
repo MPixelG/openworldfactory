@@ -7,6 +7,6 @@ var searchData=
   ['planetconfig_4',['PlanetConfig',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Unity']]],
   ['planetcube_5',['PlanetCube',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1PlanetCube.html',1,'_Project::World::Planet::Scripts::Deprecated']]],
   ['planetmanager_6',['PlanetManager',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem']]],
-  ['planetrenderer_7',['PlanetRenderer',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1PlanetRenderer.html',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Rendering']]],
+  ['planetrenderer_7',['PlanetRenderer',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Unity::Rendering']]],
   ['planetsettings_8',['PlanetSettings',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetSettings.html',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Unity']]]
 ];

@@ -1,7 +1,0 @@
-<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer.OnChunkChange" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer.OnChunkChange">
-<area shape="rect" id="Node000001" title=" " alt="" coords="347,48,640,110"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1PlanetRenderer.html#aab20aacb40feceee47e8090d744a9699" title=" " alt="" coords="5,5,299,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="329,59,299,57,299,52,334,58"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1PlanetRenderer.html#a95aef6ff368b91a2bfd14190ffe1449e" title=" " alt="" coords="5,91,299,152"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="329,99,299,106,298,101,334,99"/>
-</map>

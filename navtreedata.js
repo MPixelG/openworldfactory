@@ -55,7 +55,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AtmosphereController_8cs.html",
-"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a41c39d9467577e00d24230f7401f0a66",
+"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a3a9148afbda108023506e4ec7da259b1",
 "functions_g.html"
 ];
 

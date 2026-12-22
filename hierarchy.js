@@ -14,10 +14,11 @@ var hierarchy =
       [ "_Project.World.Atmosphere.Shader.RenderTextureDebugger", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1RenderTextureDebugger.html", null ]
     ] ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.FieldData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1FieldData.html", null ],
-    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.FrustumCullingSystem", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1FrustumCullingSystem.html", null ],
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.FrustumCullingSystem", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1FrustumCullingSystem.html", null ],
     [ "_Project.World.Atmosphere.Shader.AtmospherePass.FullscreenPassData", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass_1_1FullscreenPassData.html", null ],
     [ "IEquatable", null, [
       [ "_Project.World.Planet.Scripts.Chunking.Core.ChunkCoord", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html", null ],
+      [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Morton128", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html", null ],
       [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core.VertexKey", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1VertexKey.html", null ]
     ] ],
     [ "IJob", null, [
@@ -36,8 +37,8 @@ var hierarchy =
       [ "_Project.Gameplay.BasicCameraMovement", "class__Project_1_1Gameplay_1_1BasicCameraMovement.html", null ],
       [ "_Project.Rendering.Debug.BillboardText", "class__Project_1_1Rendering_1_1Debug_1_1BillboardText.html", null ],
       [ "_Project.World.Atmosphere.Shader.AtmosphereController", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html", null ],
-      [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Rendering_1_1PlanetRenderer.html", null ],
       [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetSettings", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetSettings.html", null ],
+      [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html", null ],
       [ "_Project.World.Planet.Scripts.Deprecated.Planet", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1Planet.html", null ],
       [ "_Project.World.Planet.Scripts.Deprecated.PlanetCube", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1PlanetCube.html", null ],
       [ "_Project.World.Planet.Scripts.v2.Unity.PlanetBootstrap", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1v2_1_1Unity_1_1PlanetBootstrap.html", null ]
