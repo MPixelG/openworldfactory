@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline_1_1ActiveJob.html", null ],
     [ "_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseConfig", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html", null ],
     [ "_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.Core.ChunkChange", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkChange.html", null ],
@@ -14,7 +15,6 @@ var hierarchy =
       [ "_Project.World.Atmosphere.Shader.RenderTextureDebugger", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1RenderTextureDebugger.html", null ]
     ] ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.FieldData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1FieldData.html", null ],
-    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.FrustumCullingSystem", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1FrustumCullingSystem.html", null ],
     [ "_Project.World.Atmosphere.Shader.AtmospherePass.FullscreenPassData", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass_1_1FullscreenPassData.html", null ],
     [ "IEquatable", null, [
       [ "_Project.World.Planet.Scripts.Chunking.Core.ChunkCoord", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html", null ],
@@ -29,7 +29,8 @@ var hierarchy =
       [ "_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html", null ],
       [ "_Project.World.Planet.Scripts.WorldGen.ParallelBurstSphericalNoiseSamplingJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html", null ]
     ] ],
-    [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.MeshData", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1MeshData.html", null ],
+    [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.MeshData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1MeshData.html", null ],
+    [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.MeshDataManaged", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1MeshDataManaged.html", null ],
     [ "_Project.World.Planet.Scripts.WorldGen.MinMaxValue", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue.html", null ],
     [ "MonoBehaviour", null, [
       [ "_Project.Dev.WorldGenDebug.Scripts.HeightMapRenderer", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapRenderer.html", null ],

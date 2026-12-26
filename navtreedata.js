@@ -55,8 +55,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AtmosphereController_8cs.html",
-"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a3a9148afbda108023506e4ec7da259b1",
-"functions_g.html"
+"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a2ed8729f67544a784d130ef0b9f0350a",
+"functions_o.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

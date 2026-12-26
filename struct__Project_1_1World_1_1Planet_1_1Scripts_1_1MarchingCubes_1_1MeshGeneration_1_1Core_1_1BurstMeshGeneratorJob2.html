@@ -305,10 +305,10 @@ Static Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00037">37</a> of file <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html">BurstMeshGeneratorJob2.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   38</span>        {</div>
-<div class="line"><span class="lineno">   39</span>            ExecuteMarchingCubes();</div>
-<div class="line"><span class="lineno">   40</span>            NormalizeNormals();</div>
-<div class="line"><span class="lineno">   41</span>        }</div>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>    {</div>
+<div class="line"><span class="lineno">   39</span>      ExecuteMarchingCubes();</div>
+<div class="line"><span class="lineno">   40</span>      NormalizeNormals();</div>
+<div class="line"><span class="lineno">   41</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00043">ExecuteMarchingCubes()</a>, and <a class="el" href="BurstMeshGeneratorJob2_8MeshBuilder_8cs_source.html#l00070">NormalizeNormals()</a>.</p>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -365,19 +365,19 @@ Static Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00043">43</a> of file <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html">BurstMeshGeneratorJob2.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   44</span>        {</div>
-<div class="line"><span class="lineno">   45</span>            <span class="keywordtype">int</span> size = Field.Size - 1;</div>
-<div class="line"><span class="lineno">   46</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x = 0; x &lt; size; x++)</div>
-<div class="line"><span class="lineno">   47</span>            {</div>
-<div class="line"><span class="lineno">   48</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y = 0; y &lt; size; y++)</div>
-<div class="line"><span class="lineno">   49</span>                {</div>
-<div class="line"><span class="lineno">   50</span>                    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> z = 0; z &lt; size; z++)</div>
-<div class="line"><span class="lineno">   51</span>                    {</div>
-<div class="line"><span class="lineno">   52</span>                        GenerateMarchingCubesCellAt((<span class="keyword">new</span> int3(x, y, z))); <span class="comment">// generate the mesh for every grid cell and use the mesh builder to add it all to one large mesh</span></div>
-<div class="line"><span class="lineno">   53</span>                    }</div>
-<div class="line"><span class="lineno">   54</span>                }</div>
-<div class="line"><span class="lineno">   55</span>            }</div>
-<div class="line"><span class="lineno">   56</span>        }</div>
+<div class="fragment"><div class="line"><span class="lineno">   44</span>    {</div>
+<div class="line"><span class="lineno">   45</span>      <span class="keywordtype">int</span> size = Field.Size - 1;</div>
+<div class="line"><span class="lineno">   46</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x = 0; x &lt; size; x++)</div>
+<div class="line"><span class="lineno">   47</span>      {</div>
+<div class="line"><span class="lineno">   48</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y = 0; y &lt; size; y++)</div>
+<div class="line"><span class="lineno">   49</span>        {</div>
+<div class="line"><span class="lineno">   50</span>          <span class="keywordflow">for</span> (<span class="keywordtype">int</span> z = 0; z &lt; size; z++)</div>
+<div class="line"><span class="lineno">   51</span>          {</div>
+<div class="line"><span class="lineno">   52</span>            GenerateMarchingCubesCellAt(<span class="keyword">new</span> int3(x, y, z)); <span class="comment">// generate the mesh for every grid cell and use the mesh builder to add it all to one large mesh</span></div>
+<div class="line"><span class="lineno">   53</span>          }</div>
+<div class="line"><span class="lineno">   54</span>        }</div>
+<div class="line"><span class="lineno">   55</span>      }</div>
+<div class="line"><span class="lineno">   56</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00010">GenerateMarchingCubesCellAt()</a>.</p>
 
@@ -443,29 +443,29 @@ Static Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00010">10</a> of file <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html">BurstMeshGeneratorJob2.MarchingCubes.Generation.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   11</span>        {</div>
-<div class="line"><span class="lineno">   12</span>            <span class="keywordtype">float</span> d0 = Field.DensityAt(pos);</div>
-<div class="line"><span class="lineno">   13</span>            <span class="keywordtype">float</span> d1 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 0, 0));</div>
-<div class="line"><span class="lineno">   14</span>            <span class="keywordtype">float</span> d2 = Field.DensityAt(pos + <span class="keyword">new</span> int3(0, 1, 0));</div>
-<div class="line"><span class="lineno">   15</span>            <span class="keywordtype">float</span> d3 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 1, 0));</div>
-<div class="line"><span class="lineno">   16</span>            <span class="keywordtype">float</span> d4 = Field.DensityAt(pos + <span class="keyword">new</span> int3(0, 0, 1));</div>
-<div class="line"><span class="lineno">   17</span>            <span class="keywordtype">float</span> d5 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 0, 1));</div>
-<div class="line"><span class="lineno">   18</span>            <span class="keywordtype">float</span> d6 = Field.DensityAt(pos + <span class="keyword">new</span> int3(0, 1, 1));</div>
-<div class="line"><span class="lineno">   19</span>            <span class="keywordtype">float</span> d7 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 1, 1));</div>
-<div class="line"><span class="lineno">   20</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m0 = Field.MaterialAt(pos);</div>
-<div class="line"><span class="lineno">   21</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m1 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 0, 0));</div>
-<div class="line"><span class="lineno">   22</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m2 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(0, 1, 0));</div>
-<div class="line"><span class="lineno">   23</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m3 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 1, 0));</div>
-<div class="line"><span class="lineno">   24</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m4 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(0, 0, 1));</div>
-<div class="line"><span class="lineno">   25</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m5 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 0, 1));</div>
-<div class="line"><span class="lineno">   26</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m6 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(0, 1, 1));</div>
-<div class="line"><span class="lineno">   27</span>            <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m7 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 1, 1));</div>
-<div class="line"><span class="lineno">   28</span>            </div>
-<div class="line"><span class="lineno">   29</span>            <span class="keywordtype">int</span> cubeIndex = GetMcCubeIndexAt(pos, d0, d1, d2, d3, d4, d5, d6, d7, IsoLevel);</div>
-<div class="line"><span class="lineno">   30</span>            <span class="keywordflow">if</span> (cubeIndex is 255 or 0) <span class="keywordflow">return</span>;</div>
+<div class="fragment"><div class="line"><span class="lineno">   11</span>    {</div>
+<div class="line"><span class="lineno">   12</span>      <span class="keywordtype">float</span> d0 = Field.DensityAt(pos);</div>
+<div class="line"><span class="lineno">   13</span>      <span class="keywordtype">float</span> d1 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 0, 0));</div>
+<div class="line"><span class="lineno">   14</span>      <span class="keywordtype">float</span> d2 = Field.DensityAt(pos + <span class="keyword">new</span> int3(0, 1, 0));</div>
+<div class="line"><span class="lineno">   15</span>      <span class="keywordtype">float</span> d3 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 1, 0));</div>
+<div class="line"><span class="lineno">   16</span>      <span class="keywordtype">float</span> d4 = Field.DensityAt(pos + <span class="keyword">new</span> int3(0, 0, 1));</div>
+<div class="line"><span class="lineno">   17</span>      <span class="keywordtype">float</span> d5 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 0, 1));</div>
+<div class="line"><span class="lineno">   18</span>      <span class="keywordtype">float</span> d6 = Field.DensityAt(pos + <span class="keyword">new</span> int3(0, 1, 1));</div>
+<div class="line"><span class="lineno">   19</span>      <span class="keywordtype">float</span> d7 = Field.DensityAt(pos + <span class="keyword">new</span> int3(1, 1, 1));</div>
+<div class="line"><span class="lineno">   20</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m0 = Field.MaterialAt(pos);</div>
+<div class="line"><span class="lineno">   21</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m1 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 0, 0));</div>
+<div class="line"><span class="lineno">   22</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m2 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(0, 1, 0));</div>
+<div class="line"><span class="lineno">   23</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m3 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 1, 0));</div>
+<div class="line"><span class="lineno">   24</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m4 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(0, 0, 1));</div>
+<div class="line"><span class="lineno">   25</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m5 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 0, 1));</div>
+<div class="line"><span class="lineno">   26</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m6 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(0, 1, 1));</div>
+<div class="line"><span class="lineno">   27</span>      <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> m7 = Field.MaterialAt(pos + <span class="keyword">new</span> int3(1, 1, 1));</div>
+<div class="line"><span class="lineno">   28</span> </div>
+<div class="line"><span class="lineno">   29</span>      <span class="keywordtype">int</span> cubeIndex = GetMcCubeIndexAt(pos, d0, d1, d2, d3, d4, d5, d6, d7, IsoLevel);</div>
+<div class="line"><span class="lineno">   30</span>      <span class="keywordflow">if</span> (cubeIndex is 255 or 0) <span class="keywordflow">return</span>;</div>
 <div class="line"><span class="lineno">   31</span> </div>
-<div class="line"><span class="lineno">   32</span>            (int3, float, <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a>)* corners = stackalloc (int3, <span class="keywordtype">float</span>, <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a>)[8]</div>
-<div class="line"><span class="lineno">   33</span>            {</div>
+<div class="line"><span class="lineno">   32</span>      (int3, float, <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a>)* corners = stackalloc (int3, <span class="keywordtype">float</span>, <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a>)[8]</div>
+<div class="line"><span class="lineno">   33</span>      {</div>
 <div class="line"><span class="lineno">   34</span>                (<span class="keyword">new</span> int3(pos.x, pos.y, pos.z), d0, m0),</div>
 <div class="line"><span class="lineno">   35</span>                (<span class="keyword">new</span> int3(pos.x + 1, pos.y, pos.z), d1, m1),</div>
 <div class="line"><span class="lineno">   36</span>                (<span class="keyword">new</span> int3(pos.x, pos.y + 1, pos.z), d2, m2),</div>
@@ -476,81 +476,76 @@ Static Private Member Functions</h2></td></tr>
 <div class="line"><span class="lineno">   41</span>                (<span class="keyword">new</span> int3(pos.x + 1, pos.y + 1, pos.z + 1), d7, m7)</div>
 <div class="line"><span class="lineno">   42</span>            };</div>
 <div class="line"><span class="lineno">   43</span> </div>
-<div class="line"><span class="lineno">   44</span>            <span class="keywordtype">byte</span> cellClass = RegularCellClass[cubeIndex];</div>
-<div class="line"><span class="lineno">   45</span>            RegularCellData cellData = RegularCellData[cellClass];</div>
-<div class="line"><span class="lineno">   46</span>            <span class="keywordtype">int</span> triangleCount = cellData.TriangleCount;</div>
-<div class="line"><span class="lineno">   47</span>            <span class="keywordtype">int</span> vertexCount = cellData.VertexCount;</div>
+<div class="line"><span class="lineno">   44</span>      <span class="keywordtype">byte</span> cellClass = RegularCellClass[cubeIndex];</div>
+<div class="line"><span class="lineno">   45</span>      RegularCellData cellData = RegularCellData[cellClass];</div>
+<div class="line"><span class="lineno">   46</span>      <span class="keywordtype">int</span> triangleCount = cellData.TriangleCount;</div>
+<div class="line"><span class="lineno">   47</span>      <span class="keywordtype">int</span> vertexCount = cellData.VertexCount;</div>
 <div class="line"><span class="lineno">   48</span> </div>
 <div class="line"><span class="lineno">   49</span> </div>
-<div class="line"><span class="lineno">   50</span>            <span class="keywordflow">if</span> (triangleCount == 0) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   50</span>      <span class="keywordflow">if</span> (triangleCount == 0) <span class="keywordflow">return</span>;</div>
 <div class="line"><span class="lineno">   51</span> </div>
-<div class="line"><span class="lineno">   52</span>            Vtx* vertices = stackalloc Vtx[12];</div>
+<div class="line"><span class="lineno">   52</span>      Vtx* vertices = stackalloc Vtx[12];</div>
 <div class="line"><span class="lineno">   53</span> </div>
 <div class="line"><span class="lineno">   54</span> </div>
-<div class="line"><span class="lineno">   55</span>            <span class="keywordtype">int</span> vDataOffset = cubeIndex * 12;</div>
+<div class="line"><span class="lineno">   55</span>      <span class="keywordtype">int</span> vDataOffset = cubeIndex * 12;</div>
 <div class="line"><span class="lineno">   56</span> </div>
 <div class="line"><span class="lineno">   57</span> </div>
-<div class="line"><span class="lineno">   58</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; vertexCount &amp;&amp; i &lt; 12; i++)</div>
-<div class="line"><span class="lineno">   59</span>            {</div>
-<div class="line"><span class="lineno">   60</span>                ushort vInfo = RegularVertexData[vDataOffset + i];</div>
+<div class="line"><span class="lineno">   58</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; vertexCount &amp;&amp; i &lt; 12; i++)</div>
+<div class="line"><span class="lineno">   59</span>      {</div>
+<div class="line"><span class="lineno">   60</span>        ushort vInfo = RegularVertexData[vDataOffset + i];</div>
 <div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>                <span class="keywordtype">byte</span> cornerA = (byte)((vInfo &gt;&gt; 4) &amp; 0x0F);</div>
-<div class="line"><span class="lineno">   63</span>                <span class="keywordtype">byte</span> cornerB = (byte)(vInfo &amp; 0x0F);</div>
+<div class="line"><span class="lineno">   62</span>        <span class="keywordtype">byte</span> cornerA = (byte)((vInfo &gt;&gt; 4) &amp; 0x0F);</div>
+<div class="line"><span class="lineno">   63</span>        <span class="keywordtype">byte</span> cornerB = (byte)(vInfo &amp; 0x0F);</div>
 <div class="line"><span class="lineno">   64</span> </div>
-<div class="line"><span class="lineno">   65</span>                (int3 a, <span class="keywordtype">float</span> da, _) = corners[cornerA];</div>
-<div class="line"><span class="lineno">   66</span>                (int3 b, <span class="keywordtype">float</span> db, _) = corners[cornerB];</div>
+<div class="line"><span class="lineno">   65</span>        (int3 a, <span class="keywordtype">float</span> da, _) = corners[cornerA];</div>
+<div class="line"><span class="lineno">   66</span>        (int3 b, <span class="keywordtype">float</span> db, _) = corners[cornerB];</div>
 <div class="line"><span class="lineno">   67</span> </div>
-<div class="line"><span class="lineno">   68</span>                vertices[i].Pos =</div>
-<div class="line"><span class="lineno">   69</span>                   VertexInterp(IsoLevel, a, b, da, db);</div>
-<div class="line"><span class="lineno">   70</span>                </div>
+<div class="line"><span class="lineno">   68</span>        vertices[i].Pos =</div>
+<div class="line"><span class="lineno">   69</span>           VertexInterp(IsoLevel, a, b, da, db);</div>
+<div class="line"><span class="lineno">   70</span> </div>
 <div class="line"><span class="lineno">   71</span> </div>
-<div class="line"><span class="lineno">   72</span>                <span class="keywordflow">if</span> (math.any(a &gt; b))</div>
-<div class="line"><span class="lineno">   73</span>                {</div>
-<div class="line"><span class="lineno">   74</span>                    (a, b) = (b, a);</div>
-<div class="line"><span class="lineno">   75</span>                }</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>                vertices[i].Key = <span class="keyword">new</span> VertexKey(a, b);</div>
-<div class="line"><span class="lineno">   78</span>            }</div>
-<div class="line"><span class="lineno">   79</span> </div>
-<div class="line"><span class="lineno">   80</span> </div>
-<div class="line"><span class="lineno">   81</span>            <span class="keywordtype">int</span>* counts = stackalloc <span class="keywordtype">int</span>[MaterialCount-1];</div>
-<div class="line"><span class="lineno">   82</span> </div>
-<div class="line"><span class="lineno">   83</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; triangleCount * 3 &amp;&amp; i &lt; 150; i += 3)</div>
-<div class="line"><span class="lineno">   84</span>            {</div>
-<div class="line"><span class="lineno">   85</span>                <span class="keywordtype">byte</span> internalA = cellData.vertexIndex[i];</div>
-<div class="line"><span class="lineno">   86</span>                <span class="keywordtype">byte</span> internalB = cellData.vertexIndex[i + 1];</div>
-<div class="line"><span class="lineno">   87</span>                <span class="keywordtype">byte</span> internalC = cellData.vertexIndex[i + 2];</div>
-<div class="line"><span class="lineno">   88</span> </div>
-<div class="line"><span class="lineno">   89</span>                <span class="keywordflow">if</span> (internalA &gt;= vertexCount ||</div>
-<div class="line"><span class="lineno">   90</span>                    internalB &gt;= vertexCount ||</div>
-<div class="line"><span class="lineno">   91</span>                    internalC &gt;= vertexCount)</div>
-<div class="line"><span class="lineno">   92</span>                {</div>
-<div class="line"><span class="lineno">   93</span>                    <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">   94</span>                }</div>
+<div class="line"><span class="lineno">   72</span>        vertices[i].Key = <span class="keyword">new</span> VertexKey(a, b);</div>
+<div class="line"><span class="lineno">   73</span>      }</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>      <span class="keywordtype">int</span>* counts = stackalloc <span class="keywordtype">int</span>[MaterialCount - 1];</div>
+<div class="line"><span class="lineno">   77</span> </div>
+<div class="line"><span class="lineno">   78</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; triangleCount * 3 &amp;&amp; i &lt; 150; i += 3)</div>
+<div class="line"><span class="lineno">   79</span>      {</div>
+<div class="line"><span class="lineno">   80</span>        <span class="keywordtype">byte</span> internalA = cellData.vertexIndex[i];</div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordtype">byte</span> internalB = cellData.vertexIndex[i + 1];</div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordtype">byte</span> internalC = cellData.vertexIndex[i + 2];</div>
+<div class="line"><span class="lineno">   83</span> </div>
+<div class="line"><span class="lineno">   84</span>        <span class="keywordflow">if</span> (internalA &gt;= vertexCount ||</div>
+<div class="line"><span class="lineno">   85</span>            internalB &gt;= vertexCount ||</div>
+<div class="line"><span class="lineno">   86</span>            internalC &gt;= vertexCount)</div>
+<div class="line"><span class="lineno">   87</span>        {</div>
+<div class="line"><span class="lineno">   88</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">   89</span>        }</div>
+<div class="line"><span class="lineno">   90</span> </div>
+<div class="line"><span class="lineno">   91</span>        ushort vInfoA = RegularVertexData[vDataOffset + internalA];</div>
+<div class="line"><span class="lineno">   92</span>        ushort vInfoB = RegularVertexData[vDataOffset + internalB];</div>
+<div class="line"><span class="lineno">   93</span>        ushort vInfoC = RegularVertexData[vDataOffset + internalC];</div>
+<div class="line"><span class="lineno">   94</span> </div>
 <div class="line"><span class="lineno">   95</span> </div>
-<div class="line"><span class="lineno">   96</span>                ushort vInfoA = RegularVertexData[vDataOffset + internalA];</div>
-<div class="line"><span class="lineno">   97</span>                ushort vInfoB = RegularVertexData[vDataOffset + internalB];</div>
-<div class="line"><span class="lineno">   98</span>                ushort vInfoC = RegularVertexData[vDataOffset + internalC];</div>
+<div class="line"><span class="lineno">   96</span>        GetMcEdgeMaterials(vInfoA, ref corners, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> a0, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> a1);</div>
+<div class="line"><span class="lineno">   97</span>        GetMcEdgeMaterials(vInfoB, ref corners, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> b0, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> b1);</div>
+<div class="line"><span class="lineno">   98</span>        GetMcEdgeMaterials(vInfoC, ref corners, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> c0, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> c1);</div>
 <div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span>                GetMcEdgeMaterials(vInfoA, ref corners, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> a0, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> a1);</div>
-<div class="line"><span class="lineno">  102</span>                GetMcEdgeMaterials(vInfoB, ref corners, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> b0, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> b1);</div>
-<div class="line"><span class="lineno">  103</span>                GetMcEdgeMaterials(vInfoC, ref corners, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> c0, out <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> c1);</div>
-<div class="line"><span class="lineno">  104</span> </div>
-<div class="line"><span class="lineno">  105</span>                <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> material = GetDominantMaterial(a0, a1, b0, b1, c0, c1, MaterialCount, ref counts);</div>
-<div class="line"><span class="lineno">  106</span> </div>
-<div class="line"><span class="lineno">  107</span>                AddTriangle(</div>
-<div class="line"><span class="lineno">  108</span>                    ref VertexMap, ref Vertices, ref Normals, ref Triangles,</div>
-<div class="line"><span class="lineno">  109</span>                    vertices[internalA].Pos, vertices[internalA].Key,</div>
-<div class="line"><span class="lineno">  110</span>                    vertices[internalC].Pos, vertices[internalC].Key, <span class="comment">// a, c, b (if you do a b c the winding order is incorrect and the wrong faces are being culled)</span></div>
-<div class="line"><span class="lineno">  111</span>                    vertices[internalB].Pos, vertices[internalB].Key,</div>
-<div class="line"><span class="lineno">  112</span>                    material</div>
-<div class="line"><span class="lineno">  113</span>                );</div>
-<div class="line"><span class="lineno">  114</span>            }</div>
-<div class="line"><span class="lineno">  115</span>        }</div>
-<div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials_html_abc8e3d69cbb4f356ed131432dc31349b"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">_Project.World.Planet.Scripts.MarchingCubes.Materials.VoxelMaterial</a></div><div class="ttdeci">VoxelMaterial</div><div class="ttdef"><b>Definition</b> <a href="VoxelMaterial_8cs_source.html#l00005">VoxelMaterial.cs:6</a></div></div>
+<div class="line"><span class="lineno">  100</span>        <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a> material = GetDominantMaterial(a0, a1, b0, b1, c0, c1, MaterialCount, ref counts);</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>        AddTriangle(</div>
+<div class="line"><span class="lineno">  103</span>            ref VertexMap, ref Vertices, ref Normals, ref Triangles,</div>
+<div class="line"><span class="lineno">  104</span>            vertices[internalA].Pos, vertices[internalA].Key,</div>
+<div class="line"><span class="lineno">  105</span>            vertices[internalC].Pos, vertices[internalC].Key, <span class="comment">// a, c, b (if you do a b c the winding order is incorrect and the wrong faces are being culled)</span></div>
+<div class="line"><span class="lineno">  106</span>            vertices[internalB].Pos, vertices[internalB].Key,</div>
+<div class="line"><span class="lineno">  107</span>            material</div>
+<div class="line"><span class="lineno">  108</span>        );</div>
+<div class="line"><span class="lineno">  109</span>      }</div>
+<div class="line"><span class="lineno">  110</span>    }</div>
+<div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials_html_abc8e3d69cbb4f356ed131432dc31349b"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">_Project.World.Planet.Scripts.MarchingCubes.Materials.VoxelMaterial</a></div><div class="ttdeci">VoxelMaterial</div><div class="ttdef"><b>Definition</b> <a href="VoxelMaterial_8cs_source.html#l00003">VoxelMaterial.cs:4</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BurstMeshGeneratorJob2_8MeshBuilder_8cs_source.html#l00013">AddTriangle()</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00015">Field</a>, <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html#l00008">GetDominantMaterial()</a>, <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00140">GetMcCubeIndexAt()</a>, <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00119">GetMcEdgeMaterials()</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00027">IsoLevel</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00034">MaterialCount</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00019">Normals</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00030">RegularCellClass</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00031">RegularCellData</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00032">RegularVertexData</a>, <a class="el" href="Tables_8cs_source.html#l00980">_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData.TriangleCount</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00020">Triangles</a>, <a class="el" href="Tables_8cs_source.html#l00979">_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData.VertexCount</a>, <a class="el" href="Tables_8cs_source.html#l00977">_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData.vertexIndex</a>, <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html#l00045">VertexInterp()</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00026">VertexMap</a>, and <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00018">Vertices</a>.</p>
+<p class="reference">References <a class="el" href="BurstMeshGeneratorJob2_8MeshBuilder_8cs_source.html#l00013">AddTriangle()</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00015">Field</a>, <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html#l00008">GetDominantMaterial()</a>, <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00135">GetMcCubeIndexAt()</a>, <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00114">GetMcEdgeMaterials()</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00027">IsoLevel</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00034">MaterialCount</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00019">Normals</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00030">RegularCellClass</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00031">RegularCellData</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00032">RegularVertexData</a>, <a class="el" href="Tables_8cs_source.html#l00980">_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData.TriangleCount</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00020">Triangles</a>, <a class="el" href="Tables_8cs_source.html#l00979">_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData.VertexCount</a>, <a class="el" href="Tables_8cs_source.html#l00977">_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData.vertexIndex</a>, <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html#l00045">VertexInterp()</a>, <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00026">VertexMap</a>, and <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00018">Vertices</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00043">ExecuteMarchingCubes()</a>.</p>
 <div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -648,33 +643,33 @@ Static Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html#l00008">8</a> of file <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html">BurstMeshGeneratorJob2.Utils.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   16</span>        {</div>
-<div class="line"><span class="lineno">   17</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; materialCount-1; i++)</div>
-<div class="line"><span class="lineno">   18</span>            {</div>
-<div class="line"><span class="lineno">   19</span>                counts[i] = 0;</div>
-<div class="line"><span class="lineno">   20</span>            }</div>
-<div class="line"><span class="lineno">   21</span>            counts[(int)a]++;</div>
-<div class="line"><span class="lineno">   22</span>            counts[(int)b]++;</div>
-<div class="line"><span class="lineno">   23</span>            counts[(int)c]++;</div>
-<div class="line"><span class="lineno">   24</span>            counts[(int)d]++;</div>
-<div class="line"><span class="lineno">   25</span>            counts[(int)e]++;</div>
-<div class="line"><span class="lineno">   26</span>            counts[(int)f]++;</div>
+<div class="fragment"><div class="line"><span class="lineno">   16</span>    {</div>
+<div class="line"><span class="lineno">   17</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; materialCount - 1; i++)</div>
+<div class="line"><span class="lineno">   18</span>      {</div>
+<div class="line"><span class="lineno">   19</span>        counts[i] = 0;</div>
+<div class="line"><span class="lineno">   20</span>      }</div>
+<div class="line"><span class="lineno">   21</span>      counts[(int)a]++;</div>
+<div class="line"><span class="lineno">   22</span>      counts[(int)b]++;</div>
+<div class="line"><span class="lineno">   23</span>      counts[(int)c]++;</div>
+<div class="line"><span class="lineno">   24</span>      counts[(int)d]++;</div>
+<div class="line"><span class="lineno">   25</span>      counts[(int)e]++;</div>
+<div class="line"><span class="lineno">   26</span>      counts[(int)f]++;</div>
 <div class="line"><span class="lineno">   27</span> </div>
-<div class="line"><span class="lineno">   28</span>            <span class="keywordtype">int</span> max = 0;</div>
-<div class="line"><span class="lineno">   29</span>            <span class="keywordtype">int</span> maxIndex = 0;</div>
+<div class="line"><span class="lineno">   28</span>      <span class="keywordtype">int</span> max = 0;</div>
+<div class="line"><span class="lineno">   29</span>      <span class="keywordtype">int</span> maxIndex = 0;</div>
 <div class="line"><span class="lineno">   30</span> </div>
-<div class="line"><span class="lineno">   31</span>            </div>
-<div class="line"><span class="lineno">   32</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; materialCount-1; i++) <span class="comment">//exclude air (its the last field)</span></div>
-<div class="line"><span class="lineno">   33</span>            {</div>
-<div class="line"><span class="lineno">   34</span>                <span class="keywordflow">if</span> (counts[i] &gt; max)</div>
-<div class="line"><span class="lineno">   35</span>                {</div>
-<div class="line"><span class="lineno">   36</span>                    max = counts[i];</div>
-<div class="line"><span class="lineno">   37</span>                    maxIndex = i;</div>
-<div class="line"><span class="lineno">   38</span>                }</div>
-<div class="line"><span class="lineno">   39</span>            }</div>
+<div class="line"><span class="lineno">   31</span> </div>
+<div class="line"><span class="lineno">   32</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; materialCount - 1; i++) <span class="comment">//exclude air (its the last field)</span></div>
+<div class="line"><span class="lineno">   33</span>      {</div>
+<div class="line"><span class="lineno">   34</span>        <span class="keywordflow">if</span> (counts[i] &gt; max)</div>
+<div class="line"><span class="lineno">   35</span>        {</div>
+<div class="line"><span class="lineno">   36</span>          max = counts[i];</div>
+<div class="line"><span class="lineno">   37</span>          maxIndex = i;</div>
+<div class="line"><span class="lineno">   38</span>        }</div>
+<div class="line"><span class="lineno">   39</span>      }</div>
 <div class="line"><span class="lineno">   40</span> </div>
-<div class="line"><span class="lineno">   41</span>            <span class="keywordflow">return</span> (<a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a>) maxIndex;</div>
-<div class="line"><span class="lineno">   42</span>        }</div>
+<div class="line"><span class="lineno">   41</span>      <span class="keywordflow">return</span> (<a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">VoxelMaterial</a>)maxIndex;</div>
+<div class="line"><span class="lineno">   42</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00010">GenerateMarchingCubesCellAt()</a>.</p>
 <div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -773,22 +768,22 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>an 8-bit index for a unique variation of a cube</dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00140">140</a> of file <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html">BurstMeshGeneratorJob2.MarchingCubes.Generation.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  141</span>        {</div>
-<div class="line"><span class="lineno">  142</span>            <span class="keywordtype">int</span> cubeIndex = 0;</div>
-<div class="line"><span class="lineno">  143</span> </div>
-<div class="line"><span class="lineno">  144</span>            <span class="keywordflow">if</span> (d0 &gt; isoLevel) cubeIndex |= 1; <span class="comment">// the |= operator sets every bit that is set in the right operand to 1 in the left operand also to 1.   </span></div>
-<div class="line"><span class="lineno">  145</span>            <span class="comment">// so if the left number (cubeIndex) is 0b11001000 and the right one (the mask, lets say 4) is 0b00000100 the result of that operation would be 0b11001100</span></div>
-<div class="line"><span class="lineno">  146</span>            <span class="keywordflow">if</span> (d1 &gt; isoLevel) cubeIndex |= 2;</div>
-<div class="line"><span class="lineno">  147</span>            <span class="keywordflow">if</span> (d2 &gt; isoLevel) cubeIndex |= 4;</div>
-<div class="line"><span class="lineno">  148</span>            <span class="keywordflow">if</span> (d3 &gt; isoLevel) cubeIndex |= 8;</div>
-<div class="line"><span class="lineno">  149</span>            <span class="keywordflow">if</span> (d4 &gt; isoLevel) cubeIndex |= 16;</div>
-<div class="line"><span class="lineno">  150</span>            <span class="keywordflow">if</span> (d5 &gt; isoLevel) cubeIndex |= 32;</div>
-<div class="line"><span class="lineno">  151</span>            <span class="keywordflow">if</span> (d6 &gt; isoLevel) cubeIndex |= 64;</div>
-<div class="line"><span class="lineno">  152</span>            <span class="keywordflow">if</span> (d7 &gt; isoLevel) cubeIndex |= 128;</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span>            <span class="keywordflow">return</span> cubeIndex;</div>
-<div class="line"><span class="lineno">  155</span>        }</div>
+<p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00135">135</a> of file <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html">BurstMeshGeneratorJob2.MarchingCubes.Generation.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  136</span>    {</div>
+<div class="line"><span class="lineno">  137</span>      <span class="keywordtype">int</span> cubeIndex = 0;</div>
+<div class="line"><span class="lineno">  138</span> </div>
+<div class="line"><span class="lineno">  139</span>      <span class="keywordflow">if</span> (d0 &gt; isoLevel) cubeIndex |= 1; <span class="comment">// the |= operator sets every bit that is set in the right operand to 1 in the left operand also to 1.   </span></div>
+<div class="line"><span class="lineno">  140</span>                                         <span class="comment">// so if the left number (cubeIndex) is 0b11001000 and the right one (the mask, lets say 4) is 0b00000100 the result of that operation would be 0b11001100</span></div>
+<div class="line"><span class="lineno">  141</span>      <span class="keywordflow">if</span> (d1 &gt; isoLevel) cubeIndex |= 2;</div>
+<div class="line"><span class="lineno">  142</span>      <span class="keywordflow">if</span> (d2 &gt; isoLevel) cubeIndex |= 4;</div>
+<div class="line"><span class="lineno">  143</span>      <span class="keywordflow">if</span> (d3 &gt; isoLevel) cubeIndex |= 8;</div>
+<div class="line"><span class="lineno">  144</span>      <span class="keywordflow">if</span> (d4 &gt; isoLevel) cubeIndex |= 16;</div>
+<div class="line"><span class="lineno">  145</span>      <span class="keywordflow">if</span> (d5 &gt; isoLevel) cubeIndex |= 32;</div>
+<div class="line"><span class="lineno">  146</span>      <span class="keywordflow">if</span> (d6 &gt; isoLevel) cubeIndex |= 64;</div>
+<div class="line"><span class="lineno">  147</span>      <span class="keywordflow">if</span> (d7 &gt; isoLevel) cubeIndex |= 128;</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>      <span class="keywordflow">return</span> cubeIndex;</div>
+<div class="line"><span class="lineno">  150</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00010">GenerateMarchingCubesCellAt()</a>.</p>
 <div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -846,15 +841,15 @@ Static Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00119">119</a> of file <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html">BurstMeshGeneratorJob2.MarchingCubes.Generation.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  124</span>        {</div>
-<div class="line"><span class="lineno">  125</span>            <span class="keywordtype">int</span> cornerA = (vertexData &gt;&gt; 4) &amp; 0xF;</div>
-<div class="line"><span class="lineno">  126</span>            <span class="keywordtype">int</span> cornerB = vertexData &amp; 0xF;</div>
-<div class="line"><span class="lineno">  127</span> </div>
-<div class="line"><span class="lineno">  128</span>            a = cornerData[cornerA].Item3;</div>
-<div class="line"><span class="lineno">  129</span> </div>
-<div class="line"><span class="lineno">  130</span>            b = cornerData[cornerB].Item3;</div>
-<div class="line"><span class="lineno">  131</span>        }</div>
+<p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00114">114</a> of file <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html">BurstMeshGeneratorJob2.MarchingCubes.Generation.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  119</span>    {</div>
+<div class="line"><span class="lineno">  120</span>      <span class="keywordtype">int</span> cornerA = (vertexData &gt;&gt; 4) &amp; 0xF;</div>
+<div class="line"><span class="lineno">  121</span>      <span class="keywordtype">int</span> cornerB = vertexData &amp; 0xF;</div>
+<div class="line"><span class="lineno">  122</span> </div>
+<div class="line"><span class="lineno">  123</span>      a = cornerData[cornerA].Item3;</div>
+<div class="line"><span class="lineno">  124</span> </div>
+<div class="line"><span class="lineno">  125</span>      b = cornerData[cornerB].Item3;</div>
+<div class="line"><span class="lineno">  126</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="BurstMeshGeneratorJob2_8MarchingCubes_8Generation_8cs_source.html#l00010">GenerateMarchingCubesCellAt()</a>.</p>
 <div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -1057,23 +1052,23 @@ Static Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html#l00045">45</a> of file <a class="el" href="BurstMeshGeneratorJob2_8Utils_8cs_source.html">BurstMeshGeneratorJob2.Utils.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   46</span>        {</div>
-<div class="line"><span class="lineno">   47</span>            float3 p;</div>
+<div class="fragment"><div class="line"><span class="lineno">   46</span>    {</div>
+<div class="line"><span class="lineno">   47</span>      float3 p;</div>
 <div class="line"><span class="lineno">   48</span> </div>
-<div class="line"><span class="lineno">   49</span>            <span class="keywordflow">if</span> (math.abs(isoLevel - valP1) &lt; 0.00001)</div>
-<div class="line"><span class="lineno">   50</span>                <span class="keywordflow">return</span> <span class="keyword">new</span> float3(p1.x, p1.y, p1.z) * CellSize;</div>
-<div class="line"><span class="lineno">   51</span>            <span class="keywordflow">if</span> (math.abs(isoLevel - valP2) &lt; 0.00001)</div>
-<div class="line"><span class="lineno">   52</span>                <span class="keywordflow">return</span> <span class="keyword">new</span> float3(p2.x, p2.y, p2.z) * CellSize;</div>
-<div class="line"><span class="lineno">   53</span>            <span class="keywordflow">if</span> (math.abs(valP1 - valP2) &lt; 0.00001)</div>
-<div class="line"><span class="lineno">   54</span>                <span class="keywordflow">return</span> <span class="keyword">new</span> float3(p1.x, p1.y, p1.z) * CellSize;</div>
+<div class="line"><span class="lineno">   49</span>      <span class="keywordflow">if</span> (math.abs(isoLevel - valP1) &lt; 0.00001)</div>
+<div class="line"><span class="lineno">   50</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> float3(p1.x, p1.y, p1.z) * CellSize;</div>
+<div class="line"><span class="lineno">   51</span>      <span class="keywordflow">if</span> (math.abs(isoLevel - valP2) &lt; 0.00001)</div>
+<div class="line"><span class="lineno">   52</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> float3(p2.x, p2.y, p2.z) * CellSize;</div>
+<div class="line"><span class="lineno">   53</span>      <span class="keywordflow">if</span> (math.abs(valP1 - valP2) &lt; 0.00001)</div>
+<div class="line"><span class="lineno">   54</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> float3(p1.x, p1.y, p1.z) * CellSize;</div>
 <div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>            <span class="keywordtype">float</span> mu = (isoLevel - valP1) / (valP2 - valP1);</div>
-<div class="line"><span class="lineno">   57</span>            p.x = p1.x + mu * (p2.x - p1.x);</div>
-<div class="line"><span class="lineno">   58</span>            p.y = p1.y + mu * (p2.y - p1.y);</div>
-<div class="line"><span class="lineno">   59</span>            p.z = p1.z + mu * (p2.z - p1.z);</div>
+<div class="line"><span class="lineno">   56</span>      <span class="keywordtype">float</span> mu = (isoLevel - valP1) / (valP2 - valP1);</div>
+<div class="line"><span class="lineno">   57</span>      p.x = p1.x + mu * (p2.x - p1.x);</div>
+<div class="line"><span class="lineno">   58</span>      p.y = p1.y + mu * (p2.y - p1.y);</div>
+<div class="line"><span class="lineno">   59</span>      p.z = p1.z + mu * (p2.z - p1.z);</div>
 <div class="line"><span class="lineno">   60</span> </div>
-<div class="line"><span class="lineno">   61</span>            <span class="keywordflow">return</span> p * CellSize;</div>
-<div class="line"><span class="lineno">   62</span>        }</div>
+<div class="line"><span class="lineno">   61</span>      <span class="keywordflow">return</span> p * CellSize;</div>
+<div class="line"><span class="lineno">   62</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="BurstMeshGeneratorJob2_8cs_source.html#l00016">CellSize</a>.</p>
 

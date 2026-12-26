@@ -161,14 +161,14 @@ Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html#l00020">20</a> of file <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html">BurstSphericalNoiseSamplerJob.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   21</span>        {</div>
-<div class="line"><span class="lineno">   22</span>            Voxel voxel = <span class="keyword">new</span> Voxel();</div>
-<div class="line"><span class="lineno">   23</span>            float3 worldPos = ToWorldPos(index);</div>
-<div class="line"><span class="lineno">   24</span>            </div>
-<div class="line"><span class="lineno">   25</span>            (voxel.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a3a863b6b0ed93ee5e10478ca9db293ca">Density</a>, voxel.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a059d5fbec89482fc975d6e202e8b3193">VoxelMaterial</a>) = BurstSphericalNoiseGenerator.GenerateAt(worldPos, Config);</div>
-<div class="line"><span class="lineno">   26</span>            </div>
-<div class="line"><span class="lineno">   27</span>            Fields[index] = voxel;</div>
-<div class="line"><span class="lineno">   28</span>        }</div>
+<div class="fragment"><div class="line"><span class="lineno">   21</span>    {</div>
+<div class="line"><span class="lineno">   22</span>      Voxel voxel = <span class="keyword">new</span> Voxel();</div>
+<div class="line"><span class="lineno">   23</span>      float3 worldPos = ToWorldPos(index);</div>
+<div class="line"><span class="lineno">   24</span> </div>
+<div class="line"><span class="lineno">   25</span>      (voxel.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a3a863b6b0ed93ee5e10478ca9db293ca">Density</a>, voxel.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a059d5fbec89482fc975d6e202e8b3193">VoxelMaterial</a>) = BurstSphericalNoiseGenerator.GenerateAt(worldPos, Config);</div>
+<div class="line"><span class="lineno">   26</span> </div>
+<div class="line"><span class="lineno">   27</span>      Fields[index] = voxel;</div>
+<div class="line"><span class="lineno">   28</span>    }</div>
 <div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel_html_a059d5fbec89482fc975d6e202e8b3193"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a059d5fbec89482fc975d6e202e8b3193">_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.Voxel.VoxelMaterial</a></div><div class="ttdeci">VoxelMaterial VoxelMaterial</div><div class="ttdef"><b>Definition</b> <a href="Voxel_8cs_source.html#l00008">Voxel.cs:8</a></div></div>
 <div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel_html_a3a863b6b0ed93ee5e10478ca9db293ca"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a3a863b6b0ed93ee5e10478ca9db293ca">_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.Voxel.Density</a></div><div class="ttdeci">float Density</div><div class="ttdef"><b>Definition</b> <a href="Voxel_8cs_source.html#l00007">Voxel.cs:7</a></div></div>
 </div><!-- fragment -->
@@ -213,16 +213,16 @@ Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html#l00030">30</a> of file <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html">BurstSphericalNoiseSamplerJob.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   31</span>        {</div>
-<div class="line"><span class="lineno">   32</span>            <span class="keywordtype">int</span> x = index % Resolution;</div>
-<div class="line"><span class="lineno">   33</span>            <span class="keywordtype">int</span> y = (index / Resolution) % Resolution;</div>
-<div class="line"><span class="lineno">   34</span>            <span class="keywordtype">int</span> z = index / (Resolution * Resolution);</div>
+<div class="fragment"><div class="line"><span class="lineno">   31</span>    {</div>
+<div class="line"><span class="lineno">   32</span>      <span class="keywordtype">int</span> x = index % Resolution;</div>
+<div class="line"><span class="lineno">   33</span>      <span class="keywordtype">int</span> y = (index / Resolution) % Resolution;</div>
+<div class="line"><span class="lineno">   34</span>      <span class="keywordtype">int</span> z = index / (Resolution * Resolution);</div>
 <div class="line"><span class="lineno">   35</span> </div>
-<div class="line"><span class="lineno">   36</span>            <span class="keywordflow">if</span> (Resolution &lt;= 1) <span class="keywordflow">return</span> Min + (Max-Min) * 0.5f;</div>
+<div class="line"><span class="lineno">   36</span>      <span class="keywordflow">if</span> (Resolution &lt;= 1) <span class="keywordflow">return</span> Min + (Max - Min) * 0.5f;</div>
 <div class="line"><span class="lineno">   37</span> </div>
-<div class="line"><span class="lineno">   38</span>            float3 step = (Max-Min) / (Resolution - 1f);</div>
-<div class="line"><span class="lineno">   39</span>            <span class="keywordflow">return</span> <span class="keyword">new</span> float3(x, y, z) * step + Min;</div>
-<div class="line"><span class="lineno">   40</span>        }</div>
+<div class="line"><span class="lineno">   38</span>      float3 step = (Max - Min) / (Resolution - 1f);</div>
+<div class="line"><span class="lineno">   39</span>      <span class="keywordflow">return</span> <span class="keyword">new</span> float3(x, y, z) * step + Min;</div>
+<div class="line"><span class="lineno">   40</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html#l00016">Max</a>, <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html#l00015">Min</a>, and <a class="el" href="BurstSphericalNoiseSamplerJob_8cs_source.html#l00014">Resolution</a>.</p>
 

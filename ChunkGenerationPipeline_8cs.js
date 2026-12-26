@@ -1,5 +1,6 @@
 var ChunkGenerationPipeline_8cs =
 [
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline" ],
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline_1_1ActiveJob.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline_1_1ActiveJob" ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGeneration.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGeneration" ]
 ];

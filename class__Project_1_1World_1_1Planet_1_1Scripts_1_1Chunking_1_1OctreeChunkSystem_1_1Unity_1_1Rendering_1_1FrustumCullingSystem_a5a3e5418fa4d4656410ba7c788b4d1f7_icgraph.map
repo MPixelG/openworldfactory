@@ -1,8 +1,0 @@
-<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.FrustumCullingSystem.Traverse" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.FrustumCullingSystem.Traverse">
-<area shape="rect" id="Node000001" title=" " alt="" coords="772,29,1069,91"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="983,15,961,11,921,8,887,10,864,15,853,22,850,31,847,27,848,18,862,10,886,5,921,3,962,6,988,16"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1FrustumCullingSystem.html#a8c063acf8a6adac3a759119a365a9f6c" title=" " alt="" coords="343,29,724,91"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="754,60,725,63,724,58,759,60"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1FrustumCullingSystem.html#a00c033be3e53a4880e09fee98679d6f8" title=" " alt="" coords="5,29,295,91"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="324,60,295,63,295,58,330,60"/>
-</map>

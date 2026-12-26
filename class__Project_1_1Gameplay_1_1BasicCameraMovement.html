@@ -136,11 +136,11 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a1058fc2399ac31737c4f7d32514001cd" id="r_a1058fc2399ac31737c4f7d32514001cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1058fc2399ac31737c4f7d32514001cd">OnDisable</a> ()</td></tr>
 <tr class="memitem:a186fb7e99c95dd425a71daa2f4f0daf9" id="r_a186fb7e99c95dd425a71daa2f4f0daf9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a186fb7e99c95dd425a71daa2f4f0daf9">Update</a> ()</td></tr>
 <tr class="memitem:a2281bbb727856c1bd6ddde1f85e82db2" id="r_a2281bbb727856c1bd6ddde1f85e82db2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2281bbb727856c1bd6ddde1f85e82db2">UpdateInput</a> ()</td></tr>
-<tr class="memitem:ac79f769cc17b42025917e38d6ad6b9f6" id="r_ac79f769cc17b42025917e38d6ad6b9f6"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac79f769cc17b42025917e38d6ad6b9f6">GetAccelerationVector</a> ()</td></tr>
+<tr class="memitem:ac79f769cc17b42025917e38d6ad6b9f6" id="r_ac79f769cc17b42025917e38d6ad6b9f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac79f769cc17b42025917e38d6ad6b9f6">GetAccelerationVector</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:ad0224ad98800295405e6ca6f9cb7edc6" id="r_ad0224ad98800295405e6ca6f9cb7edc6"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0224ad98800295405e6ca6f9cb7edc6">_velocity</a></td></tr>
+<tr class="memitem:ad0224ad98800295405e6ca6f9cb7edc6" id="r_ad0224ad98800295405e6ca6f9cb7edc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0224ad98800295405e6ca6f9cb7edc6">_velocity</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Basic free-fly camera movement using the new Unity Input System. </p>
@@ -157,7 +157,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3 _Project.Gameplay.BasicCameraMovement.GetAccelerationVector </td>
+          <td class="memname"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> _Project.Gameplay.BasicCameraMovement.GetAccelerationVector </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -172,29 +172,29 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00096">96</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   97</span>        {</div>
-<div class="line"><span class="lineno">   98</span>            Vector3 moveInput = Vector3.zero;</div>
+<div class="line"><span class="lineno">   98</span>            <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> moveInput = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero;</div>
 <div class="line"><span class="lineno">   99</span> </div>
 <div class="line"><span class="lineno">  100</span>            Keyboard kb = Keyboard.current;</div>
 <div class="line"><span class="lineno">  101</span> </div>
 <div class="line"><span class="lineno">  102</span>            <span class="keywordflow">if</span> (kb.wKey.isPressed)</div>
-<div class="line"><span class="lineno">  103</span>                moveInput += Vector3.forward;</div>
+<div class="line"><span class="lineno">  103</span>                moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.forward;</div>
 <div class="line"><span class="lineno">  104</span> </div>
 <div class="line"><span class="lineno">  105</span>            <span class="keywordflow">if</span> (kb.sKey.isPressed)</div>
-<div class="line"><span class="lineno">  106</span>                moveInput += Vector3.back;</div>
+<div class="line"><span class="lineno">  106</span>                moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.back;</div>
 <div class="line"><span class="lineno">  107</span> </div>
 <div class="line"><span class="lineno">  108</span>            <span class="keywordflow">if</span> (kb.aKey.isPressed)</div>
-<div class="line"><span class="lineno">  109</span>                moveInput += Vector3.left;</div>
+<div class="line"><span class="lineno">  109</span>                moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.left;</div>
 <div class="line"><span class="lineno">  110</span> </div>
 <div class="line"><span class="lineno">  111</span>            <span class="keywordflow">if</span> (kb.dKey.isPressed)</div>
-<div class="line"><span class="lineno">  112</span>                moveInput += Vector3.right;</div>
+<div class="line"><span class="lineno">  112</span>                moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.right;</div>
 <div class="line"><span class="lineno">  113</span> </div>
 <div class="line"><span class="lineno">  114</span>            <span class="keywordflow">if</span> (kb.eKey.isPressed)</div>
-<div class="line"><span class="lineno">  115</span>                moveInput += Vector3.up;</div>
+<div class="line"><span class="lineno">  115</span>                moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up;</div>
 <div class="line"><span class="lineno">  116</span> </div>
 <div class="line"><span class="lineno">  117</span>            <span class="keywordflow">if</span> (kb.qKey.isPressed)</div>
-<div class="line"><span class="lineno">  118</span>                moveInput += Vector3.down;</div>
+<div class="line"><span class="lineno">  118</span>                moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.down;</div>
 <div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>            Vector3 direction =</div>
+<div class="line"><span class="lineno">  120</span>            <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> direction =</div>
 <div class="line"><span class="lineno">  121</span>                transform.TransformVector(moveInput.normalized);</div>
 <div class="line"><span class="lineno">  122</span> </div>
 <div class="line"><span class="lineno">  123</span>            <span class="keywordtype">float</span> currentAcceleration = acceleration;</div>
@@ -204,6 +204,7 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  127</span> </div>
 <div class="line"><span class="lineno">  128</span>            <span class="keywordflow">return</span> direction * currentAcceleration;</div>
 <div class="line"><span class="lineno">  129</span>        }</div>
+<div class="ttc" id="aMeshData_8cs_html_af3326292fdd04d2b384b6d781d9594f6"><div class="ttname"><a href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a></div><div class="ttdeci">UnityEngine.Vector3 Vector3</div><div class="ttdef"><b>Definition</b> <a href="MeshData_8cs_source.html#l00004">MeshData.cs:4</a></div></div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00012">acceleration</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00013">accSprintMultiplier</a>.</p>
 
@@ -321,9 +322,9 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   54</span>                Focused = <span class="keyword">true</span>;</div>
 <div class="line"><span class="lineno">   55</span> </div>
 <div class="line"><span class="lineno">   56</span>            <span class="comment">// Damping</span></div>
-<div class="line"><span class="lineno">   57</span>            _velocity = Vector3.Lerp(</div>
+<div class="line"><span class="lineno">   57</span>            _velocity = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.Lerp(</div>
 <div class="line"><span class="lineno">   58</span>                _velocity,</div>
-<div class="line"><span class="lineno">   59</span>                Vector3.zero,</div>
+<div class="line"><span class="lineno">   59</span>                <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero,</div>
 <div class="line"><span class="lineno">   60</span>                dampingCoefficient * Time.deltaTime</div>
 <div class="line"><span class="lineno">   61</span>            );</div>
 <div class="line"><span class="lineno">   62</span> </div>
@@ -385,12 +386,12 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   78</span> </div>
 <div class="line"><span class="lineno">   79</span>            Quaternion horiz = Quaternion.AngleAxis(</div>
 <div class="line"><span class="lineno">   80</span>                mouseDelta.x,</div>
-<div class="line"><span class="lineno">   81</span>                Vector3.up</div>
+<div class="line"><span class="lineno">   81</span>                <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up</div>
 <div class="line"><span class="lineno">   82</span>            );</div>
 <div class="line"><span class="lineno">   83</span> </div>
 <div class="line"><span class="lineno">   84</span>            Quaternion vert = Quaternion.AngleAxis(</div>
 <div class="line"><span class="lineno">   85</span>                -mouseDelta.y,</div>
-<div class="line"><span class="lineno">   86</span>                Vector3.right</div>
+<div class="line"><span class="lineno">   86</span>                <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.right</div>
 <div class="line"><span class="lineno">   87</span>            );</div>
 <div class="line"><span class="lineno">   88</span> </div>
 <div class="line"><span class="lineno">   89</span>            transform.rotation = horiz * rotation * vert;</div>
@@ -439,7 +440,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Vector3 _Project.Gameplay.BasicCameraMovement._velocity</td>
+          <td class="memname"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> _Project.Gameplay.BasicCameraMovement._velocity</td>
         </tr>
       </table>
   </td>

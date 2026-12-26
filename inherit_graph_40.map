@@ -1,9 +1,23 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,91,134,119"/>
-<area shape="rect" id="Node000001" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html" title=" " alt="" coords="220,5,421,50"/>
-<area shape="poly" id="edge19_Node000000_Node000001" title=" " alt="" coords="118,83,181,60,224,49,219,52,182,65,120,87"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html" title=" " alt="" coords="190,74,450,136"/>
-<area shape="poly" id="edge20_Node000000_Node000002" title=" " alt="" coords="149,102,192,104,187,106,150,108"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html" title=" " alt="" coords="182,160,459,205"/>
-<area shape="poly" id="edge21_Node000000_Node000003" title=" " alt="" coords="119,122,182,145,224,159,219,160,181,150,119,128"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,330,129,358"/>
+<area shape="rect" id="Node000001" href="$class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapRenderer.html" title="Generates a spherical terrain preview mesh by sampling the same world&#45;gen noise as the 3D pipeline...." alt="" coords="199,5,414,50"/>
+<area shape="poly" id="edge9_Node000000_Node000001" title=" " alt="" coords="68,314,77,260,96,192,109,156,127,121,149,89,175,60,200,45,197,50,178,64,153,92,132,124,114,158,101,193,82,261,74,315"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html" title="Real&#45;time debug visualizer for world generation. Displays a 2D height map preview that updates when p..." alt="" coords="188,75,426,119"/>
+<area shape="poly" id="edge10_Node000000_Node000002" title=" " alt="" coords="73,314,85,272,106,223,135,172,154,150,175,130,196,118,193,122,178,134,158,153,140,176,111,225,90,274,78,315"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1Gameplay_1_1BasicCameraMovement.html" title="Basic free&#45;fly camera movement using the new Unity Input System." alt="" coords="191,144,423,189"/>
+<area shape="poly" id="edge11_Node000000_Node000003" title=" " alt="" coords="80,315,117,256,144,225,175,199,200,187,197,191,178,203,148,229,122,259,84,317"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1Rendering_1_1Debug_1_1BillboardText.html" title=" " alt="" coords="210,213,404,258"/>
+<area shape="poly" id="edge12_Node000000_Node000004" title=" " alt="" coords="95,318,133,292,176,268,211,256,208,260,178,273,136,296,100,322"/>
+<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html" title=" " alt="" coords="201,283,413,327"/>
+<area shape="poly" id="edge13_Node000000_Node000005" title=" " alt="" coords="142,329,202,320,199,324,145,334"/>
+<area shape="rect" id="Node000006" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetSettings.html" title=" " alt="" coords="177,352,437,413"/>
+<area shape="poly" id="edge14_Node000000_Node000006" title=" " alt="" coords="143,354,179,360,174,363,145,358"/>
+<area shape="rect" id="Node000007" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html" title=" " alt="" coords="177,437,437,498"/>
+<area shape="poly" id="edge15_Node000000_Node000007" title=" " alt="" coords="95,365,134,395,178,423,203,435,198,437,175,427,131,399,96,370"/>
+<area shape="rect" id="Node000008" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1Planet.html" title=" " alt="" coords="201,523,412,567"/>
+<area shape="poly" id="edge16_Node000000_Node000008" title=" " alt="" coords="79,369,96,403,118,440,145,477,178,508,204,524,199,525,175,512,141,481,113,443,92,406,79,375"/>
+<area shape="rect" id="Node000009" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1PlanetCube.html" title=" " alt="" coords="201,592,412,637"/>
+<area shape="poly" id="edge17_Node000000_Node000009" title=" " alt="" coords="74,370,87,418,107,473,137,530,156,555,178,578,204,595,198,595,175,582,152,559,132,533,102,475,82,419,73,375"/>
+<area shape="rect" id="Node000010" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1v2_1_1Unity_1_1PlanetBootstrap.html" title=" " alt="" coords="191,661,422,706"/>
+<area shape="poly" id="edge18_Node000000_Node000010" title=" " alt="" coords="70,371,80,431,97,505,111,544,129,582,151,616,178,647,196,661,190,661,175,651,147,620,124,584,106,546,92,507,75,432,70,376"/>
 </map>

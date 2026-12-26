@@ -112,6 +112,8 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a7cbe8f98618d4aa03d697d629553523c"><td class="mdescLeft">&#160;</td><td class="mdescRight">the morton code of the node is a unique identifier for the node that encodes its position in the octree. it is calculated by using 3 bits per layer. since every node has 8 child nodes, we can use 3 bits to encode which child node it is. so the first 3 bits of the morton code would indicate which child node of the root node it is, the next 3 bits would indicate which child node of that node it is and so on. this way we can easily calculate the morton code of any node by just shifting the bits and adding the child index at each layer. for example, you could represent a morton code of 0b010110011101 as 2535, indicating that its child index 2, then 5, then 3 and then 5 of the root node. and theres another problem that might occur. since hashing (and thus the use in a hash map as a key for example) is way faster if only one ulong is used we need to also store the depth in that morton code however theres a problem. for the computer 0b000000 and 0b000000000 is the same, even though the second one has a deeper depth. we can resolve that problem by adding a leading 1 (sentinel bit) at the end of our code. so it would be 0b0000001 and 0000000001, so the computer knows the difference.  <br /></td></tr>
 <tr class="memitem:ad6710a7aceeb3e0fb784d7afdb7376e7" id="r_ad6710a7aceeb3e0fb784d7afdb7376e7"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6710a7aceeb3e0fb784d7afdb7376e7">ChildMask</a></td></tr>
 <tr class="memdesc:ad6710a7aceeb3e0fb784d7afdb7376e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">an octree node can have up to 8 children. every bit of this byte represents one child. so 0b01010001 would indicate that that node has a bottom left front, top left front and top left back child, but no other children. this is how i chose to count the corners:  <br /></td></tr>
+<tr class="memitem:a3354472fe7d5e69926a8d7206d700479" id="r_a3354472fe7d5e69926a8d7206d700479"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3354472fe7d5e69926a8d7206d700479">MaxLod</a></td></tr>
+<tr class="memdesc:a3354472fe7d5e69926a8d7206d700479"><td class="mdescLeft">&#160;</td><td class="mdescRight">the highest lod this node can be rendered at. the lod of a node describes the resolution of its mesh, while its depth describes how large its area is. since the underlying density field is sampled at a fixed rate per world unit, a node can not resolve more detail than the sampling grid provides. the finer the sampling grid gets relative to the node's area, the more detail the node can hold, so the maximum lod grows with the depth of the node:  <br /></td></tr>
 <tr class="memitem:a40ecb0ef3fa3d3a6c0acbcb36e631b1a" id="r_a40ecb0ef3fa3d3a6c0acbcb36e631b1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40ecb0ef3fa3d3a6c0acbcb36e631b1a">State</a></td></tr>
 <tr class="memdesc:a40ecb0ef3fa3d3a6c0acbcb36e631b1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">the state of the node is either empty, full, mixed or unknown. if its empty, it means that the density field is below the isolevel everywhere in that node. if its full, it means that the density field is above the isolevel everywhere in that node. if its mixed, it means that the density field is above the isolevel in some places and below it in others. and if its unknown, it means that we haven't sampled the density field for that node yet. this way we can easily skip over completely empty or completely full density fields when we mesh it since theres only a mesh if the isosurface slices through that chunk  <br /></td></tr>
 </table>
@@ -144,7 +146,27 @@ Public Attributes</h2></td></tr>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00033">33</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="FrustumCullingSystem_8cs_source.html#l00051">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.FrustumCullingSystem.Traverse()</a>.</p>
+</div>
+</div>
+<a id="a3354472fe7d5e69926a8d7206d700479" name="a3354472fe7d5e69926a8d7206d700479"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3354472fe7d5e69926a8d7206d700479">&#9670;&#160;</a></span>MaxLod</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">byte _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.MaxLod</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the highest lod this node can be rendered at. the lod of a node describes the resolution of its mesh, while its depth describes how large its area is. since the underlying density field is sampled at a fixed rate per world unit, a node can not resolve more detail than the sampling grid provides. the finer the sampling grid gets relative to the node's area, the more detail the node can hold, so the maximum lod grows with the depth of the node: </p>
+<div class="fragment"><div class="line">maxLod = maxDepth - depth</div>
+</div><!-- fragment --><p> this keeps the invariant <code>lod + depth &lt;= maxDepth</code> for every node, i.e. the combined detail budget of a node never exceeds the depth of the tree. </p>
+
+<p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00044">44</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00176">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode()</a>.</p>
 
 </div>
 </div>
@@ -164,7 +186,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00015">15</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00170">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00052">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="OctreeBuilder_8cs_source.html#l00176">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00053">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.Update()</a>.</p>
 
 </div>
 </div>
@@ -182,9 +204,9 @@ Public Attributes</h2></td></tr>
 
 <p>the state of the node is either empty, full, mixed or unknown. if its empty, it means that the density field is below the isolevel everywhere in that node. if its full, it means that the density field is above the isolevel everywhere in that node. if its mixed, it means that the density field is above the isolevel in some places and below it in others. and if its unknown, it means that we haven't sampled the density field for that node yet. this way we can easily skip over completely empty or completely full density fields when we mesh it since theres only a mesh if the isosurface slices through that chunk </p>
 
-<p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00043">43</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OctreeNode_8cs_source.html#l00054">54</a> of file <a class="el" href="OctreeNode_8cs_source.html">OctreeNode.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00150">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.OnDrawGizmos()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00310">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.OnDrawGizmos()</a>.</p>
 
 </div>
 </div>

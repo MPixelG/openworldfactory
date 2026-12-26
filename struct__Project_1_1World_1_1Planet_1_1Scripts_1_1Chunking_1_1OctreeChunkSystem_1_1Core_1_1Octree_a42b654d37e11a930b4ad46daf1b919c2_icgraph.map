@@ -1,0 +1,13 @@
+<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Octree.PackLookupValue" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Octree.PackLookupValue">
+<area shape="rect" id="Node000001" title="packs a node index and the maximum lod of the node into a single lookup value. the index occupies the..." alt="" coords="1299,48,1556,110"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abd929932781a40f1ab81aad889ce7ce0" title=" " alt="" coords="993,48,1251,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1280,79,1251,81,1251,76,1285,79"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a397a0e8aeed118ccefa3cf1944563f5d" title=" " alt="" coords="688,48,945,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="975,79,946,81,946,76,980,79"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abb4ca11563744de7cfe452dcbe99cc01" title=" " alt="" coords="347,5,604,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="670,61,604,55,604,50,676,61"/>
+<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a76e6599e2ad3a672e06550aed6421e4b" title=" " alt="" coords="311,91,640,152"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="675,97,640,104,640,98,670,97"/>
+<area shape="rect" id="Node000006" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abee00fca8218ffb9db3ff0f2709ea250" title=" " alt="" coords="5,91,263,152"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="292,122,263,124,263,119,298,121"/>
+</map>

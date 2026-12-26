@@ -58,6 +58,7 @@ var NAVTREEINDEX0 =
 "MaterialDatabase_8cs.html":[2,0,3,1,0,0,1,2,1],
 "MaterialDatabase_8cs_source.html":[2,0,3,1,0,0,1,2,1],
 "MeshData_8cs.html":[2,0,3,1,0,2,2,2],
+"MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6":[2,0,3,1,0,2,2,2,2],
 "MeshData_8cs_source.html":[2,0,3,1,0,2,2,2],
 "MortonCodeHelper_8cs.html":[2,0,3,1,0,0,1,0,1],
 "MortonCodeHelper_8cs_source.html":[2,0,3,1,0,0,1,0,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a081f072b931669aae07bc6f7a82fd7a4":[1,0,0,3,0,0,4,7],
 "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a0e63236301800f75a73ffa4d7310ae60":[1,0,0,3,0,0,4,20],
 "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a11dfe0e4d7e310cfcf4fe2b816778ca8":[1,0,0,3,0,0,4,2],
-"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a22bba5f885f804de3a6432592a16e6ed":[1,0,0,3,0,0,4,33],
-"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a2ed8729f67544a784d130ef0b9f0350a":[1,0,0,3,0,0,4,3]
+"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a22bba5f885f804de3a6432592a16e6ed":[1,0,0,3,0,0,4,33]
 };

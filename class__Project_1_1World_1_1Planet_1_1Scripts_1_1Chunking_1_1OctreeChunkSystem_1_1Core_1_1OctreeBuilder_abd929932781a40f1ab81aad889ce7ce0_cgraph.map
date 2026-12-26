@@ -1,0 +1,5 @@
+<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.AddNode">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,263,67"/>
+<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html#a42b654d37e11a930b4ad46daf1b919c2" title="packs a node index and the maximum lod of the node into a single lookup value. the index occupies the..." alt="" coords="311,5,568,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,34,297,36,292,36,263,39"/>
+</map>
