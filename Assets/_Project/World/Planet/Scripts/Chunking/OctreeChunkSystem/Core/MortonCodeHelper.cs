@@ -54,7 +54,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     /// returns the morton code for the given 3d coordinate and depth. the coordinate should be in the range of [0, 2^depth) for each axis, where depth is the maximum depth of the octree.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Morton128 EncodeToMorton(this int3 coord, byte depth, byte lod)
+    public static Morton128 EncodeToMorton(this int3 coord, byte depth)
     {
       // we can encode the 3d coordinate into a morton code by interleaving the bits of the x, y and z coordinates
       Morton128 morton = ExpandBits128((uint)coord.x) |
@@ -66,7 +66,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       Morton128 sentinel = sentinelBit < 64 ? new Morton128(1ul << sentinelBit, 0) : new Morton128(0, 1ul << (sentinelBit - 64));
 
       Morton128 result = morton | sentinel;
-      result.Lod = lod;
 
       return result;
     }
@@ -77,15 +76,13 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int3 DecodeToCoord(this Morton128 morton)
     {
-      ulong cleanHigh = morton.High & Morton128.DataMaskHigh; // get the upper ulong from the morton code without the lod. we only need to do this for the upper ulong because the lod is always stored in this ulong, not the other one.
-
-
       //lzcnt returns the number of leading zeros, so we subtract that from 63 to get the index of the highest set bit (the sentinel bit). However if the second ulong is not even used the sentinel bit is stored in the first ulong. thats why we need to check bot ulongs.
-      int highestBitIndex = cleanHigh != 0 ? 127 - math.lzcnt(cleanHigh) : 63 - math.lzcnt(morton.Low);
+      int highestBitIndex = morton.High != 0 ? 127 - math.lzcnt(morton.High) : 63 - math.lzcnt(morton.Low);
+
 
       Morton128 mask = highestBitIndex < 64 ? new Morton128((1ul << highestBitIndex) - 1ul, 0) : new Morton128(0, (1ul << highestBitIndex) - 1ul); // a mask that sets all bits below that sentinel bit to 1 and all bits above to 0
 
-      Morton128 rawMorton = new Morton128(morton.Low, cleanHigh) & mask;
+      Morton128 rawMorton = new Morton128(morton.Low, morton.High) & mask;
 
 
       // now we can extract the x, y and z coordinates by compacting the bits. since we know that the x bits are at position 0, 3, 6... we can just shift the raw morton code to the right by 0, 1 and 2 bits and then compact the bits to get the original coordinates.
@@ -102,7 +99,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static byte GetDepth(this Morton128 morton)
     {
-      ulong cleanHigh = morton.High & Morton128.DataMaskHigh; // same as in DecodeToCoord
+      ulong cleanHigh = morton.High; // same as in DecodeToCoord
 
       int highestBitIndex = cleanHigh != 0 ? 127 - math.lzcnt(cleanHigh) : 63 - math.lzcnt(morton.Low);
       return (byte)(highestBitIndex / 3);
@@ -112,11 +109,9 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     /// returns the morton code of the child node
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Morton128 GetParent(this Morton128 morton, byte? newLod)
+    public static Morton128 GetParent(this Morton128 morton)
     {
-      ulong lodBits = newLod.HasValue ? ((ulong)(newLod.Value & 0x3F) << Morton128.LodShift) : (morton.High & Morton128.LodMaskHigh);
-      Morton128 stripped = new Morton128(morton.Low, morton.High & Morton128.DataMaskHigh) >> 3;
-      stripped.High |= lodBits;
+      Morton128 stripped = new Morton128(morton.Low, morton.High) >> 3;
       return stripped; //TODO: explaination
     }
 
@@ -124,12 +119,10 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     /// adds a new child index and returns the morton code of the child node. the child index is a value between 0 and 7 that indicates which child node it is.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Morton128 AppendChild(this Morton128 morton, byte childIndex, byte? newLod)
+    public static Morton128 AppendChild(this Morton128 morton, byte childIndex)
     {
-      ulong lodBits = newLod.HasValue ? ((ulong)(newLod.Value & 0x3F) << Morton128.LodShift) : (morton.High & Morton128.LodMaskHigh);
-      Morton128 stripped = new Morton128(morton.Low, morton.High & Morton128.DataMaskHigh) << 3;
+      Morton128 stripped = new Morton128(morton.Low, morton.High) << 3;
       stripped.Low |= childIndex;
-      stripped.High = (stripped.High & Morton128.DataMaskHigh) | lodBits;
       return stripped; //TODO: explaination
     }
   }

@@ -48,20 +48,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data
       return mortonCodes;
     }
 
-    public void SetLODAt(Morton128 mortonCode, byte lod)
-    {
-      ChunkData chunkData = _chunks.ContainsKey(mortonCode) ? _chunks[mortonCode] : new ChunkData() { MortonCode = mortonCode, LOD = lod };
-      chunkData.LOD = lod;
-
-      _chunks[mortonCode] = chunkData;
-    }
-
-    public byte? GetLODAt(Morton128 mortonCode)
-    {
-      bool containsValue = _chunks.TryGetValue(mortonCode, out ChunkData data);
-      return containsValue ? data.LOD : null;
-    }
-
     public void Clear()
     {
       _chunks.Clear();

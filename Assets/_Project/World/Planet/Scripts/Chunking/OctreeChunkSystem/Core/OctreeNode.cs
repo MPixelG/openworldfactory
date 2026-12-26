@@ -33,17 +33,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     public byte ChildMask;
 
     /// <summary>
-    /// the highest lod this node can be rendered at. the lod of a node describes the resolution of its mesh, while its depth
-    /// describes how large its area is. since the underlying density field is sampled at a fixed rate per world unit, a node can
-    /// not resolve more detail than the sampling grid provides. the finer the sampling grid gets relative to the node's area, the
-    /// more detail the node can hold, so the maximum lod grows with the depth of the node:
-    /// <code>maxLod = maxDepth - depth</code>
-    /// this keeps the invariant <c>lod + depth &lt;= maxDepth</c> for every node, i.e. the combined detail budget of a node never
-    /// exceeds the depth of the tree.
-    /// </summary>
-    public byte MaxLod;
-
-    /// <summary>
     /// the state of the node is either empty, full, mixed or unknown.
     /// if its empty, it means that the density field is below the isolevel everywhere in that node.
     /// if its full, it means that the density field is above the isolevel everywhere in that node.

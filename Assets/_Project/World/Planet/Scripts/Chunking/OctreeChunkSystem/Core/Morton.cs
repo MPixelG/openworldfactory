@@ -10,10 +10,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     public ulong Low;
     public ulong High; // Bits 0 - 121: morton + sentinel, 122 - 127: lod
 
-    public const int LodShift = 58; // the top 6 bits (from 58 to 64) are used for the lod val. this value is only used for the second ulong
-    public const ulong LodMaskHigh = 0xFC00000000000000ul;
-    public const ulong DataMaskHigh = ~LodMaskHigh; // the reverse of the lod mask of the high ulong
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Morton128(ulong low, ulong high)
     {
@@ -21,14 +17,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       High = high;
     }
 
-
-    public byte Lod
-    {
-      [MethodImpl(MethodImplOptions.AggressiveInlining)]
-      readonly get => (byte)(High >> LodShift);
-      [MethodImpl(MethodImplOptions.AggressiveInlining)]
-      set => High = (High & DataMaskHigh) | ((ulong)(value & 0x3F) << LodShift);
-    }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Morton128 operator <<(Morton128 a, int shift) // because its now 2 values we need to handle bit shifts for ourselves

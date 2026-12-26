@@ -42,8 +42,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
       _octreeBuilder.Build();
       OctreeReady = false;
 
-
-
       _chunkGenerationPipeline.UpdateMinMax(_config.origin, _config.origin + new int3(_config.size));
       _chunkGenerationPipeline.UpdateSamplerSettings(_config.samplerSettings);
       _chunkGenerationPipeline.UpdateChunkSize(_config.chunkSize);
