@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['lod_0',['Lod',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html#a38db701a10261beb317b7cfc0a90addd',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Core::Morton128']]]
+  ['needsopticaldepthprecompute_0',['NeedsOpticalDepthPrecompute',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#af3944177f9c0f652c655023eb7c03cd0',1,'_Project::World::Atmosphere::Shader::AtmosphereSettings']]],
+  ['needsstarmapprecompute_1',['NeedsStarMapPrecompute',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#ab0d349de408c33637d30530d04308312',1,'_Project::World::Atmosphere::Shader::AtmosphereSettings']]]
 ];

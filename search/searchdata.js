@@ -9,7 +9,7 @@ var indexSectionsWithContent =
   6: "bdv",
   7: "cnostv",
   8: "acdefglmqrstuw",
-  9: "filnoptv",
+  9: "finoptv",
   10: "co"
 };
 

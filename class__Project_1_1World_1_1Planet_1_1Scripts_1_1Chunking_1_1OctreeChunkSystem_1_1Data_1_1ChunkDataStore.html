@@ -100,8 +100,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7f14463f0e6493082c4e6c5693d88b7d" id="r_a7f14463f0e6493082c4e6c5693d88b7d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f14463f0e6493082c4e6c5693d88b7d">SetChunkPayloadAt</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkPayload.html">ChunkPayload</a> payload)</td></tr>
 <tr class="memitem:a86e07041999aabd7a92c50f867df3434" id="r_a86e07041999aabd7a92c50f867df3434"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkPayload.html">ChunkPayload</a>?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86e07041999aabd7a92c50f867df3434">GetChunkPayloadAt</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode)</td></tr>
 <tr class="memitem:a84a87c79dafd34fd2a7fa31346a0f89e" id="r_a84a87c79dafd34fd2a7fa31346a0f89e"><td class="memItemLeft" align="right" valign="top">List&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84a87c79dafd34fd2a7fa31346a0f89e">GetMortonCodes</a> ()</td></tr>
-<tr class="memitem:ad21616ad4fe3a49dac2923b6b02bb76c" id="r_ad21616ad4fe3a49dac2923b6b02bb76c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad21616ad4fe3a49dac2923b6b02bb76c">SetLODAt</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode, byte lod)</td></tr>
-<tr class="memitem:a40f50033e10199055a8342b347f51f53" id="r_a40f50033e10199055a8342b347f51f53"><td class="memItemLeft" align="right" valign="top">byte?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40f50033e10199055a8342b347f51f53">GetLODAt</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode)</td></tr>
 <tr class="memitem:a67c3234ddc9d27deb6608406eebd1db2" id="r_a67c3234ddc9d27deb6608406eebd1db2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67c3234ddc9d27deb6608406eebd1db2">Clear</a> ()</td></tr>
 <tr class="memitem:a4697b709f8d77ca7515b89a31cb2303a" id="r_a4697b709f8d77ca7515b89a31cb2303a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4697b709f8d77ca7515b89a31cb2303a">Dispose</a> ()</td></tr>
 </table><table class="memberdecls">
@@ -208,11 +206,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00065">65</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   66</span>    {</div>
-<div class="line"><span class="lineno">   67</span>      _chunks.Clear();</div>
-<div class="line"><span class="lineno">   68</span>      _chunkPayloads.Clear();</div>
-<div class="line"><span class="lineno">   69</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00051">51</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   52</span>    {</div>
+<div class="line"><span class="lineno">   53</span>      _chunks.Clear();</div>
+<div class="line"><span class="lineno">   54</span>      _chunkPayloads.Clear();</div>
+<div class="line"><span class="lineno">   55</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="ChunkDataStore_8cs_source.html#l00011">_chunkPayloads</a>, and <a class="el" href="ChunkDataStore_8cs_source.html#l00010">_chunks</a>.</p>
 
@@ -241,11 +239,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00071">71</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   72</span>    {</div>
-<div class="line"><span class="lineno">   73</span>      _chunks.Dispose();</div>
-<div class="line"><span class="lineno">   74</span>      _chunkPayloads.Dispose();</div>
-<div class="line"><span class="lineno">   75</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00057">57</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>    {</div>
+<div class="line"><span class="lineno">   59</span>      _chunks.Dispose();</div>
+<div class="line"><span class="lineno">   60</span>      _chunkPayloads.Dispose();</div>
+<div class="line"><span class="lineno">   61</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="ChunkDataStore_8cs_source.html#l00011">_chunkPayloads</a>, and <a class="el" href="ChunkDataStore_8cs_source.html#l00010">_chunks</a>.</p>
 
@@ -281,39 +279,6 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   34</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="ChunkDataStore_8cs_source.html#l00011">_chunkPayloads</a>.</p>
-
-</div>
-</div>
-<a id="a40f50033e10199055a8342b347f51f53" name="a40f50033e10199055a8342b347f51f53"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a40f50033e10199055a8342b347f51f53">&#9670;&#160;</a></span>GetLODAt()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">byte? _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkDataStore.GetLODAt </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a></td>          <td class="paramname"><span class="paramname"><em>mortonCode</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00059">59</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   60</span>    {</div>
-<div class="line"><span class="lineno">   61</span>      <span class="keywordtype">bool</span> containsValue = _chunks.TryGetValue(mortonCode, out ChunkData data);</div>
-<div class="line"><span class="lineno">   62</span>      <span class="keywordflow">return</span> containsValue ? data.LOD : <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">   63</span>    }</div>
-</div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkDataStore_8cs_source.html#l00010">_chunks</a>.</p>
 
 </div>
 </div>
@@ -395,45 +360,6 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ad21616ad4fe3a49dac2923b6b02bb76c" name="ad21616ad4fe3a49dac2923b6b02bb76c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad21616ad4fe3a49dac2923b6b02bb76c">&#9670;&#160;</a></span>SetLODAt()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkDataStore.SetLODAt </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a></td>          <td class="paramname"><span class="paramname"><em>mortonCode</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">byte</td>          <td class="paramname"><span class="paramname"><em>lod</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00051">51</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   52</span>    {</div>
-<div class="line"><span class="lineno">   53</span>      ChunkData chunkData = _chunks.ContainsKey(mortonCode) ? _chunks[mortonCode] : <span class="keyword">new</span> ChunkData() { MortonCode = mortonCode, LOD = lod };</div>
-<div class="line"><span class="lineno">   54</span>      chunkData.LOD = lod;</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>      _chunks[mortonCode] = chunkData;</div>
-<div class="line"><span class="lineno">   57</span>    }</div>
-</div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkDataStore_8cs_source.html#l00010">_chunks</a>.</p>
-
-</div>
-</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a9cac326a1e8c0ee23c123ec41766c44c" name="a9cac326a1e8c0ee23c123ec41766c44c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9cac326a1e8c0ee23c123ec41766c44c">&#9670;&#160;</a></span>_chunkPayloads</h2>
@@ -457,7 +383,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00011">11</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkDataStore_8cs_source.html#l00018">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00013">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00065">Clear()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00071">Dispose()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00030">GetChunkPayloadAt()</a>, and <a class="el" href="ChunkDataStore_8cs_source.html#l00025">SetChunkPayloadAt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkDataStore_8cs_source.html#l00018">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00013">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00051">Clear()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00057">Dispose()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00030">GetChunkPayloadAt()</a>, and <a class="el" href="ChunkDataStore_8cs_source.html#l00025">SetChunkPayloadAt()</a>.</p>
 
 </div>
 </div>
@@ -483,7 +409,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ChunkDataStore_8cs_source.html#l00010">10</a> of file <a class="el" href="ChunkDataStore_8cs_source.html">ChunkDataStore.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkDataStore_8cs_source.html#l00018">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00013">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00065">Clear()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00071">Dispose()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00059">GetLODAt()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00036">GetMortonCodes()</a>, and <a class="el" href="ChunkDataStore_8cs_source.html#l00051">SetLODAt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkDataStore_8cs_source.html#l00018">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00013">ChunkDataStore()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00051">Clear()</a>, <a class="el" href="ChunkDataStore_8cs_source.html#l00057">Dispose()</a>, and <a class="el" href="ChunkDataStore_8cs_source.html#l00036">GetMortonCodes()</a>.</p>
 
 </div>
 </div>

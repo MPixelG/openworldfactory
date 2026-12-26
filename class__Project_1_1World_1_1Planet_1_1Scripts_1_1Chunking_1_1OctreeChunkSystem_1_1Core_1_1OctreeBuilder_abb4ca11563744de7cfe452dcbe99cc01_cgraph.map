@@ -4,8 +4,6 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,76,297,78,292,79,264,81"/>
 <area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#abd929932781a40f1ab81aad889ce7ce0" title=" " alt="" coords="616,5,873,67"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="568,58,603,56,598,57,569,63"/>
-<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a834c1ff273296d9329db9da38b559459" title=" " alt="" coords="616,91,873,152"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="569,94,603,101,598,101,568,100"/>
-<area shape="rect" id="Node000004" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html#a42b654d37e11a930b4ad46daf1b919c2" title="packs a node index and the maximum lod of the node into a single lookup value. the index occupies the..." alt="" coords="921,5,1179,67"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="874,34,908,36,903,36,874,39"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html#a834c1ff273296d9329db9da38b559459" title=" " alt="" coords="616,91,873,152"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="569,94,603,101,598,101,568,100"/>
 </map>
