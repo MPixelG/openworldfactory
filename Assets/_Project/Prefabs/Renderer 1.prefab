@@ -42,14 +42,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 9143072752671694795}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa680931fff2424a93ecdbf7af1d8b67, type: 3}
+  m_Script: {fileID: 11500000, guid: d69d0cf1e8634e32b659f0e9910ceab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Rendering.PlanetRenderer
   viewer: {fileID: 0}
-  minDrawDepth: 3
-  maxDrawDepth: 3
-  drawGizmosPoints: 0
-  drawGizmosOutlines: 0
+  minDrawDepth: 0
+  maxDrawDepth: 20
+  drawGizmosPoints: 1
+  drawGizmosOutlines: 1
   drawMesh: 1
 --- !u!114 &7734141181447007188
 MonoBehaviour:

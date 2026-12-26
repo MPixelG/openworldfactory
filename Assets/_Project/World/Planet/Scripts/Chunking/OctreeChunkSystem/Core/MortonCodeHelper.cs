@@ -28,9 +28,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     }
 
 
-
-
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static uint CompactBits21(ulong x)
     {

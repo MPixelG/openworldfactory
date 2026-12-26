@@ -1,5 +1,5 @@
 // DEPRECATED
-
+/*
 
 using System.Collections.Generic;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core;
@@ -126,3 +126,5 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
     }
   }
 }
+
+*/

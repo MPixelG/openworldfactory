@@ -31,20 +31,25 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
         Max = max,
         MaxDepth = maxDepth,
         Nodes = new NativeList<OctreeNode>(Allocator.Persistent),
-        IndexLookup = new NativeHashMap<Morton128, int>(1024, Allocator.Persistent)
+        IndexLookup = new NativeHashMap<Morton128, ulong>(1024, Allocator.Persistent)
       };
     }
 
     public void Build()
     {
-      //FIXME: always uses lod 0
-      BuildNode(new int3(0, 0, 0).EncodeToMorton(0, 0), new MinMaxValue() { Min = float.NegativeInfinity, Max = float.PositiveInfinity }, _tree.MaxDepth);
+      // the root node starts with its maximum lod (maxDepth - depth = maxDepth - 0). the lod stored in a node's morton code
+      // is the highest lod the node can be rendered at; the actual lod used for rendering is decided by the lod selection
+      // (see PlanetManager.UpdateLods) and stored separately in the chunk data store.
+      BuildNode(new int3(0, 0, 0).EncodeToMorton(0, _tree.MaxDepth), new MinMaxValue() { Min = float.NegativeInfinity, Max = float.PositiveInfinity }, _tree.MaxDepth);
     }
 
     private void BuildNode(Morton128 mortonCode, MinMaxValue minMaxValue, byte maxDepth)
     {
       byte depth = mortonCode.GetDepth();
 
+      // a node's maximum lod is derived from the depth of the tree: maxLod = maxDepth - depth. the lod stored in the morton code
+      // is the maximum lod this node can be rendered at, so the child nodes get the parent's max lod minus one.
+      byte nodeMaxLod = depth < maxDepth ? (byte)(maxDepth - depth) : (byte)0;
 
       OctreeNodeState state = minMaxValue.Max < BurstMeshGenerator.IsoLevel
           ? OctreeNodeState.Full
@@ -54,11 +59,12 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 
       bool isValidNode = depth <= maxDepth && state == OctreeNodeState.Mixed;
 
-      OctreeNode node = new OctreeNode
+      OctreeNode node = new()
       {
         MortonCode = mortonCode,
         State = state,
-        ChildMask = isValidNode ? (byte)0xFF : (byte)0
+        ChildMask = isValidNode ? (byte)0xFF : (byte)0,
+        MaxLod = nodeMaxLod
       };
 
       AddNode(node);
@@ -66,11 +72,11 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 
       for (int i = 0; i < 8; i++)
       {
-        Enqueue(mortonCode.AppendChild((byte)i, 0)); //FIXME: always uses lod 0
+        Enqueue(mortonCode.AppendChild((byte)i, (byte)math.max(nodeMaxLod - 1, 0)));
       }
     }
 
-    private const int MaxJobBatchSize = 26214400;
+    private const int MaxJobBatchSize = 16_000;
     private void Enqueue(Morton128 morton)
     {
       NativeList<Morton128>? currentBatch = _pendingNodes.Count == 0 ? null : _pendingNodes.Last();
@@ -171,7 +177,10 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     {
       int index = _tree.Nodes.Length;
       _tree.Nodes.Add(node);
-      _tree.IndexLookup[node.MortonCode] = index;
+      // the lod is stored in the packed lookup value, so the key is the morton code without lod bits.
+      // pack the node index into the lower bits and the maximum lod into the upper bits, so the lookup value holds both.
+      Morton128 key = new(node.MortonCode.Low, node.MortonCode.High & Morton128.DataMaskHigh);
+      _tree.IndexLookup[key] = Octree.PackLookupValue(index, node.MaxLod);
     }
 
     public void Dispose()
@@ -186,6 +195,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
         NativeList<Morton128> nodeList = _pendingNodes.Dequeue();
         nodeList.Dispose();
       }
+
+      _tree.Dispose();
     }
 
     private struct RunningJob

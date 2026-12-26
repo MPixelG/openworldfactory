@@ -1,35 +1,41 @@
 using System;
 using Unity.Mathematics;
 
+using System;
+using Unity.Mathematics;
+
 namespace _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core
 {
-    public struct VertexKey : IEquatable<VertexKey>
+  public readonly struct VertexKey : IEquatable<VertexKey>
+  {
+    private readonly int _x;
+    private readonly int _y;
+    private readonly int _z;
+    private readonly byte _direction;
+
+    public VertexKey(int3 a, int3 b)
     {
-        private readonly int _x;
-        private readonly int _y;
-        private readonly int _z;
-        private readonly int _x2;
-        private readonly int _y2;
-        private readonly int _z2;
+      _x = math.min(a.x, b.x);
+      _y = math.min(a.y, b.y);
+      _z = math.min(a.z, b.z);
 
-        public VertexKey(int3 e1, int3 e2)
-        {
-            _x = e1.x;
-            _y = e1.y;
-            _z = e1.z;
-            
-            _x2 = e2.x;
-            _y2 = e2.y;
-            _z2 = e2.z;
-        }
-
-        public bool Equals(VertexKey other)
-            => _x == other._x && _y == other._y && _z == other._z && _x2 == other._x2 && _y2 == other._y2 &&
-               _z2 == other._z2;
-
-        public override int GetHashCode()
-        {
-            return (int)math.hash(new uint2(math.hash(new int3(_x, _y, _z)), math.hash(new int3(_x, _y, _z))));
-        }
+      _direction = (byte)(
+          a.x != b.x ? 0 :
+          a.y != b.y ? 1 : 2
+      );
     }
+
+    public bool Equals(VertexKey other)
+    {
+      return _x == other._x &&
+             _y == other._y &&
+             _z == other._z &&
+             _direction == other._direction;
+    }
+
+    public override int GetHashCode()
+    {
+      return (int)math.hash(new int4(_x, _y, _z, _direction));
+    }
+  }
 }

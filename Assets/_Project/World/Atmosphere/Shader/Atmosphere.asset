@@ -16,11 +16,11 @@ MonoBehaviour:
   starsEnabled: 1
   opticalDepthCompute: {fileID: 7200000, guid: 2de505a949934ca9b78a53172bf6b08a, type: 3}
   starMapCompute: {fileID: 7200000, guid: de5559f978a84f29bfdcc6c207f25a1f, type: 3}
-  opticalDepthTextureSize: 24
-  atmosphereDensityFalloff: 3.84
-  atmosphereWavelengths: {x: 718, y: 530, z: 460}
+  opticalDepthTextureSize: 32
+  atmosphereDensityFalloff: 4.07
+  atmosphereWavelengths: {x: 722.2, y: 530, z: 460}
   atmosphereScatteringStrength: 37.8
-  atmosphereIntensity: 0.67
+  atmosphereIntensity: 1.24
   atmosphereDitherStrength: 1.98
   atmosphereDitherScale: 1.76
   atmosphereBlueNoise: {fileID: 2800000, guid: ab3c302a114dd2f3f90a9fae99c71a5c, type: 3}
@@ -36,8 +36,8 @@ MonoBehaviour:
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 1784
-    ctime1: 20865
-    ctime2: 35340
+    ctime1: 10599
+    ctime2: 25631
     ctime3: 65535
     ctime4: 0
     ctime5: 0
@@ -55,8 +55,8 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 4
     m_NumAlphaKeys: 2
-  atmosphereScale: 0.164
+  atmosphereScale: 0.407
   starMapTextureSize: 256
-  starFrequency: 0.02
+  starFrequency: 0.9
   _opticalDepthTexture: {fileID: 0}
   _starMapTexture: {fileID: 0}

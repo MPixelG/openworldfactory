@@ -25,7 +25,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     public byte Lod
     {
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
-      get => (byte)(High >> LodShift);
+      readonly get => (byte)(High >> LodShift);
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       set => High = (High & DataMaskHigh) | ((ulong)(value & 0x3F) << LodShift);
     }
@@ -53,13 +53,13 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     public static Morton128 operator &(Morton128 a, Morton128 b) => new(a.Low & b.Low, a.High & b.High);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(Morton128 other) => Low == other.Low && High == other.High;
+    public readonly bool Equals(Morton128 other) => Low == other.Low && High == other.High;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override bool Equals(object obj) => obj is Morton128 other && Equals(other);
+    public override readonly bool Equals(object obj) => obj is Morton128 other && Equals(other);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override int GetHashCode() => (int)math.hash(new uint4(
+    public override readonly int GetHashCode() => (int)math.hash(new uint4(
         (uint)Low, (uint)(Low >> 32),
         (uint)High, (uint)(High >> 32)
     ));

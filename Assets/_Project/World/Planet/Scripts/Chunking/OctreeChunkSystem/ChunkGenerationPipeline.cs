@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data;
 using _Project.World.Planet.Scripts.MarchingCubes.DensitySampling;
@@ -14,12 +13,22 @@ using Unity.Mathematics;
 
 namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
 {
+
   public class ChunkGenerationPipeline
   {
+    private struct ActiveJob
+    {
+      public Morton128 MortonCode;
+      public JobHandle Handle;
+      public ChunkPayload Payload;
+      public NativeHashMap<VertexKey, int> VertexMap;
+      public Stopwatch Stopwatch;
+    }
+
+    readonly List<ActiveJob> _activeJobs = new();
+    private readonly List<ChunkGeneration> _completedScratch = new();
+
     private readonly Queue<Morton128> _generationQueue = new();
-    private readonly Dictionary<Morton128, (JobHandle, Stopwatch)> _activeMeshingJobs = new();
-    private readonly Dictionary<Morton128, ChunkPayload> _activeMeshingJobResults = new();
-    private readonly Dictionary<Morton128, NativeHashMap<VertexKey, int>> _meshingJobGarbage = new();
 
     private ParallelBurstSamplerSettings _settings;
     private byte _maxDepth;
@@ -57,6 +66,18 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
       UpdateFinishedJobs();
     }
 
+    public void Reset()
+    {
+      _generationQueue.Clear();
+      foreach (var job in _activeJobs)
+      {
+        job.Handle.Complete();
+        job.Payload.Dispose();
+        job.VertexMap.Dispose();
+      }
+
+      _activeJobs.Clear();
+    }
     public void QueueGenerationAt(Morton128 mortonCode)
     {
       _generationQueue.Enqueue(mortonCode);
@@ -65,7 +86,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
     private const int MaxConcurrentGenerationJobs = 8;
     private void ProcessNextInQueue()
     {
-      if (_generationQueue.Count == 0 || _activeMeshingJobs.Count >= MaxConcurrentGenerationJobs) return;
+      if (_generationQueue.Count == 0 || _activeJobs.Count >= MaxConcurrentGenerationJobs) return;
 
 
       Morton128 mortonCode = _generationQueue.Dequeue();
@@ -96,53 +117,54 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
       ChunkPayload payload = new()
       {
         Field = densityField,
-        Vertices = vertices,
-        Normals = normals,
-        Triangles = triangles
+        MeshData = new MeshData(vertices, normals, triangles)
       };
 
       Stopwatch stopwatch = new();
       stopwatch.Start();
 
-      _activeMeshingJobs.Add(mortonCode, (meshGenerationJobHandle, stopwatch));
-      _activeMeshingJobResults.Add(mortonCode, payload);
-      _meshingJobGarbage.Add(mortonCode, vertexMap);
+      _activeJobs.Add(new ActiveJob() { Handle = meshGenerationJobHandle, Stopwatch = stopwatch, MortonCode = mortonCode, VertexMap = vertexMap, Payload = payload });
     }
+
 
     private void UpdateFinishedJobs()
     {
-      for (var i = 0; i < _activeMeshingJobs.Keys.Count; i++)
+      _completedScratch.Clear();
+
+      for (int i = _activeJobs.Count - 1; i >= 0; i--)
       {
-        Morton128 mortonCode = _activeMeshingJobs.Keys.ElementAt(i);
+        ActiveJob job = _activeJobs[i];
 
-        if (!_activeMeshingJobs.TryGetValue(mortonCode, out (JobHandle, Stopwatch) values)) continue;
-        JobHandle jobHandle = values.Item1;
-        Stopwatch stopwatch = values.Item2;
+        if (!job.Handle.IsCompleted)
+          continue;
 
+        job.Handle.Complete();
+        job.Stopwatch.Stop();
 
+        job.VertexMap.Dispose();
 
-        bool completed = jobHandle.IsCompleted;
-        if (!completed) continue;
-
-        //Debug.Log($"finished job in {stopwatch.ElapsedMilliseconds} ms");
-
-        jobHandle.Complete();
-
-        OnChunkGenerated?.Invoke(new ChunkGeneration
+        _completedScratch.Add(new ChunkGeneration
         {
-          Payload = _activeMeshingJobResults[mortonCode],
-          MortonCode = mortonCode
+          MortonCode = job.MortonCode,
+          Payload = job.Payload
         });
 
-        _meshingJobGarbage[mortonCode].Dispose();
-
-        _activeMeshingJobs.Remove(mortonCode);
-        _activeMeshingJobResults.Remove(mortonCode);
-        _meshingJobGarbage.Remove(mortonCode);
-        i--;
+        RemoveAtSwapBack(_activeJobs, i);
       }
+
+      for (int i = 0; i < _completedScratch.Count; i++)
+        OnChunkGenerated?.Invoke(_completedScratch[i]);
+    }
+
+
+    private static void RemoveAtSwapBack<T>(List<T> list, int index)
+    {
+      int lastIndex = list.Count - 1;
+      list[index] = list[lastIndex];
+      list.RemoveAt(lastIndex);
     }
   }
+
 
   public struct ChunkGeneration
   {
