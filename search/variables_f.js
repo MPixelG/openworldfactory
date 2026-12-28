@@ -6,5 +6,6 @@ var searchData=
   ['plainsstrength_3',['PlainsStrength',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html#a71c988c851191ef17a0c871590260677',1,'_Project::World::Planet::Scripts::WorldGen::BurstSphericalNoiseConfig']]],
   ['plainsstrength_4',['plainsStrength',['../class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html#a277ac48d6940f2893d4ca197cee5840d',1,'_Project::Dev::WorldGenDebug::Scripts::WorldGenDebugVisualizer']]],
   ['planetradius_5',['planetRadius',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html#ab1e22f373a5e9542807dc545d1ecfbb0',1,'_Project::World::Atmosphere::Shader::AtmosphereController']]],
-  ['position_6',['Position',['../struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipTile.html#aa628de085bce017691e7e1107d5cca67',1,'_Project::World::Ship::Generation::ShipTile']]]
+  ['position_6',['Position',['../struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipTile.html#aa628de085bce017691e7e1107d5cca67',1,'_Project::World::Ship::Generation::ShipTile']]],
+  ['projectionscale_7',['ProjectionScale',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Context.html#a8719e69c7b26b1dadb9d5b903626a5c1',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Core::LodSelector::Context']]]
 ];

@@ -11,6 +11,8 @@ var hierarchy =
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGeneration.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkPayload", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkPayload.html", null ],
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.ChunkRequest", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0.html", null ],
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.Context", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Context.html", null ],
     [ "EditorWindow", null, [
       [ "_Project.World.Atmosphere.Shader.RenderTextureDebugger", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1RenderTextureDebugger.html", null ]
     ] ],
@@ -29,6 +31,7 @@ var hierarchy =
       [ "_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html", null ],
       [ "_Project.World.Planet.Scripts.WorldGen.ParallelBurstSphericalNoiseSamplingJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html", null ]
     ] ],
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.MeshData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1MeshData.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.MeshDataManaged", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1MeshDataManaged.html", null ],
     [ "_Project.World.Planet.Scripts.WorldGen.MinMaxValue", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue.html", null ],
@@ -64,6 +67,7 @@ var hierarchy =
     [ "ScriptableRenderPass", null, [
       [ "_Project.World.Atmosphere.Shader.AtmospherePass", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html", null ]
     ] ],
+    [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.Settings", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Settings.html", null ],
     [ "_Project.World.Ship.Generation.ShipData", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipData.html", null ],
     [ "_Project.World.Ship.Generation.ShipEvaluationResult", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipEvaluationResult.html", null ],
     [ "_Project.World.Ship.Generation.ShipGenerator", "class__Project_1_1World_1_1Ship_1_1Generation_1_1ShipGenerator.html", null ],

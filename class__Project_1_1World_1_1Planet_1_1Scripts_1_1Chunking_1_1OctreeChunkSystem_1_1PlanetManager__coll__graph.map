@@ -13,7 +13,7 @@
 <area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html" title=" " alt="" coords="192,220,452,282"/>
 <area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="148,223,194,231,189,233,149,228"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="467,258,538,259,609,256,637,256,632,256,610,261,538,264,468,263"/>
-<area shape="rect" id="Node000006" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html" title=" " alt="" coords="636,288,895,350"/>
+<area shape="rect" id="Node000006" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html" title="Tracks which chunk meshes currently exist on the Unity side." alt="" coords="636,288,895,350"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="910,293,1003,274,1099,251,1169,231,1175,230,1100,256,1004,279,910,298"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="913,161,1126,185,1121,185,913,166"/>
 <area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="910,85,1005,106,1100,132,1189,168,1183,167,1099,137,1003,111,910,91"/>

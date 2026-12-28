@@ -1,0 +1,18 @@
+<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.DestroyMesh" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.DestroyMesh">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1462,53,1742,115"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#aa75fcafc638eb4972d8e8f853113e052" title=" " alt="" coords="353,5,616,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1444,76,1414,77,617,44,617,39,1414,72,1449,76"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#af34af518e9eb6acb7d3730b1647fde6b" title=" " alt="" coords="1054,87,1414,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1444,99,1414,104,1414,99,1449,98"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a55f95bda98a589ce6035369286f05676" title=" " alt="" coords="704,87,1006,148"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1036,118,1007,120,1007,115,1041,117"/>
+<area shape="rect" id="Node000006" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#aff02ec206d9e5715085cfdd05755aa29" title=" " alt="" coords="706,176,1004,238"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="1088,152,989,178,988,173,1083,153"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="694,83,617,68,617,62,700,83"/>
+<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a6d1736fed18f27c39c617f46c8e792ff" title=" " alt="" coords="328,91,642,152"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="686,120,642,122,641,117,691,119"/>
+<area shape="rect" id="Node000007" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a079203bf39e322e4c7d5635e40e15c67" title=" " alt="" coords="314,177,656,256"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="688,211,656,215,656,209,693,211"/>
+<area shape="rect" id="Node000008" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a3d89930bcb0066be2a98cff73d70c421" title=" " alt="" coords="5,185,266,247"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="295,216,266,219,266,214,301,216"/>
+</map>

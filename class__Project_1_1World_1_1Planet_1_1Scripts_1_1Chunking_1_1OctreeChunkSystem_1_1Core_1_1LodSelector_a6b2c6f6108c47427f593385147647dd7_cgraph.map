@@ -1,0 +1,13 @@
+<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.Evaluate" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.Evaluate">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,135,263,196"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a0de787ee230a7a6fdc3a03c9f3a8a50d" title=" " alt="" coords="311,96,568,158"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,147,298,144,292,146,264,152"/>
+<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a69d9dc9731368b0df2fbaece4f858901" title=" " alt="" coords="616,176,873,238"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="263,172,602,195,600,200,263,177"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="380,94,382,85,393,77,412,71,439,69,471,72,493,82,487,82,470,77,439,75,413,77,395,81,386,88,385,97"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a51533fe8bc92b8f9c28a34334f750687" title=" " alt="" coords="616,5,873,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="545,93,621,73,626,71,546,98"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#ab3890e598c332eee5e9f919736d5e79d" title=" " alt="" coords="616,91,873,152"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="568,122,603,124,597,124,569,127"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="560,156,612,172,607,171,559,161"/>
+</map>

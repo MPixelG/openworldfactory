@@ -112,7 +112,7 @@ $(function(){initNavTree('class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunki
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html" title=" " alt="" coords="192,220,452,282"/>
 <area shape="poly" title=" " alt="" coords="148,223,194,231,189,233,149,228"/>
 <area shape="poly" title=" " alt="" coords="467,258,538,259,609,256,637,256,632,256,610,261,538,264,468,263"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html" title=" " alt="" coords="636,288,895,350"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html" title="Tracks which chunk meshes currently exist on the Unity side." alt="" coords="636,288,895,350"/>
 <area shape="poly" title=" " alt="" coords="910,293,1003,274,1099,251,1169,231,1175,230,1100,256,1004,279,910,298"/>
 <area shape="poly" title=" " alt="" coords="913,161,1126,185,1121,185,913,166"/>
 <area shape="poly" title=" " alt="" coords="910,85,1005,106,1100,132,1189,168,1183,167,1099,137,1003,111,910,91"/>
@@ -125,7 +125,9 @@ $(function(){initNavTree('class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunki
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af1f8191558372192000cd7fd72f47878" id="r_af1f8191558372192000cd7fd72f47878"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1f8191558372192000cd7fd72f47878">PlanetManager</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html">PlanetConfig</a> config)</td></tr>
 <tr class="memitem:ab8e2a2b40402dc8fb584759c2a72a8ab" id="r_ab8e2a2b40402dc8fb584759c2a72a8ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8e2a2b40402dc8fb584759c2a72a8ab">RebuildOctree</a> ()</td></tr>
-<tr class="memitem:afd2389d8908ca515f999d32877f0c903" id="r_afd2389d8908ca515f999d32877f0c903"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd2389d8908ca515f999d32877f0c903">Update</a> (<a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> viewerPosition)</td></tr>
+<tr class="memitem:af0c9368b6efac1d71e1d958cac25a136" id="r_af0c9368b6efac1d71e1d958cac25a136"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0c9368b6efac1d71e1d958cac25a136">Update</a> ()</td></tr>
+<tr class="memitem:ac2629d793754a27ff4f0c40be5292bba" id="r_ac2629d793754a27ff4f0c40be5292bba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2629d793754a27ff4f0c40be5292bba">SetChunkRequests</a> (IReadOnlyList&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt; mortonCodes)</td></tr>
+<tr class="memitem:a9be00f4ef7669da447211b906f01dff7" id="r_a9be00f4ef7669da447211b906f01dff7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9be00f4ef7669da447211b906f01dff7">UnloadChunk</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode)</td></tr>
 <tr class="memitem:a907359f89f6eb8c81f8fdbb03928e71a" id="r_a907359f89f6eb8c81f8fdbb03928e71a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a907359f89f6eb8c81f8fdbb03928e71a">UpdateConfig</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html">PlanetConfig</a> config)</td></tr>
 <tr class="memitem:a29df815acf760ce58821c81691ab5cc7" id="r_a29df815acf760ce58821c81691ab5cc7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29df815acf760ce58821c81691ab5cc7">Dispose</a> ()</td></tr>
 </table><table class="memberdecls">
@@ -136,6 +138,7 @@ Public Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
 <tr class="memitem:ad83bc5f6aed8813ba8dec125c35e6aad" id="r_ad83bc5f6aed8813ba8dec125c35e6aad"><td class="memItemLeft" align="right" valign="top">Octree&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad83bc5f6aed8813ba8dec125c35e6aad">Octree</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:a9c54a95833d77ce7337a78a40023bb66" id="r_a9c54a95833d77ce7337a78a40023bb66"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c54a95833d77ce7337a78a40023bb66">ChunkSize</a><code> [get]</code></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-events" class="groupheader"><a id="events" name="events"></a>
 Events</h2></td></tr>
@@ -143,7 +146,6 @@ Events</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a5e23990d93eef30be95ad97fcee72450" id="r_a5e23990d93eef30be95ad97fcee72450"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e23990d93eef30be95ad97fcee72450">UpdateLods</a> (<a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> viewerPosition)</td></tr>
 <tr class="memitem:a7b34e7d3bb0195537d78875b66ba6628" id="r_a7b34e7d3bb0195537d78875b66ba6628"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b34e7d3bb0195537d78875b66ba6628">OnChunkGenerated</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGeneration.html">ChunkGeneration</a> chunkGeneration)</td></tr>
 <tr class="memitem:a5cf015d16a5e186eaff1cab73cff6d23" id="r_a5cf015d16a5e186eaff1cab73cff6d23"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cf015d16a5e186eaff1cab73cff6d23">ClearChunks</a> ()</td></tr>
 </table><table class="memberdecls">
@@ -152,6 +154,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a20b2864d9b15204036aaedd88ec7d320" id="r_a20b2864d9b15204036aaedd88ec7d320"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html">PlanetConfig</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20b2864d9b15204036aaedd88ec7d320">_config</a></td></tr>
 <tr class="memitem:ac576ac7e9b2895a92e7487726286b07e" id="r_ac576ac7e9b2895a92e7487726286b07e"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html">ChunkDataStore</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac576ac7e9b2895a92e7487726286b07e">_chunkDataStore</a></td></tr>
 <tr class="memitem:aea16e66d512282753064c893f3d7ee78" id="r_aea16e66d512282753064c893f3d7ee78"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html">ChunkGenerationPipeline</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea16e66d512282753064c893f3d7ee78">_chunkGenerationPipeline</a></td></tr>
+<tr class="memitem:aeb28d01fb094d6602f7451d29f308a9a" id="r_aeb28d01fb094d6602f7451d29f308a9a"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb28d01fb094d6602f7451d29f308a9a">_chunkRequestScratch</a> = new()</td></tr>
 <tr class="memitem:ab27a9031ad4db4bb1e97c7022852366e" id="r_ab27a9031ad4db4bb1e97c7022852366e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder.html">OctreeBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab27a9031ad4db4bb1e97c7022852366e">_octreeBuilder</a></td></tr>
 <tr class="memitem:aa7bc980fb22ee6b9ae3dc25661f3c0b1" id="r_aa7bc980fb22ee6b9ae3dc25661f3c0b1"><td class="memItemLeft" align="right" valign="top">readonly Stopwatch&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7bc980fb22ee6b9ae3dc25661f3c0b1">_octreeBuilderStopwatch</a> = new()</td></tr>
 </table>
@@ -182,15 +185,15 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00025">25</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   26</span>    {</div>
-<div class="line"><span class="lineno">   27</span>      _config = config;</div>
-<div class="line"><span class="lineno">   28</span>      _chunkDataStore = <span class="keyword">new</span> ChunkDataStore();</div>
-<div class="line"><span class="lineno">   29</span>      _chunkGenerationPipeline = <span class="keyword">new</span> ChunkGenerationPipeline();</div>
-<div class="line"><span class="lineno">   30</span>      _chunkGenerationPipeline.OnChunkGenerated += OnChunkGenerated;</div>
-<div class="line"><span class="lineno">   31</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00027">27</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   28</span>    {</div>
+<div class="line"><span class="lineno">   29</span>      _config = config;</div>
+<div class="line"><span class="lineno">   30</span>      _chunkDataStore = <span class="keyword">new</span> ChunkDataStore();</div>
+<div class="line"><span class="lineno">   31</span>      _chunkGenerationPipeline = <span class="keyword">new</span> ChunkGenerationPipeline();</div>
+<div class="line"><span class="lineno">   32</span>      _chunkGenerationPipeline.OnChunkGenerated += OnChunkGenerated;</div>
+<div class="line"><span class="lineno">   33</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00019">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00021">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00015">_config</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00089">OnChunkGenerated()</a>.</p>
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00020">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00022">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00015">_config</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00114">OnChunkGenerated()</a>.</p>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
@@ -200,6 +203,8 @@ Private Attributes</h2></td></tr>
 <area shape="rect" title=" " alt="" coords="5,5,270,67"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#a7b34e7d3bb0195537d78875b66ba6628" title=" " alt="" coords="318,5,582,67"/>
 <area shape="poly" title=" " alt="" coords="270,34,305,36,300,36,270,39"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkPayload.html#a104a942dd5a3679a2c0681979792bdc4" title="Dispose all native collections to prevent memory leaks." alt="" coords="630,5,888,67"/>
+<area shape="poly" title=" " alt="" coords="582,34,617,36,612,36,583,39"/>
 </map>
 </div>
 
@@ -229,35 +234,36 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00111">111</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  112</span>    {</div>
-<div class="line"><span class="lineno">  113</span>      <span class="keywordflow">foreach</span> (Morton128 mortonCode <span class="keywordflow">in</span> _chunkDataStore.GetMortonCodes())</div>
-<div class="line"><span class="lineno">  114</span>      {</div>
-<div class="line"><span class="lineno">  115</span>        ChunkChange change = <span class="keyword">new</span>()</div>
-<div class="line"><span class="lineno">  116</span>        {</div>
-<div class="line"><span class="lineno">  117</span>          ChangeType = <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data.html#afabf6ef588d234b6b70ee3b3464a83fa">ChunkChangeType</a>.Unload,</div>
-<div class="line"><span class="lineno">  118</span>          MortonCode = mortonCode,</div>
-<div class="line"><span class="lineno">  119</span>          Payload = <span class="keyword">null</span></div>
-<div class="line"><span class="lineno">  120</span>        };</div>
-<div class="line"><span class="lineno">  121</span>        ChunkChange?.Invoke(change);</div>
-<div class="line"><span class="lineno">  122</span>      }</div>
-<div class="line"><span class="lineno">  123</span>      _chunkDataStore.Clear();</div>
-<div class="line"><span class="lineno">  124</span>      <span class="comment">//_selectedChunks.Clear();</span></div>
-<div class="line"><span class="lineno">  125</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00129">129</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  130</span>    {</div>
+<div class="line"><span class="lineno">  131</span>      <span class="keywordflow">foreach</span> (Morton128 mortonCode <span class="keywordflow">in</span> _chunkDataStore.GetMortonCodes())</div>
+<div class="line"><span class="lineno">  132</span>      {</div>
+<div class="line"><span class="lineno">  133</span>        ChunkChange change = <span class="keyword">new</span>()</div>
+<div class="line"><span class="lineno">  134</span>        {</div>
+<div class="line"><span class="lineno">  135</span>          ChangeType = <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data.html#afabf6ef588d234b6b70ee3b3464a83fa">ChunkChangeType</a>.Unload,</div>
+<div class="line"><span class="lineno">  136</span>          MortonCode = mortonCode,</div>
+<div class="line"><span class="lineno">  137</span>          Payload = <span class="keyword">null</span></div>
+<div class="line"><span class="lineno">  138</span>        };</div>
+<div class="line"><span class="lineno">  139</span>        ChunkChange?.Invoke(change);</div>
+<div class="line"><span class="lineno">  140</span>      }</div>
+<div class="line"><span class="lineno">  141</span>      _chunkDataStore.Clear();</div>
+<div class="line"><span class="lineno">  142</span>    }</div>
 <div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_html_afabf6ef588d234b6b70ee3b3464a83fa"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data.html#afabf6ef588d234b6b70ee3b3464a83fa">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkChangeType</a></div><div class="ttdeci">ChunkChangeType</div><div class="ttdef"><b>Definition</b> <a href="OctreeChunkSystem_2Data_2ChunkChange_8cs_source.html#l00012">ChunkChange.cs:13</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00019">_chunkDataStore</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00023">ChunkChange</a>.</p>
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00020">_chunkDataStore</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00025">ChunkChange</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00036">RebuildOctree()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-2-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a5cf015d16a5e186eaff1cab73cff6d23_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a5cf015d16a5e186eaff1cab73cff6d23_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a5cf015d16a5e186eaff1cab73cff6d23_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a5cf015d16a5e186eaff1cab73cff6d23_icgraph">
-<area shape="rect" title=" " alt="" coords="318,5,582,67"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#ab8e2a2b40402dc8fb584759c2a72a8ab" title=" " alt="" coords="5,5,270,67"/>
-<area shape="poly" title=" " alt="" coords="299,36,270,39,270,34,305,36"/>
+<area shape="rect" title=" " alt="" coords="318,48,582,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#a29df815acf760ce58821c81691ab5cc7" title=" " alt="" coords="5,5,270,67"/>
+<area shape="poly" title=" " alt="" coords="299,59,270,57,270,52,305,58"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#ab8e2a2b40402dc8fb584759c2a72a8ab" title=" " alt="" coords="5,91,270,152"/>
+<area shape="poly" title=" " alt="" coords="299,99,270,106,269,101,305,99"/>
 </map>
 </div>
 
@@ -286,24 +292,33 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00127">127</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  128</span>    {</div>
-<div class="line"><span class="lineno">  129</span>      Octree.Dispose();</div>
-<div class="line"><span class="lineno">  130</span>      _octreeBuilder?.Dispose();</div>
-<div class="line"><span class="lineno">  131</span>      _chunkDataStore.Dispose();</div>
-<div class="line"><span class="lineno">  132</span>      _chunkGenerationPipeline.OnChunkGenerated -= OnChunkGenerated;</div>
-<div class="line"><span class="lineno">  133</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00144">144</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  145</span>    {</div>
+<div class="line"><span class="lineno">  146</span>      _chunkGenerationPipeline.OnChunkGenerated -= OnChunkGenerated;</div>
+<div class="line"><span class="lineno">  147</span>      _chunkGenerationPipeline.Reset();</div>
+<div class="line"><span class="lineno">  148</span>      ClearChunks();</div>
+<div class="line"><span class="lineno">  149</span>      _chunkDataStore.Dispose();</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>      Octree = <span class="keywordflow">default</span>;</div>
+<div class="line"><span class="lineno">  152</span>      _octreeBuilder?.Dispose();</div>
+<div class="line"><span class="lineno">  153</span>      _octreeBuilder = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  154</span>      OctreeReady = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  155</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00019">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00033">_octreeBuilder</a>, <a class="el" href="PlanetManager_8cs_source.html#l00018">Octree</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00089">OnChunkGenerated()</a>.</p>
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00020">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00022">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00035">_octreeBuilder</a>, <a class="el" href="PlanetManager_8cs_source.html#l00129">ClearChunks()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00018">Octree</a>, <a class="el" href="PlanetManager_8cs_source.html#l00036">OctreeReady</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00114">OnChunkGenerated()</a>.</p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a29df815acf760ce58821c81691ab5cc7_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a29df815acf760ce58821c81691ab5cc7_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a29df815acf760ce58821c81691ab5cc7_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a29df815acf760ce58821c81691ab5cc7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,270,67"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#a7b34e7d3bb0195537d78875b66ba6628" title=" " alt="" coords="318,5,582,67"/>
-<area shape="poly" title=" " alt="" coords="270,34,305,36,300,36,270,39"/>
+<area shape="rect" title=" " alt="" coords="5,48,270,110"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#a5cf015d16a5e186eaff1cab73cff6d23" title=" " alt="" coords="318,5,582,67"/>
+<area shape="poly" title=" " alt="" coords="270,58,305,56,300,57,271,63"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html#a7b34e7d3bb0195537d78875b66ba6628" title=" " alt="" coords="318,91,582,152"/>
+<area shape="poly" title=" " alt="" coords="270,94,305,101,300,102,270,100"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkPayload.html#a104a942dd5a3679a2c0681979792bdc4" title="Dispose all native collections to prevent memory leaks." alt="" coords="630,91,888,152"/>
+<area shape="poly" title=" " alt="" coords="582,119,617,121,612,122,583,124"/>
 </map>
 </div>
 
@@ -332,35 +347,39 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00089">89</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   90</span>    {</div>
-<div class="line"><span class="lineno">   91</span>      _chunkDataStore.SetChunkPayloadAt(chunkGeneration.MortonCode, chunkGeneration.Payload);</div>
-<div class="line"><span class="lineno">   92</span> </div>
-<div class="line"><span class="lineno">   93</span>      ChunkChange change = <span class="keyword">new</span>()</div>
-<div class="line"><span class="lineno">   94</span>      {</div>
-<div class="line"><span class="lineno">   95</span>        ChangeType = <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data.html#afabf6ef588d234b6b70ee3b3464a83fa">ChunkChangeType</a>.Load,</div>
-<div class="line"><span class="lineno">   96</span>        MortonCode = chunkGeneration.MortonCode,</div>
-<div class="line"><span class="lineno">   97</span>        Payload = chunkGeneration.Payload</div>
-<div class="line"><span class="lineno">   98</span>      };</div>
-<div class="line"><span class="lineno">   99</span>      ChunkChange?.Invoke(change);</div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span>      <span class="comment">// Morton128 morton = chunkGeneration.MortonCode;</span></div>
-<div class="line"><span class="lineno">  102</span>      <span class="comment">//</span></div>
-<div class="line"><span class="lineno">  103</span>      <span class="comment">// if (morton.GetDepth() == 0) return;</span></div>
-<div class="line"><span class="lineno">  104</span>      <span class="comment">//</span></div>
-<div class="line"><span class="lineno">  105</span>      <span class="comment">// Morton128 parent = morton.GetParent((byte)(morton.Lod - 1));</span></div>
-<div class="line"><span class="lineno">  106</span>      <span class="comment">// OctreeNode? n = Octree.GetNodeAtPositionAndLod(parent);</span></div>
-<div class="line"><span class="lineno">  107</span>      <span class="comment">//</span></div>
-<div class="line"><span class="lineno">  108</span>      <span class="comment">// if (n == null) return;</span></div>
-<div class="line"><span class="lineno">  109</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00114">114</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  115</span>    {</div>
+<div class="line"><span class="lineno">  116</span>      _chunkDataStore.SetChunkLoaded(chunkGeneration.MortonCode);</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>      ChunkChange change = <span class="keyword">new</span>()</div>
+<div class="line"><span class="lineno">  119</span>      {</div>
+<div class="line"><span class="lineno">  120</span>        ChangeType = <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data.html#afabf6ef588d234b6b70ee3b3464a83fa">ChunkChangeType</a>.Load,</div>
+<div class="line"><span class="lineno">  121</span>        MortonCode = chunkGeneration.MortonCode,</div>
+<div class="line"><span class="lineno">  122</span>        Payload = chunkGeneration.Payload</div>
+<div class="line"><span class="lineno">  123</span>      };</div>
+<div class="line"><span class="lineno">  124</span>      ChunkChange?.Invoke(change);</div>
+<div class="line"><span class="lineno">  125</span> </div>
+<div class="line"><span class="lineno">  126</span>      chunkGeneration.Payload.Dispose();</div>
+<div class="line"><span class="lineno">  127</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00019">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00023">ChunkChange</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00172">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration.MortonCode</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00171">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration.Payload</a>.</p>
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00020">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00025">ChunkChange</a>, <a class="el" href="ChunkPayload_8cs_source.html#l00014">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkPayload.Dispose()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00209">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration.MortonCode</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00208">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration.Payload</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00127">Dispose()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00025">PlanetManager()</a>.</p>
-<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00027">PlanetManager()</a>.</p>
+<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-4-content" class="dyncontent" style="display:none;">
+<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,270,67"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkPayload.html#a104a942dd5a3679a2c0681979792bdc4" title="Dispose all native collections to prevent memory leaks." alt="" coords="318,5,576,67"/>
+<area shape="poly" title=" " alt="" coords="270,34,305,36,300,36,270,39"/>
+</map>
+</div>
+<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-5-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_a7b34e7d3bb0195537d78875b66ba6628_icgraph">
 <area shape="rect" title=" " alt="" coords="318,48,582,110"/>
@@ -396,26 +415,30 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00036">36</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   37</span>    {</div>
-<div class="line"><span class="lineno">   38</span>      _octreeBuilder?.Dispose();</div>
-<div class="line"><span class="lineno">   39</span>      _octreeBuilder = <span class="keyword">new</span> OctreeBuilder(_config.origin, _config.origin + <span class="keyword">new</span> int3(_config.size), maxDepth: 3, _config.samplerSettings);</div>
-<div class="line"><span class="lineno">   40</span>      _octreeBuilderStopwatch.Reset();</div>
-<div class="line"><span class="lineno">   41</span>      _octreeBuilderStopwatch.Start();</div>
-<div class="line"><span class="lineno">   42</span>      _octreeBuilder.Build();</div>
-<div class="line"><span class="lineno">   43</span>      OctreeReady = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   44</span> </div>
-<div class="line"><span class="lineno">   45</span>      _chunkGenerationPipeline.UpdateMinMax(_config.origin, _config.origin + <span class="keyword">new</span> int3(_config.size));</div>
-<div class="line"><span class="lineno">   46</span>      _chunkGenerationPipeline.UpdateSamplerSettings(_config.samplerSettings);</div>
-<div class="line"><span class="lineno">   47</span>      _chunkGenerationPipeline.UpdateChunkSize(_config.chunkSize);</div>
-<div class="line"><span class="lineno">   48</span>      ClearChunks();</div>
-<div class="line"><span class="lineno">   49</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00038">38</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   39</span>    {</div>
+<div class="line"><span class="lineno">   40</span>      OctreeReady = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   41</span>      Octree = <span class="keywordflow">default</span>;</div>
+<div class="line"><span class="lineno">   42</span> </div>
+<div class="line"><span class="lineno">   43</span>      _chunkGenerationPipeline.Reset();</div>
+<div class="line"><span class="lineno">   44</span>      ClearChunks();</div>
+<div class="line"><span class="lineno">   45</span> </div>
+<div class="line"><span class="lineno">   46</span>      _octreeBuilder?.Dispose();</div>
+<div class="line"><span class="lineno">   47</span>      _octreeBuilder = <span class="keyword">new</span> OctreeBuilder(_config.origin, _config.origin + <span class="keyword">new</span> int3(_config.size), maxDepth: 7, _config.samplerSettings);</div>
+<div class="line"><span class="lineno">   48</span>      _octreeBuilderStopwatch.Reset();</div>
+<div class="line"><span class="lineno">   49</span>      _octreeBuilderStopwatch.Start();</div>
+<div class="line"><span class="lineno">   50</span>      _octreeBuilder.Build();</div>
+<div class="line"><span class="lineno">   51</span> </div>
+<div class="line"><span class="lineno">   52</span>      _chunkGenerationPipeline.UpdateMinMax(_config.origin, _config.origin + <span class="keyword">new</span> int3(_config.size));</div>
+<div class="line"><span class="lineno">   53</span>      _chunkGenerationPipeline.UpdateSamplerSettings(_config.samplerSettings);</div>
+<div class="line"><span class="lineno">   54</span>      _chunkGenerationPipeline.UpdateChunkSize(_config.chunkSize);</div>
+<div class="line"><span class="lineno">   55</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00021">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00015">_config</a>, <a class="el" href="PlanetManager_8cs_source.html#l00033">_octreeBuilder</a>, <a class="el" href="PlanetManager_8cs_source.html#l00035">_octreeBuilderStopwatch</a>, <a class="el" href="PlanetManager_8cs_source.html#l00111">ClearChunks()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00034">OctreeReady</a>.</p>
-<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00022">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00015">_config</a>, <a class="el" href="PlanetManager_8cs_source.html#l00035">_octreeBuilder</a>, <a class="el" href="PlanetManager_8cs_source.html#l00037">_octreeBuilderStopwatch</a>, <a class="el" href="PlanetManager_8cs_source.html#l00129">ClearChunks()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00018">Octree</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00036">OctreeReady</a>.</p>
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-5-content" class="dyncontent" style="display:none;">
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_ab8e2a2b40402dc8fb584759c2a72a8ab_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_ab8e2a2b40402dc8fb584759c2a72a8ab_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_ab8e2a2b40402dc8fb584759c2a72a8ab_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager_ab8e2a2b40402dc8fb584759c2a72a8ab_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,270,67"/>
@@ -426,8 +449,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="afd2389d8908ca515f999d32877f0c903" name="afd2389d8908ca515f999d32877f0c903"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afd2389d8908ca515f999d32877f0c903">&#9670;&#160;</a></span>Update()</h2>
+<a id="ac2629d793754a27ff4f0c40be5292bba" name="ac2629d793754a27ff4f0c40be5292bba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2629d793754a27ff4f0c40be5292bba">&#9670;&#160;</a></span>SetChunkRequests()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -436,9 +459,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.Update </td>
+          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.SetChunkRequests </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a></td>          <td class="paramname"><span class="paramname"><em>viewerPosition</em></span></td><td>)</td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>mortonCodes</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -449,33 +472,111 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00051">51</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   52</span>    {</div>
-<div class="line"><span class="lineno">   53</span>      _chunkGenerationPipeline.Update();</div>
-<div class="line"><span class="lineno">   54</span>      <span class="keywordflow">if</span> (!_octreeBuilder?.IsDone() ?? <span class="keyword">false</span>) _octreeBuilder.Update();</div>
-<div class="line"><span class="lineno">   55</span>      <span class="keywordflow">if</span> ((!_octreeBuilder?.IsDone() ?? <span class="keyword">true</span>) || OctreeReady) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   56</span> </div>
-<div class="line"><span class="lineno">   57</span>      Octree? tree = _octreeBuilder.GetReadyTree();</div>
-<div class="line"><span class="lineno">   58</span>      _octreeBuilderStopwatch.Stop();</div>
-<div class="line"><span class="lineno">   59</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Assert(tree != <span class="keyword">null</span>, <span class="stringliteral">&quot;Octree is null!&quot;</span>);</div>
-<div class="line"><span class="lineno">   60</span> </div>
-<div class="line"><span class="lineno">   61</span>      Octree = tree.Value;</div>
-<div class="line"><span class="lineno">   62</span>      _chunkGenerationPipeline.UpdateMaxDepth(Octree.MaxDepth);</div>
-<div class="line"><span class="lineno">   63</span> </div>
-<div class="line"><span class="lineno">   64</span>      OctreeReady = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   65</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log(<span class="stringliteral">&quot;OCTREE READY, node count: &quot;</span> + Octree.Nodes.Length + <span class="stringliteral">&quot;, Time elapsed: &quot;</span> + _octreeBuilderStopwatch.ElapsedMilliseconds + <span class="stringliteral">&quot;ms&quot;</span>);</div>
-<div class="line"><span class="lineno">   66</span> </div>
-<div class="line"><span class="lineno">   67</span>      <span class="keywordflow">foreach</span> (OctreeNode octreeNode <span class="keywordflow">in</span> Octree.Nodes)</div>
-<div class="line"><span class="lineno">   68</span>      {</div>
-<div class="line"><span class="lineno">   69</span>        <span class="comment">//if (octreeNode.State != OctreeNodeState.Mixed) continue;</span></div>
-<div class="line"><span class="lineno">   70</span>        _chunkGenerationPipeline.QueueGenerationAt(octreeNode.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html#a7cbe8f98618d4aa03d697d629553523c">MortonCode</a>);</div>
-<div class="line"><span class="lineno">   71</span>      }</div>
-<div class="line"><span class="lineno">   72</span>      <span class="comment">// UpdateLods(viewerPosition);</span></div>
-<div class="line"><span class="lineno">   73</span>    }</div>
-<div class="ttc" id="aPlanetManager_8cs_html_a0100be52d45f14348918ea69ec09f959"><div class="ttname"><a href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a></div><div class="ttdeci">UnityEngine.Debug Debug</div><div class="ttdef"><b>Definition</b> <a href="PlanetManager_8cs_source.html#l00009">PlanetManager.cs:9</a></div></div>
-<div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode_html_a7cbe8f98618d4aa03d697d629553523c"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html#a7cbe8f98618d4aa03d697d629553523c">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.MortonCode</a></div><div class="ttdeci">Morton128 MortonCode</div><div class="ttdoc">the morton code of the node is a unique identifier for the node that encodes its position in the octr...</div><div class="ttdef"><b>Definition</b> <a href="OctreeNode_8cs_source.html#l00015">OctreeNode.cs:15</a></div></div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00073">73</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   74</span>    {</div>
+<div class="line"><span class="lineno">   75</span>      _chunkRequestScratch.Clear();</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>      <span class="keywordflow">if</span> (OctreeReady)</div>
+<div class="line"><span class="lineno">   78</span>      {</div>
+<div class="line"><span class="lineno">   79</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; mortonCodes.Count; i++)</div>
+<div class="line"><span class="lineno">   80</span>        {</div>
+<div class="line"><span class="lineno">   81</span>          Morton128 mortonCode = mortonCodes[i];</div>
+<div class="line"><span class="lineno">   82</span>          <span class="keywordflow">if</span> (_chunkDataStore.HasChunk(mortonCode)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">   83</span>          <span class="keywordflow">if</span> (_chunkGenerationPipeline.IsActive(mortonCode)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">   84</span>          _chunkRequestScratch.Add(mortonCode);</div>
+<div class="line"><span class="lineno">   85</span>        }</div>
+<div class="line"><span class="lineno">   86</span>      }</div>
+<div class="line"><span class="lineno">   87</span> </div>
+<div class="line"><span class="lineno">   88</span>      _chunkGenerationPipeline.SetQueue(_chunkRequestScratch);</div>
+<div class="line"><span class="lineno">   89</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00021">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00033">_octreeBuilder</a>, <a class="el" href="PlanetManager_8cs_source.html#l00035">_octreeBuilderStopwatch</a>, <a class="el" href="OctreeNode_8cs_source.html#l00015">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.MortonCode</a>, <a class="el" href="PlanetManager_8cs_source.html#l00018">Octree</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00034">OctreeReady</a>.</p>
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00020">_chunkDataStore</a>, <a class="el" href="PlanetManager_8cs_source.html#l00022">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00023">_chunkRequestScratch</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00036">OctreeReady</a>.</p>
+
+</div>
+</div>
+<a id="a9be00f4ef7669da447211b906f01dff7" name="a9be00f4ef7669da447211b906f01dff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9be00f4ef7669da447211b906f01dff7">&#9670;&#160;</a></span>UnloadChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.UnloadChunk </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a></td>          <td class="paramname"><span class="paramname"><em>mortonCode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00091">91</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   92</span>    {</div>
+<div class="line"><span class="lineno">   93</span>      <span class="keywordflow">if</span> (!_chunkDataStore.RemoveChunk(mortonCode)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>      ChunkChange change = <span class="keyword">new</span>()</div>
+<div class="line"><span class="lineno">   96</span>      {</div>
+<div class="line"><span class="lineno">   97</span>        ChangeType = <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data.html#afabf6ef588d234b6b70ee3b3464a83fa">ChunkChangeType</a>.Unload,</div>
+<div class="line"><span class="lineno">   98</span>        MortonCode = mortonCode,</div>
+<div class="line"><span class="lineno">   99</span>        Payload = <span class="keyword">null</span></div>
+<div class="line"><span class="lineno">  100</span>      };</div>
+<div class="line"><span class="lineno">  101</span>      ChunkChange?.Invoke(change);</div>
+<div class="line"><span class="lineno">  102</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  103</span>    }</div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00020">_chunkDataStore</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00025">ChunkChange</a>.</p>
+
+</div>
+</div>
+<a id="af0c9368b6efac1d71e1d958cac25a136" name="af0c9368b6efac1d71e1d958cac25a136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0c9368b6efac1d71e1d958cac25a136">&#9670;&#160;</a></span>Update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.Update </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00057">57</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>    {</div>
+<div class="line"><span class="lineno">   59</span>      _chunkGenerationPipeline.Update();</div>
+<div class="line"><span class="lineno">   60</span>      <span class="keywordflow">if</span> (!_octreeBuilder?.IsDone() ?? <span class="keyword">false</span>) _octreeBuilder.Update();</div>
+<div class="line"><span class="lineno">   61</span>      <span class="keywordflow">if</span> ((!_octreeBuilder?.IsDone() ?? <span class="keyword">true</span>) || OctreeReady) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   62</span> </div>
+<div class="line"><span class="lineno">   63</span>      Octree? tree = _octreeBuilder.GetReadyTree();</div>
+<div class="line"><span class="lineno">   64</span>      _octreeBuilderStopwatch.Stop();</div>
+<div class="line"><span class="lineno">   65</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Assert(tree != <span class="keyword">null</span>, <span class="stringliteral">&quot;Octree is null!&quot;</span>);</div>
+<div class="line"><span class="lineno">   66</span> </div>
+<div class="line"><span class="lineno">   67</span>      Octree = tree.Value;</div>
+<div class="line"><span class="lineno">   68</span>      _chunkGenerationPipeline.UpdateMaxDepth(Octree.MaxDepth);</div>
+<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   70</span>      OctreeReady = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   71</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log(<span class="stringliteral">&quot;OCTREE READY, node count: &quot;</span> + Octree.Nodes.Length + <span class="stringliteral">&quot;, Time elapsed: &quot;</span> + _octreeBuilderStopwatch.ElapsedMilliseconds + <span class="stringliteral">&quot;ms&quot;</span>);</div>
+<div class="line"><span class="lineno">   72</span>    }</div>
+<div class="ttc" id="aPlanetManager_8cs_html_a0100be52d45f14348918ea69ec09f959"><div class="ttname"><a href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a></div><div class="ttdeci">UnityEngine.Debug Debug</div><div class="ttdef"><b>Definition</b> <a href="PlanetManager_8cs_source.html#l00009">PlanetManager.cs:9</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00022">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00035">_octreeBuilder</a>, <a class="el" href="PlanetManager_8cs_source.html#l00037">_octreeBuilderStopwatch</a>, <a class="el" href="PlanetManager_8cs_source.html#l00018">Octree</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00036">OctreeReady</a>.</p>
 
 </div>
 </div>
@@ -502,49 +603,19 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00081">81</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   82</span>    {</div>
-<div class="line"><span class="lineno">   83</span>      _config = config;</div>
-<div class="line"><span class="lineno">   84</span>      _chunkGenerationPipeline.UpdateMinMax(config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a303c81faadfd4f66151b881ac405fc0a">origin</a>, config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a303c81faadfd4f66151b881ac405fc0a">origin</a> + <span class="keyword">new</span> int3(_config.size));</div>
-<div class="line"><span class="lineno">   85</span>      _chunkGenerationPipeline.UpdateSamplerSettings(config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a2c4f3e125e51fd0ff39562986e1ee1bf">samplerSettings</a>);</div>
-<div class="line"><span class="lineno">   86</span>      _chunkGenerationPipeline.UpdateChunkSize(config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a37c357c16659a6d464500645760c4110">chunkSize</a>);</div>
-<div class="line"><span class="lineno">   87</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00106">106</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  107</span>    {</div>
+<div class="line"><span class="lineno">  108</span>      _config = config;</div>
+<div class="line"><span class="lineno">  109</span>      _chunkGenerationPipeline.UpdateMinMax(config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a303c81faadfd4f66151b881ac405fc0a">origin</a>, config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a303c81faadfd4f66151b881ac405fc0a">origin</a> + <span class="keyword">new</span> int3(_config.size));</div>
+<div class="line"><span class="lineno">  110</span>      _chunkGenerationPipeline.UpdateSamplerSettings(config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a2c4f3e125e51fd0ff39562986e1ee1bf">samplerSettings</a>);</div>
+<div class="line"><span class="lineno">  111</span>      _chunkGenerationPipeline.UpdateChunkSize(config.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a37c357c16659a6d464500645760c4110">chunkSize</a>);</div>
+<div class="line"><span class="lineno">  112</span>    }</div>
 <div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig_html_a2c4f3e125e51fd0ff39562986e1ee1bf"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a2c4f3e125e51fd0ff39562986e1ee1bf">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.samplerSettings</a></div><div class="ttdeci">ParallelBurstSamplerSettings samplerSettings</div><div class="ttdef"><b>Definition</b> <a href="PlanetConfig_8cs_source.html#l00013">PlanetConfig.cs:13</a></div></div>
 <div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig_html_a303c81faadfd4f66151b881ac405fc0a"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a303c81faadfd4f66151b881ac405fc0a">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.origin</a></div><div class="ttdeci">int3 origin</div><div class="ttdef"><b>Definition</b> <a href="PlanetConfig_8cs_source.html#l00010">PlanetConfig.cs:10</a></div></div>
 <div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig_html_a37c357c16659a6d464500645760c4110"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html#a37c357c16659a6d464500645760c4110">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.chunkSize</a></div><div class="ttdeci">byte chunkSize</div><div class="ttdef"><b>Definition</b> <a href="PlanetConfig_8cs_source.html#l00009">PlanetConfig.cs:9</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00021">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00015">_config</a>, <a class="el" href="PlanetConfig_8cs_source.html#l00009">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.chunkSize</a>, <a class="el" href="PlanetConfig_8cs_source.html#l00010">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.origin</a>, and <a class="el" href="PlanetConfig_8cs_source.html#l00013">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.samplerSettings</a>.</p>
+<p class="reference">References <a class="el" href="PlanetManager_8cs_source.html#l00022">_chunkGenerationPipeline</a>, <a class="el" href="PlanetManager_8cs_source.html#l00015">_config</a>, <a class="el" href="PlanetConfig_8cs_source.html#l00009">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.chunkSize</a>, <a class="el" href="PlanetConfig_8cs_source.html#l00010">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.origin</a>, and <a class="el" href="PlanetConfig_8cs_source.html#l00013">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig.samplerSettings</a>.</p>
 
-</div>
-</div>
-<a id="a5e23990d93eef30be95ad97fcee72450" name="a5e23990d93eef30be95ad97fcee72450"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e23990d93eef30be95ad97fcee72450">&#9670;&#160;</a></span>UpdateLods()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.UpdateLods </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a></td>          <td class="paramname"><span class="paramname"><em>viewerPosition</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00076">76</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   77</span>    {</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>    }</div>
-</div><!-- fragment -->
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -568,9 +639,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00019">19</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00020">20</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00111">ClearChunks()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00127">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00089">OnChunkGenerated()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00025">PlanetManager()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00129">ClearChunks()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00114">OnChunkGenerated()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00027">PlanetManager()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00073">SetChunkRequests()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00091">UnloadChunk()</a>.</p>
 
 </div>
 </div>
@@ -594,9 +665,35 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00021">21</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00022">22</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00025">PlanetManager()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00036">RebuildOctree()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00051">Update()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00081">UpdateConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00027">PlanetManager()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00073">SetChunkRequests()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00057">Update()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00106">UpdateConfig()</a>.</p>
+
+</div>
+</div>
+<a id="aeb28d01fb094d6602f7451d29f308a9a" name="aeb28d01fb094d6602f7451d29f308a9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb28d01fb094d6602f7451d29f308a9a">&#9670;&#160;</a></span>_chunkRequestScratch</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly List&lt;<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a>&gt; _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager._chunkRequestScratch = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00023">23</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00073">SetChunkRequests()</a>.</p>
 
 </div>
 </div>
@@ -622,7 +719,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00015">15</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00025">PlanetManager()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00036">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00081">UpdateConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00027">PlanetManager()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00106">UpdateConfig()</a>.</p>
 
 </div>
 </div>
@@ -646,9 +743,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00033">33</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00035">35</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00127">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00036">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00051">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00057">Update()</a>.</p>
 
 </div>
 </div>
@@ -672,9 +769,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00035">35</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00037">37</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00036">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00051">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00057">Update()</a>.</p>
 
 </div>
 </div>
@@ -690,13 +787,39 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00034">34</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00036">36</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00036">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00051">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00073">SetChunkRequests()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00057">Update()</a>.</p>
 
 </div>
 </div>
 <a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Property Documentation</h2>
+<a id="a9c54a95833d77ce7337a78a40023bb66" name="a9c54a95833d77ce7337a78a40023bb66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c54a95833d77ce7337a78a40023bb66">&#9670;&#160;</a></span>ChunkSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">byte _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager.ChunkSize</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00019">19</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00095">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.SetPlanetManager()</a>.</p>
+
+</div>
+</div>
 <a id="ad83bc5f6aed8813ba8dec125c35e6aad" name="ad83bc5f6aed8813ba8dec125c35e6aad"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad83bc5f6aed8813ba8dec125c35e6aad">&#9670;&#160;</a></span>Octree</h2>
 
@@ -720,7 +843,7 @@ Private Attributes</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00018">18</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   18</span>{ <span class="keyword">get</span>; <span class="keyword">private</span> <span class="keyword">set</span>; }</div>
 </div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00127">Dispose()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00051">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00144">Dispose()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00038">RebuildOctree()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00057">Update()</a>.</p>
 
 </div>
 </div>
@@ -737,9 +860,9 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00023">23</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PlanetManager_8cs_source.html#l00025">25</a> of file <a class="el" href="PlanetManager_8cs_source.html">PlanetManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00111">ClearChunks()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00089">OnChunkGenerated()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetManager_8cs_source.html#l00129">ClearChunks()</a>, <a class="el" href="PlanetManager_8cs_source.html#l00114">OnChunkGenerated()</a>, and <a class="el" href="PlanetManager_8cs_source.html#l00091">UnloadChunk()</a>.</p>
 
 </div>
 </div>

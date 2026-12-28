@@ -35,7 +35,7 @@ var NAVTREE =
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
         [ "All", "functions.html", "functions_dup" ],
-        [ "Functions", "functions_func.html", null ],
+        [ "Functions", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", "functions_vars" ],
         [ "Enumerations", "functions_enum.html", null ],
         [ "Properties", "functions_prop.html", null ],
@@ -55,8 +55,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AtmosphereController_8cs.html",
-"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a2ed8729f67544a784d130ef0b9f0350a",
-"functions_r.html"
+"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a11dfe0e4d7e310cfcf4fe2b816778ca8",
+"dir_4acd5e2227a6bb546008cd90e1101325.html",
+"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html#a1a7dea8aee5fc278d409e204182eba39"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -27,5 +27,6 @@ var searchData=
   ['planetsettings_24',['PlanetSettings',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetSettings.html',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Unity']]],
   ['planetsettings_2ecs_25',['PlanetSettings.cs',['../PlanetSettings_8cs.html',1,'']]],
   ['position_26',['Position',['../struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipTile.html#aa628de085bce017691e7e1107d5cca67',1,'_Project::World::Ship::Generation::ShipTile']]],
-  ['processnextinqueue_27',['ProcessNextInQueue',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html#a63fa420cbab65e884d99244be81dc932',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::ChunkGenerationPipeline']]]
+  ['processnextinqueue_27',['ProcessNextInQueue',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html#a63fa420cbab65e884d99244be81dc932',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::ChunkGenerationPipeline']]],
+  ['projectionscale_28',['ProjectionScale',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Context.html#a8719e69c7b26b1dadb9d5b903626a5c1',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Core::LodSelector::Context']]]
 ];

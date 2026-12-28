@@ -1,0 +1,10 @@
+<map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.EvaluateNode" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.EvaluateNode">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,91,263,152"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="75,90,76,80,87,71,107,66,134,64,166,67,187,76,182,77,165,72,134,69,107,71,90,76,81,83,80,91"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a51533fe8bc92b8f9c28a34334f750687" title=" " alt="" coords="311,5,568,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,88,314,71,309,73,248,93"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#ab3890e598c332eee5e9f919736d5e79d" title=" " alt="" coords="311,91,568,152"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="263,119,297,121,292,122,264,124"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a69d9dc9731368b0df2fbaece4f858901" title=" " alt="" coords="311,176,568,238"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="247,150,314,171,309,172,247,156"/>
+</map>

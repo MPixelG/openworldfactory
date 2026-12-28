@@ -1,0 +1,6 @@
+var struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0 =
+[
+    [ "BoundsDistanceSq", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0.html#ae81152537d0ac852f64d360898979bd1", null ],
+    [ "CenterDistanceSq", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0.html#afbfd573613d58d107a31ef4d7560c79c", null ],
+    [ "Morton", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0.html#a653dd3fda7197d157c83a783ea95b7c4", null ]
+];

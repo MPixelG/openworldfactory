@@ -118,6 +118,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9b361dcdfcc484c2869ac3970b8c3b00" id="r_a9b361dcdfcc484c2869ac3970b8c3b00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b361dcdfcc484c2869ac3970b8c3b00">UpdateChunkSize</a> (byte chunkSize)</td></tr>
 <tr class="memitem:ae598fd102fc3f4f8e6bff40a52789164" id="r_ae598fd102fc3f4f8e6bff40a52789164"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae598fd102fc3f4f8e6bff40a52789164">Update</a> ()</td></tr>
 <tr class="memitem:a565441679e7f234fa532e7087d83515a" id="r_a565441679e7f234fa532e7087d83515a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a565441679e7f234fa532e7087d83515a">Reset</a> ()</td></tr>
+<tr class="memitem:a43c6bba194c656c5c667c463af00402b" id="r_a43c6bba194c656c5c667c463af00402b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43c6bba194c656c5c667c463af00402b">IsActive</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode)</td></tr>
+<tr class="memitem:a1a30b4613729368f3d9cc28401840534" id="r_a1a30b4613729368f3d9cc28401840534"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a30b4613729368f3d9cc28401840534">SetQueue</a> (IReadOnlyList&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt; mortonCodes)</td></tr>
 <tr class="memitem:a429af786fa6db577320a3233b7cf91a7" id="r_a429af786fa6db577320a3233b7cf91a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a429af786fa6db577320a3233b7cf91a7">QueueGenerationAt</a> (<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> mortonCode)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-events" class="groupheader"><a id="events" name="events"></a>
@@ -138,6 +140,8 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a92034e77d975d19c434cafcc6bf53563" id="r_a92034e77d975d19c434cafcc6bf53563"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline_1_1ActiveJob.html">ActiveJob</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92034e77d975d19c434cafcc6bf53563">_activeJobs</a> = new()</td></tr>
 <tr class="memitem:ab0875c377e1de436884268fca347f178" id="r_ab0875c377e1de436884268fca347f178"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGeneration.html">ChunkGeneration</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0875c377e1de436884268fca347f178">_completedScratch</a> = new()</td></tr>
 <tr class="memitem:aa9706a8e49029a83dcfc6cee321372ea" id="r_aa9706a8e49029a83dcfc6cee321372ea"><td class="memItemLeft" align="right" valign="top">readonly Queue&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9706a8e49029a83dcfc6cee321372ea">_generationQueue</a> = new()</td></tr>
+<tr class="memitem:a60691b1bcc6edb6e9c614dc215fcf37b" id="r_a60691b1bcc6edb6e9c614dc215fcf37b"><td class="memItemLeft" align="right" valign="top">readonly HashSet&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60691b1bcc6edb6e9c614dc215fcf37b">_queued</a> = new()</td></tr>
+<tr class="memitem:a915a53ca087206d67553a998a803a175" id="r_a915a53ca087206d67553a998a803a175"><td class="memItemLeft" align="right" valign="top">readonly HashSet&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a915a53ca087206d67553a998a803a175">_activeCodes</a> = new()</td></tr>
 <tr class="memitem:acc514ee581ccef81f0cb4ae45e8ba632" id="r_acc514ee581ccef81f0cb4ae45e8ba632"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html">ParallelBurstSamplerSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc514ee581ccef81f0cb4ae45e8ba632">_settings</a></td></tr>
 <tr class="memitem:a1923f7290c1f91ba95a32005767a78c6" id="r_a1923f7290c1f91ba95a32005767a78c6"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1923f7290c1f91ba95a32005767a78c6">_maxDepth</a></td></tr>
 <tr class="memitem:ae4f822ea63a5d61839895e4e1356b94b" id="r_ae4f822ea63a5d61839895e4e1356b94b"><td class="memItemLeft" align="right" valign="top">int3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4f822ea63a5d61839895e4e1356b94b">_min</a></td></tr>
@@ -152,6 +156,38 @@ Static Private Attributes</h2></td></tr>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00017">17</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a43c6bba194c656c5c667c463af00402b" name="a43c6bba194c656c5c667c463af00402b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c6bba194c656c5c667c463af00402b">&#9670;&#160;</a></span>IsActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.IsActive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a></td>          <td class="paramname"><span class="paramname"><em>mortonCode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">87</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   88</span>    {</div>
+<div class="line"><span class="lineno">   89</span>      <span class="keywordflow">return</span> _activeCodes.Contains(mortonCode);</div>
+<div class="line"><span class="lineno">   90</span>    }</div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_activeCodes</a>.</p>
+
+</div>
+</div>
 <a id="a63fa420cbab65e884d99244be81dc932" name="a63fa420cbab65e884d99244be81dc932"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a63fa420cbab65e884d99244be81dc932">&#9670;&#160;</a></span>ProcessNextInQueue()</h2>
 
@@ -175,51 +211,53 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">87</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   88</span>    {</div>
-<div class="line"><span class="lineno">   89</span>      <span class="keywordflow">if</span> (_generationQueue.Count == 0 || _activeJobs.Count &gt;= MaxConcurrentGenerationJobs) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   90</span> </div>
-<div class="line"><span class="lineno">   91</span> </div>
-<div class="line"><span class="lineno">   92</span>      Morton128 mortonCode = _generationQueue.Dequeue();</div>
-<div class="line"><span class="lineno">   93</span> </div>
-<div class="line"><span class="lineno">   94</span>      <span class="keywordtype">int</span> logicalNodeSize = 1 &lt;&lt; (_maxDepth - mortonCode.GetDepth());</div>
-<div class="line"><span class="lineno">   95</span>      <span class="keywordtype">int</span> maxOctreeSize = 1 &lt;&lt; _maxDepth;</div>
-<div class="line"><span class="lineno">   96</span>      <span class="keywordtype">float</span> worldNodeSize = (float)logicalNodeSize / maxOctreeSize * (_max.x - _min.x);</div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>      <span class="keywordtype">byte</span> voxelResolution = (byte)(_chunkSize + 1f); <span class="comment">// +1 for the extra voxel needed for marching cubes</span></div>
-<div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span>      JobHandle densityJobHandle = DensityFieldBuilder.ScheduleExactBurstDensityFieldDataBuildInTree(</div>
-<div class="line"><span class="lineno">  101</span>          _settings,</div>
-<div class="line"><span class="lineno">  102</span>          mortonCode,</div>
-<div class="line"><span class="lineno">  103</span>          worldNodeSize,</div>
-<div class="line"><span class="lineno">  104</span>          _min,</div>
-<div class="line"><span class="lineno">  105</span>          voxelResolution,</div>
-<div class="line"><span class="lineno">  106</span>          out FieldData densityField</div>
-<div class="line"><span class="lineno">  107</span>      );</div>
-<div class="line"><span class="lineno">  108</span> </div>
-<div class="line"><span class="lineno">  109</span> </div>
-<div class="line"><span class="lineno">  110</span>      <span class="keywordtype">float</span> cellSize = worldNodeSize / _chunkSize;</div>
-<div class="line"><span class="lineno">  111</span> </div>
-<div class="line"><span class="lineno">  112</span>      JobHandle meshGenerationJobHandle = BurstMeshGenerator.ScheduleGenerateMarchingCubesMesh(</div>
-<div class="line"><span class="lineno">  113</span>          densityJobHandle, densityField,</div>
-<div class="line"><span class="lineno">  114</span>          cellSize,</div>
-<div class="line"><span class="lineno">  115</span>          out NativeList&lt;Triangle&gt; triangles, out NativeList&lt;float3&gt; vertices, out NativeList&lt;float3&gt; normals, out NativeHashMap&lt;VertexKey, int&gt; vertexMap);</div>
-<div class="line"><span class="lineno">  116</span> </div>
-<div class="line"><span class="lineno">  117</span>      ChunkPayload payload = <span class="keyword">new</span>()</div>
-<div class="line"><span class="lineno">  118</span>      {</div>
-<div class="line"><span class="lineno">  119</span>        Field = densityField,</div>
-<div class="line"><span class="lineno">  120</span>        MeshData = <span class="keyword">new</span> MeshData(vertices, normals, triangles)</div>
-<div class="line"><span class="lineno">  121</span>      };</div>
-<div class="line"><span class="lineno">  122</span> </div>
-<div class="line"><span class="lineno">  123</span>      Stopwatch stopwatch = <span class="keyword">new</span>();</div>
-<div class="line"><span class="lineno">  124</span>      stopwatch.Start();</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">114</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  115</span>    {</div>
+<div class="line"><span class="lineno">  116</span>      <span class="keywordflow">while</span> (_generationQueue.Count &gt; 0 &amp;&amp; _activeJobs.Count &lt; MaxConcurrentGenerationJobs)</div>
+<div class="line"><span class="lineno">  117</span>      {</div>
+<div class="line"><span class="lineno">  118</span>        Morton128 mortonCode = _generationQueue.Dequeue();</div>
+<div class="line"><span class="lineno">  119</span>        _queued.Remove(mortonCode);</div>
+<div class="line"><span class="lineno">  120</span>        _activeCodes.Add(mortonCode);</div>
+<div class="line"><span class="lineno">  121</span> </div>
+<div class="line"><span class="lineno">  122</span>        <span class="keywordtype">int</span> logicalNodeSize = 1 &lt;&lt; (_maxDepth - mortonCode.GetDepth());</div>
+<div class="line"><span class="lineno">  123</span>        <span class="keywordtype">int</span> maxOctreeSize = 1 &lt;&lt; _maxDepth;</div>
+<div class="line"><span class="lineno">  124</span>        <span class="keywordtype">float</span> worldNodeSize = (float)logicalNodeSize / maxOctreeSize * (_max.x - _min.x);</div>
 <div class="line"><span class="lineno">  125</span> </div>
-<div class="line"><span class="lineno">  126</span>      _activeJobs.Add(<span class="keyword">new</span> ActiveJob() { Handle = meshGenerationJobHandle, Stopwatch = stopwatch, MortonCode = mortonCode, VertexMap = vertexMap, Payload = payload });</div>
-<div class="line"><span class="lineno">  127</span>    }</div>
+<div class="line"><span class="lineno">  126</span>        <span class="keywordtype">byte</span> voxelResolution = (byte)(_chunkSize + 1f); <span class="comment">// +1 for the extra voxel needed for marching cubes</span></div>
+<div class="line"><span class="lineno">  127</span> </div>
+<div class="line"><span class="lineno">  128</span>        JobHandle densityJobHandle = DensityFieldBuilder.ScheduleExactBurstDensityFieldDataBuildInTree(</div>
+<div class="line"><span class="lineno">  129</span>            _settings,</div>
+<div class="line"><span class="lineno">  130</span>            mortonCode,</div>
+<div class="line"><span class="lineno">  131</span>            worldNodeSize,</div>
+<div class="line"><span class="lineno">  132</span>            _min,</div>
+<div class="line"><span class="lineno">  133</span>            voxelResolution,</div>
+<div class="line"><span class="lineno">  134</span>            out FieldData densityField</div>
+<div class="line"><span class="lineno">  135</span>        );</div>
+<div class="line"><span class="lineno">  136</span> </div>
+<div class="line"><span class="lineno">  137</span> </div>
+<div class="line"><span class="lineno">  138</span>        <span class="keywordtype">float</span> cellSize = worldNodeSize / _chunkSize;</div>
+<div class="line"><span class="lineno">  139</span> </div>
+<div class="line"><span class="lineno">  140</span>        JobHandle meshGenerationJobHandle = BurstMeshGenerator.ScheduleGenerateMarchingCubesMesh(</div>
+<div class="line"><span class="lineno">  141</span>            densityJobHandle, densityField,</div>
+<div class="line"><span class="lineno">  142</span>            cellSize,</div>
+<div class="line"><span class="lineno">  143</span>            out NativeList&lt;Triangle&gt; triangles, out NativeList&lt;float3&gt; vertices, out NativeList&lt;float3&gt; normals, out NativeHashMap&lt;VertexKey, int&gt; vertexMap);</div>
+<div class="line"><span class="lineno">  144</span> </div>
+<div class="line"><span class="lineno">  145</span>        ChunkPayload payload = <span class="keyword">new</span>()</div>
+<div class="line"><span class="lineno">  146</span>        {</div>
+<div class="line"><span class="lineno">  147</span>          Field = densityField,</div>
+<div class="line"><span class="lineno">  148</span>          MeshData = <span class="keyword">new</span> MeshData(vertices, normals, triangles)</div>
+<div class="line"><span class="lineno">  149</span>        };</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>        Stopwatch stopwatch = <span class="keyword">new</span>();</div>
+<div class="line"><span class="lineno">  152</span>        stopwatch.Start();</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>        _activeJobs.Add(<span class="keyword">new</span> ActiveJob() { Handle = meshGenerationJobHandle, Stopwatch = stopwatch, MortonCode = mortonCode, VertexMap = vertexMap, Payload = payload });</div>
+<div class="line"><span class="lineno">  155</span>      }</div>
+<div class="line"><span class="lineno">  156</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">_activeJobs</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00037">_chunkSize</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00036">_max</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00034">_maxDepth</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00035">_min</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_settings</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00086">MaxConcurrentGenerationJobs</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_activeCodes</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">_activeJobs</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00039">_chunkSize</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00038">_max</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00036">_maxDepth</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00037">_min</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00032">_queued</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00035">_settings</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00113">MaxConcurrentGenerationJobs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00063">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00065">Update()</a>.</p>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
@@ -257,12 +295,14 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00081">81</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   82</span>    {</div>
-<div class="line"><span class="lineno">   83</span>      _generationQueue.Enqueue(mortonCode);</div>
-<div class="line"><span class="lineno">   84</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00106">106</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  107</span>    {</div>
+<div class="line"><span class="lineno">  108</span>      <span class="keywordflow">if</span> (_activeCodes.Contains(mortonCode)) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  109</span>      <span class="keywordflow">if</span> (!_queued.Add(mortonCode)) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  110</span>      _generationQueue.Enqueue(mortonCode);</div>
+<div class="line"><span class="lineno">  111</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_activeCodes</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00032">_queued</a>.</p>
 
 </div>
 </div>
@@ -293,12 +333,12 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00160">160</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  161</span>    {</div>
-<div class="line"><span class="lineno">  162</span>      <span class="keywordtype">int</span> lastIndex = list.Count - 1;</div>
-<div class="line"><span class="lineno">  163</span>      list[index] = list[lastIndex];</div>
-<div class="line"><span class="lineno">  164</span>      list.RemoveAt(lastIndex);</div>
-<div class="line"><span class="lineno">  165</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00197">197</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  198</span>    {</div>
+<div class="line"><span class="lineno">  199</span>      <span class="keywordtype">int</span> lastIndex = list.Count - 1;</div>
+<div class="line"><span class="lineno">  200</span>      list[index] = list[lastIndex];</div>
+<div class="line"><span class="lineno">  201</span>      list.RemoveAt(lastIndex);</div>
+<div class="line"><span class="lineno">  202</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -325,20 +365,64 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00069">69</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   70</span>    {</div>
-<div class="line"><span class="lineno">   71</span>      _generationQueue.Clear();</div>
-<div class="line"><span class="lineno">   72</span>      <span class="keywordflow">foreach</span> (var job <span class="keywordflow">in</span> _activeJobs)</div>
-<div class="line"><span class="lineno">   73</span>      {</div>
-<div class="line"><span class="lineno">   74</span>        job.Handle.Complete();</div>
-<div class="line"><span class="lineno">   75</span>        job.Payload.Dispose();</div>
-<div class="line"><span class="lineno">   76</span>        job.VertexMap.Dispose();</div>
-<div class="line"><span class="lineno">   77</span>      }</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>      _activeJobs.Clear();</div>
-<div class="line"><span class="lineno">   80</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00071">71</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   72</span>    {</div>
+<div class="line"><span class="lineno">   73</span>      _generationQueue.Clear();</div>
+<div class="line"><span class="lineno">   74</span>      _queued.Clear();</div>
+<div class="line"><span class="lineno">   75</span>      _activeCodes.Clear();</div>
+<div class="line"><span class="lineno">   76</span>      _completedScratch.Clear();</div>
+<div class="line"><span class="lineno">   77</span>      <span class="keywordflow">foreach</span> (var job <span class="keywordflow">in</span> _activeJobs)</div>
+<div class="line"><span class="lineno">   78</span>      {</div>
+<div class="line"><span class="lineno">   79</span>        job.Handle.Complete();</div>
+<div class="line"><span class="lineno">   80</span>        job.Payload.Dispose();</div>
+<div class="line"><span class="lineno">   81</span>        job.VertexMap.Dispose();</div>
+<div class="line"><span class="lineno">   82</span>      }</div>
+<div class="line"><span class="lineno">   83</span> </div>
+<div class="line"><span class="lineno">   84</span>      _activeJobs.Clear();</div>
+<div class="line"><span class="lineno">   85</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">_activeJobs</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_activeCodes</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">_activeJobs</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00029">_completedScratch</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00032">_queued</a>.</p>
+
+</div>
+</div>
+<a id="a1a30b4613729368f3d9cc28401840534" name="a1a30b4613729368f3d9cc28401840534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a30b4613729368f3d9cc28401840534">&#9670;&#160;</a></span>SetQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.SetQueue </td>
+          <td>(</td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>mortonCodes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00092">92</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   93</span>    {</div>
+<div class="line"><span class="lineno">   94</span>      _generationQueue.Clear();</div>
+<div class="line"><span class="lineno">   95</span>      _queued.Clear();</div>
+<div class="line"><span class="lineno">   96</span> </div>
+<div class="line"><span class="lineno">   97</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; mortonCodes.Count; i++)</div>
+<div class="line"><span class="lineno">   98</span>      {</div>
+<div class="line"><span class="lineno">   99</span>        Morton128 mortonCode = mortonCodes[i];</div>
+<div class="line"><span class="lineno">  100</span>        <span class="keywordflow">if</span> (_activeCodes.Contains(mortonCode)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  101</span>        <span class="keywordflow">if</span> (!_queued.Add(mortonCode)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  102</span>        _generationQueue.Enqueue(mortonCode);</div>
+<div class="line"><span class="lineno">  103</span>      }</div>
+<div class="line"><span class="lineno">  104</span>    }</div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_activeCodes</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">_generationQueue</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00032">_queued</a>.</p>
 
 </div>
 </div>
@@ -365,13 +449,13 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00063">63</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   64</span>    {</div>
-<div class="line"><span class="lineno">   65</span>      ProcessNextInQueue();</div>
-<div class="line"><span class="lineno">   66</span>      UpdateFinishedJobs();</div>
-<div class="line"><span class="lineno">   67</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00065">65</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   66</span>    {</div>
+<div class="line"><span class="lineno">   67</span>      ProcessNextInQueue();</div>
+<div class="line"><span class="lineno">   68</span>      UpdateFinishedJobs();</div>
+<div class="line"><span class="lineno">   69</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00130">UpdateFinishedJobs()</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00159">UpdateFinishedJobs()</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
@@ -411,12 +495,12 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00058">58</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   59</span>    {</div>
-<div class="line"><span class="lineno">   60</span>      _chunkSize = chunkSize;</div>
-<div class="line"><span class="lineno">   61</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00060">60</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   61</span>    {</div>
+<div class="line"><span class="lineno">   62</span>      _chunkSize = chunkSize;</div>
+<div class="line"><span class="lineno">   63</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00037">_chunkSize</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00039">_chunkSize</a>.</p>
 
 </div>
 </div>
@@ -443,38 +527,46 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00130">130</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  131</span>    {</div>
-<div class="line"><span class="lineno">  132</span>      _completedScratch.Clear();</div>
-<div class="line"><span class="lineno">  133</span> </div>
-<div class="line"><span class="lineno">  134</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = _activeJobs.Count - 1; i &gt;= 0; i--)</div>
-<div class="line"><span class="lineno">  135</span>      {</div>
-<div class="line"><span class="lineno">  136</span>        ActiveJob job = _activeJobs[i];</div>
-<div class="line"><span class="lineno">  137</span> </div>
-<div class="line"><span class="lineno">  138</span>        <span class="keywordflow">if</span> (!job.Handle.IsCompleted)</div>
-<div class="line"><span class="lineno">  139</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  140</span> </div>
-<div class="line"><span class="lineno">  141</span>        job.Handle.Complete();</div>
-<div class="line"><span class="lineno">  142</span>        job.Stopwatch.Stop();</div>
-<div class="line"><span class="lineno">  143</span> </div>
-<div class="line"><span class="lineno">  144</span>        job.VertexMap.Dispose();</div>
-<div class="line"><span class="lineno">  145</span> </div>
-<div class="line"><span class="lineno">  146</span>        _completedScratch.Add(<span class="keyword">new</span> ChunkGeneration</div>
-<div class="line"><span class="lineno">  147</span>        {</div>
-<div class="line"><span class="lineno">  148</span>          MortonCode = job.MortonCode,</div>
-<div class="line"><span class="lineno">  149</span>          Payload = job.Payload</div>
-<div class="line"><span class="lineno">  150</span>        });</div>
-<div class="line"><span class="lineno">  151</span> </div>
-<div class="line"><span class="lineno">  152</span>        RemoveAtSwapBack(_activeJobs, i);</div>
-<div class="line"><span class="lineno">  153</span>      }</div>
-<div class="line"><span class="lineno">  154</span> </div>
-<div class="line"><span class="lineno">  155</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; _completedScratch.Count; i++)</div>
-<div class="line"><span class="lineno">  156</span>        OnChunkGenerated?.Invoke(_completedScratch[i]);</div>
-<div class="line"><span class="lineno">  157</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00159">159</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  160</span>    {</div>
+<div class="line"><span class="lineno">  161</span>      _completedScratch.Clear();</div>
+<div class="line"><span class="lineno">  162</span> </div>
+<div class="line"><span class="lineno">  163</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = _activeJobs.Count - 1; i &gt;= 0; i--)</div>
+<div class="line"><span class="lineno">  164</span>      {</div>
+<div class="line"><span class="lineno">  165</span>        ActiveJob job = _activeJobs[i];</div>
+<div class="line"><span class="lineno">  166</span> </div>
+<div class="line"><span class="lineno">  167</span>        <span class="keywordflow">if</span> (!job.Handle.IsCompleted)</div>
+<div class="line"><span class="lineno">  168</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  169</span> </div>
+<div class="line"><span class="lineno">  170</span>        job.Handle.Complete();</div>
+<div class="line"><span class="lineno">  171</span>        job.Stopwatch.Stop();</div>
+<div class="line"><span class="lineno">  172</span> </div>
+<div class="line"><span class="lineno">  173</span>        <span class="keywordflow">if</span> (job.Payload.Field.Fields.IsCreated)</div>
+<div class="line"><span class="lineno">  174</span>        {</div>
+<div class="line"><span class="lineno">  175</span>          job.Payload.Field.Fields.Dispose();</div>
+<div class="line"><span class="lineno">  176</span>          job.Payload.Field.Fields = <span class="keywordflow">default</span>;</div>
+<div class="line"><span class="lineno">  177</span>          job.Payload.Field.Size = 0;</div>
+<div class="line"><span class="lineno">  178</span>        }</div>
+<div class="line"><span class="lineno">  179</span> </div>
+<div class="line"><span class="lineno">  180</span>        job.VertexMap.Dispose();</div>
+<div class="line"><span class="lineno">  181</span>        _activeCodes.Remove(job.MortonCode);</div>
+<div class="line"><span class="lineno">  182</span> </div>
+<div class="line"><span class="lineno">  183</span>        _completedScratch.Add(<span class="keyword">new</span> ChunkGeneration</div>
+<div class="line"><span class="lineno">  184</span>        {</div>
+<div class="line"><span class="lineno">  185</span>          MortonCode = job.MortonCode,</div>
+<div class="line"><span class="lineno">  186</span>          Payload = job.Payload</div>
+<div class="line"><span class="lineno">  187</span>        });</div>
+<div class="line"><span class="lineno">  188</span> </div>
+<div class="line"><span class="lineno">  189</span>        RemoveAtSwapBack(_activeJobs, i);</div>
+<div class="line"><span class="lineno">  190</span>      }</div>
+<div class="line"><span class="lineno">  191</span> </div>
+<div class="line"><span class="lineno">  192</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; _completedScratch.Count; i++)</div>
+<div class="line"><span class="lineno">  193</span>        OnChunkGenerated?.Invoke(_completedScratch[i]);</div>
+<div class="line"><span class="lineno">  194</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">_activeJobs</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00029">_completedScratch</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00022">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.Handle</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00021">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.MortonCode</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00039">OnChunkGenerated</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00025">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.Stopwatch</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00024">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.VertexMap</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_activeCodes</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">_activeJobs</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00029">_completedScratch</a>, <a class="el" href="ChunkPayload_8cs_source.html#l00008">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkPayload.Field</a>, <a class="el" href="FieldData_8cs_source.html#l00007">_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.FieldData.Fields</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00022">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.Handle</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00021">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.MortonCode</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00041">OnChunkGenerated</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00023">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.Payload</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00025">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.Stopwatch</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00024">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline.ActiveJob.VertexMap</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00063">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00065">Update()</a>.</p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
@@ -512,12 +604,12 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00047">47</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   48</span>    {</div>
-<div class="line"><span class="lineno">   49</span>      _maxDepth = maxDepth;</div>
-<div class="line"><span class="lineno">   50</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00049">49</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   50</span>    {</div>
+<div class="line"><span class="lineno">   51</span>      _maxDepth = maxDepth;</div>
+<div class="line"><span class="lineno">   52</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00034">_maxDepth</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00036">_maxDepth</a>.</p>
 
 </div>
 </div>
@@ -548,13 +640,13 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00052">52</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   53</span>    {</div>
-<div class="line"><span class="lineno">   54</span>      _min = min;</div>
-<div class="line"><span class="lineno">   55</span>      _max = max;</div>
-<div class="line"><span class="lineno">   56</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00054">54</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   55</span>    {</div>
+<div class="line"><span class="lineno">   56</span>      _min = min;</div>
+<div class="line"><span class="lineno">   57</span>      _max = max;</div>
+<div class="line"><span class="lineno">   58</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00036">_max</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00035">_min</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00038">_max</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00037">_min</a>.</p>
 
 </div>
 </div>
@@ -581,16 +673,42 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00042">42</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   43</span>    {</div>
-<div class="line"><span class="lineno">   44</span>      _settings = settings;</div>
-<div class="line"><span class="lineno">   45</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00044">44</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span>    {</div>
+<div class="line"><span class="lineno">   46</span>      _settings = settings;</div>
+<div class="line"><span class="lineno">   47</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">_settings</a>.</p>
+<p class="reference">References <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00035">_settings</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a915a53ca087206d67553a998a803a175" name="a915a53ca087206d67553a998a803a175"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a915a53ca087206d67553a998a803a175">&#9670;&#160;</a></span>_activeCodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly HashSet&lt;<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a>&gt; _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline._activeCodes = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">33</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">IsActive()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00106">QueueGenerationAt()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00071">Reset()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00092">SetQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00159">UpdateFinishedJobs()</a>.</p>
+
+</div>
+</div>
 <a id="a92034e77d975d19c434cafcc6bf53563" name="a92034e77d975d19c434cafcc6bf53563"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a92034e77d975d19c434cafcc6bf53563">&#9670;&#160;</a></span>_activeJobs</h2>
 
@@ -613,7 +731,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00028">28</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00069">Reset()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00130">UpdateFinishedJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00071">Reset()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00159">UpdateFinishedJobs()</a>.</p>
 
 </div>
 </div>
@@ -637,9 +755,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00037">37</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00039">39</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00058">UpdateChunkSize()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00060">UpdateChunkSize()</a>.</p>
 
 </div>
 </div>
@@ -665,7 +783,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00029">29</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00130">UpdateFinishedJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00071">Reset()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00159">UpdateFinishedJobs()</a>.</p>
 
 </div>
 </div>
@@ -691,7 +809,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00031">31</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00081">QueueGenerationAt()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00069">Reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00106">QueueGenerationAt()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00071">Reset()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00092">SetQueue()</a>.</p>
 
 </div>
 </div>
@@ -715,9 +833,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00036">36</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00038">38</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00052">UpdateMinMax()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00054">UpdateMinMax()</a>.</p>
 
 </div>
 </div>
@@ -741,9 +859,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00034">34</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00036">36</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00047">UpdateMaxDepth()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00049">UpdateMaxDepth()</a>.</p>
 
 </div>
 </div>
@@ -767,9 +885,35 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00035">35</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00037">37</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00052">UpdateMinMax()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00054">UpdateMinMax()</a>.</p>
+
+</div>
+</div>
+<a id="a60691b1bcc6edb6e9c614dc215fcf37b" name="a60691b1bcc6edb6e9c614dc215fcf37b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60691b1bcc6edb6e9c614dc215fcf37b">&#9670;&#160;</a></span>_queued</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly HashSet&lt;<a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a>&gt; _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline._queued = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00032">32</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00106">QueueGenerationAt()</a>, <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00071">Reset()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00092">SetQueue()</a>.</p>
 
 </div>
 </div>
@@ -793,9 +937,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00033">33</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00035">35</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00042">UpdateSamplerSettings()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>, and <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00044">UpdateSamplerSettings()</a>.</p>
 
 </div>
 </div>
@@ -819,9 +963,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00086">86</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00113">113</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00087">ProcessNextInQueue()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00114">ProcessNextInQueue()</a>.</p>
 
 </div>
 </div>
@@ -838,9 +982,9 @@ Static Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00039">39</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00041">41</a> of file <a class="el" href="ChunkGenerationPipeline_8cs_source.html">ChunkGenerationPipeline.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00130">UpdateFinishedJobs()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ChunkGenerationPipeline_8cs_source.html#l00159">UpdateFinishedJobs()</a>.</p>
 
 </div>
 </div>

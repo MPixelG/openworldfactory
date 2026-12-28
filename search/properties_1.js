@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['instance_0',['Instance',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html#af92a9c4cd863537c1799888d509c77d7',1,'_Project::World::Atmosphere::Shader::AtmosphereController']]]
+  ['default_0',['Default',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Settings.html#a661e53f31f50404dfa3e94c6a50871bc',1,'_Project::World::Planet::Scripts::Chunking::OctreeChunkSystem::Core::LodSelector::Settings']]]
 ];
