@@ -1,46 +1,43 @@
 using System.Collections.Generic;
-using System.Linq;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core;
 using Unity.Collections;
 
 namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data
 {
+  /// <summary>
+  /// Tracks which chunk meshes currently exist on the Unity side
+  /// </summary>
   public class ChunkDataStore
   {
     private NativeHashMap<Morton128, ChunkData> _chunks;
-    private NativeHashMap<Morton128, ChunkPayload> _chunkPayloads;
 
-    public ChunkDataStore(NativeHashMap<Morton128, ChunkData> chunks, NativeHashMap<Morton128, ChunkPayload> chunkPayloads)
-    {
-      _chunks = chunks;
-      _chunkPayloads = chunkPayloads;
-    }
     public ChunkDataStore(int initialCapacity = 1024)
     {
       _chunks = new NativeHashMap<Morton128, ChunkData>(initialCapacity, Allocator.Persistent);
-      _chunkPayloads = new NativeHashMap<Morton128, ChunkPayload>(initialCapacity, Allocator.Persistent);
     }
 
-
-    public void SetChunkPayloadAt(Morton128 mortonCode, ChunkPayload payload)
+    public void SetChunkLoaded(Morton128 mortonCode)
     {
-      _chunkPayloads[mortonCode] = payload;
+      _chunks[mortonCode] = new ChunkData { MortonCode = mortonCode }; // the chunk data will contain more later
     }
 
-    public ChunkPayload? GetChunkPayloadAt(Morton128 mortonCode)
+    public bool HasChunk(Morton128 mortonCode)
     {
-      bool containsValue = _chunkPayloads.TryGetValue(mortonCode, out ChunkPayload payload);
-      return containsValue ? payload : null;
+      return _chunks.ContainsKey(mortonCode);
+    }
+
+    public bool RemoveChunk(Morton128 mortonCode)
+    {
+      return _chunks.Remove(mortonCode);
     }
 
     public List<Morton128> GetMortonCodes()
     {
-      List<Morton128> mortonCodes = new();
+      List<Morton128> mortonCodes = new(_chunks.Count);
       NativeArray<Morton128> keys = _chunks.GetKeyArray(Allocator.Temp);
-      for (int i = 0; i < keys.Count(); i++)
+      for (int i = 0; i < keys.Length; i++)
       {
-        Morton128 key = keys[i];
-        mortonCodes.Add(key);
+        mortonCodes.Add(keys[i]);
       }
 
       keys.Dispose();
@@ -51,13 +48,11 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data
     public void Clear()
     {
       _chunks.Clear();
-      _chunkPayloads.Clear();
     }
 
     public void Dispose()
     {
       _chunks.Dispose();
-      _chunkPayloads.Dispose();
     }
   }
 }

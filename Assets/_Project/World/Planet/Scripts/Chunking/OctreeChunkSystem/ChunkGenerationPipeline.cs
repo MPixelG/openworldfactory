@@ -29,6 +29,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
     private readonly List<ChunkGeneration> _completedScratch = new();
 
     private readonly Queue<Morton128> _generationQueue = new();
+    private readonly HashSet<Morton128> _queued = new();
+    private readonly HashSet<Morton128> _activeCodes = new();
 
     private ParallelBurstSamplerSettings _settings;
     private byte _maxDepth;
@@ -69,6 +71,9 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
     public void Reset()
     {
       _generationQueue.Clear();
+      _queued.Clear();
+      _activeCodes.Clear();
+      _completedScratch.Clear();
       foreach (var job in _activeJobs)
       {
         job.Handle.Complete();
@@ -78,52 +83,76 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
 
       _activeJobs.Clear();
     }
+
+    public bool IsActive(Morton128 mortonCode)
+    {
+      return _activeCodes.Contains(mortonCode);
+    }
+
+    public void SetQueue(IReadOnlyList<Morton128> mortonCodes)
+    {
+      _generationQueue.Clear();
+      _queued.Clear();
+
+      for (int i = 0; i < mortonCodes.Count; i++)
+      {
+        Morton128 mortonCode = mortonCodes[i];
+        if (_activeCodes.Contains(mortonCode)) continue;
+        if (!_queued.Add(mortonCode)) continue;
+        _generationQueue.Enqueue(mortonCode);
+      }
+    }
+
     public void QueueGenerationAt(Morton128 mortonCode)
     {
+      if (_activeCodes.Contains(mortonCode)) return;
+      if (!_queued.Add(mortonCode)) return;
       _generationQueue.Enqueue(mortonCode);
     }
 
     private const int MaxConcurrentGenerationJobs = 8;
     private void ProcessNextInQueue()
     {
-      if (_generationQueue.Count == 0 || _activeJobs.Count >= MaxConcurrentGenerationJobs) return;
-
-
-      Morton128 mortonCode = _generationQueue.Dequeue();
-
-      int logicalNodeSize = 1 << (_maxDepth - mortonCode.GetDepth());
-      int maxOctreeSize = 1 << _maxDepth;
-      float worldNodeSize = (float)logicalNodeSize / maxOctreeSize * (_max.x - _min.x);
-
-      byte voxelResolution = (byte)(_chunkSize + 1f); // +1 for the extra voxel needed for marching cubes
-
-      JobHandle densityJobHandle = DensityFieldBuilder.ScheduleExactBurstDensityFieldDataBuildInTree(
-          _settings,
-          mortonCode,
-          worldNodeSize,
-          _min,
-          voxelResolution,
-          out FieldData densityField
-      );
-
-
-      float cellSize = worldNodeSize / _chunkSize;
-
-      JobHandle meshGenerationJobHandle = BurstMeshGenerator.ScheduleGenerateMarchingCubesMesh(
-          densityJobHandle, densityField,
-          cellSize,
-          out NativeList<Triangle> triangles, out NativeList<float3> vertices, out NativeList<float3> normals, out NativeHashMap<VertexKey, int> vertexMap);
-
-      ChunkPayload payload = new()
+      while (_generationQueue.Count > 0 && _activeJobs.Count < MaxConcurrentGenerationJobs)
       {
-        Field = densityField,
-        MeshData = new MeshData(vertices, normals, triangles)
-      };
+        Morton128 mortonCode = _generationQueue.Dequeue();
+        _queued.Remove(mortonCode);
+        _activeCodes.Add(mortonCode);
 
-      Stopwatch stopwatch = new();
-      stopwatch.Start();
+        int logicalNodeSize = 1 << (_maxDepth - mortonCode.GetDepth());
+        int maxOctreeSize = 1 << _maxDepth;
+        float worldNodeSize = (float)logicalNodeSize / maxOctreeSize * (_max.x - _min.x);
 
-      _activeJobs.Add(new ActiveJob() { Handle = meshGenerationJobHandle, Stopwatch = stopwatch, MortonCode = mortonCode, VertexMap = vertexMap, Payload = payload });
+        byte voxelResolution = (byte)(_chunkSize + 1f); // +1 for the extra voxel needed for marching cubes
+
+        JobHandle densityJobHandle = DensityFieldBuilder.ScheduleExactBurstDensityFieldDataBuildInTree(
+            _settings,
+            mortonCode,
+            worldNodeSize,
+            _min,
+            voxelResolution,
+            out FieldData densityField
+        );
+
+
+        float cellSize = worldNodeSize / _chunkSize;
+
+        JobHandle meshGenerationJobHandle = BurstMeshGenerator.ScheduleGenerateMarchingCubesMesh(
+            densityJobHandle, densityField,
+            cellSize,
+            out NativeList<Triangle> triangles, out NativeList<float3> vertices, out NativeList<float3> normals, out NativeHashMap<VertexKey, int> vertexMap);
+
+        ChunkPayload payload = new()
+        {
+          Field = densityField,
+          MeshData = new MeshData(vertices, normals, triangles)
+        };
+
+        Stopwatch stopwatch = new();
+        stopwatch.Start();
+
+        _activeJobs.Add(new ActiveJob() { Handle = meshGenerationJobHandle, Stopwatch = stopwatch, MortonCode = mortonCode, VertexMap = vertexMap, Payload = payload });
+      }
     }
 
 
@@ -141,7 +170,15 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
         job.Handle.Complete();
         job.Stopwatch.Stop();
 
+        if (job.Payload.Field.Fields.IsCreated)
+        {
+          job.Payload.Field.Fields.Dispose();
+          job.Payload.Field.Fields = default;
+          job.Payload.Field.Size = 0;
+        }
+
         job.VertexMap.Dispose();
+        _activeCodes.Remove(job.MortonCode);
 
         _completedScratch.Add(new ChunkGeneration
         {

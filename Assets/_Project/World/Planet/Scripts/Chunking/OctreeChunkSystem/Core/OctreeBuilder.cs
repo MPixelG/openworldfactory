@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration;
@@ -7,7 +6,6 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Jobs.LowLevel.Unsafe;
 using Unity.Mathematics;
-using UnityEngine;
 
 namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 {
@@ -46,13 +44,11 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     {
       byte depth = mortonCode.GetDepth();
 
-      OctreeNodeState state = minMaxValue.Max < BurstMeshGenerator.IsoLevel
+      OctreeNodeState state = minMaxValue.Max < (BurstMeshGenerator.IsoLevel - 0.3)
           ? OctreeNodeState.Full
-          : minMaxValue.Min > BurstMeshGenerator.IsoLevel
+          : minMaxValue.Min > (BurstMeshGenerator.IsoLevel + 0.3)
               ? OctreeNodeState.Empty
               : OctreeNodeState.Mixed;
-
-      Debug.Log($"STATE OF {Convert.ToString(unchecked((long)mortonCode.High), 2).PadLeft(64, '0')}: {state}");
 
       bool isValidNode = depth <= maxDepth && state == OctreeNodeState.Mixed;
 
@@ -109,7 +105,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       return _tree;
     }
 
-    private const int SampleResolution = 5;
+    private const int SampleResolution = 6;
     private const int MaxConcurrentJobs = JobsUtility.MaxJobThreadCount;
 
     private void StartNewJobs()

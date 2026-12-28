@@ -1,11 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data;
 using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity;
 using JetBrains.Annotations;
 using Unity.Mathematics;
-using UnityEngine;
 using Debug = UnityEngine.Debug;
 
 namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
@@ -16,9 +16,11 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
 
 
     public Octree Octree { get; private set; }
+    public byte ChunkSize => _config.chunkSize;
     private readonly ChunkDataStore _chunkDataStore;
 
     private readonly ChunkGenerationPipeline _chunkGenerationPipeline;
+    private readonly List<Morton128> _chunkRequestScratch = new();
 
     public event Action<ChunkChange> ChunkChange;
 
@@ -35,20 +37,24 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
     private readonly Stopwatch _octreeBuilderStopwatch = new();
     public void RebuildOctree()
     {
+      OctreeReady = false;
+      Octree = default;
+
+      _chunkGenerationPipeline.Reset();
+      ClearChunks();
+
       _octreeBuilder?.Dispose();
-      _octreeBuilder = new OctreeBuilder(_config.origin, _config.origin + new int3(_config.size), maxDepth: 3, _config.samplerSettings);
+      _octreeBuilder = new OctreeBuilder(_config.origin, _config.origin + new int3(_config.size), maxDepth: 7, _config.samplerSettings);
       _octreeBuilderStopwatch.Reset();
       _octreeBuilderStopwatch.Start();
       _octreeBuilder.Build();
-      OctreeReady = false;
 
       _chunkGenerationPipeline.UpdateMinMax(_config.origin, _config.origin + new int3(_config.size));
       _chunkGenerationPipeline.UpdateSamplerSettings(_config.samplerSettings);
       _chunkGenerationPipeline.UpdateChunkSize(_config.chunkSize);
-      ClearChunks();
     }
 
-    public void Update(Vector3 viewerPosition)
+    public void Update()
     {
       _chunkGenerationPipeline.Update();
       if (!_octreeBuilder?.IsDone() ?? false) _octreeBuilder.Update();
@@ -63,20 +69,39 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
 
       OctreeReady = true;
       Debug.Log("OCTREE READY, node count: " + Octree.Nodes.Length + ", Time elapsed: " + _octreeBuilderStopwatch.ElapsedMilliseconds + "ms");
-
-      foreach (OctreeNode octreeNode in Octree.Nodes)
-      {
-        //if (octreeNode.State != OctreeNodeState.Mixed) continue;
-        _chunkGenerationPipeline.QueueGenerationAt(octreeNode.MortonCode);
-      }
-      // UpdateLods(viewerPosition);
     }
-
-    //TODO: move to new LodManager.cs
-    private void UpdateLods(Vector3 viewerPosition)
+    public void SetChunkRequests(IReadOnlyList<Morton128> mortonCodes)
     {
+      _chunkRequestScratch.Clear();
 
+      if (OctreeReady)
+      {
+        for (int i = 0; i < mortonCodes.Count; i++)
+        {
+          Morton128 mortonCode = mortonCodes[i];
+          if (_chunkDataStore.HasChunk(mortonCode)) continue;
+          if (_chunkGenerationPipeline.IsActive(mortonCode)) continue;
+          _chunkRequestScratch.Add(mortonCode);
+        }
+      }
+
+      _chunkGenerationPipeline.SetQueue(_chunkRequestScratch);
     }
+
+    public bool UnloadChunk(Morton128 mortonCode)
+    {
+      if (!_chunkDataStore.RemoveChunk(mortonCode)) return false;
+
+      ChunkChange change = new()
+      {
+        ChangeType = ChunkChangeType.Unload,
+        MortonCode = mortonCode,
+        Payload = null
+      };
+      ChunkChange?.Invoke(change);
+      return true;
+    }
+
 
     public void UpdateConfig(PlanetConfig config)
     {
@@ -88,7 +113,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
 
     private void OnChunkGenerated(ChunkGeneration chunkGeneration)
     {
-      _chunkDataStore.SetChunkPayloadAt(chunkGeneration.MortonCode, chunkGeneration.Payload);
+      _chunkDataStore.SetChunkLoaded(chunkGeneration.MortonCode);
 
       ChunkChange change = new()
       {
@@ -98,14 +123,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
       };
       ChunkChange?.Invoke(change);
 
-      // Morton128 morton = chunkGeneration.MortonCode;
-      //
-      // if (morton.GetDepth() == 0) return;
-      //
-      // Morton128 parent = morton.GetParent((byte)(morton.Lod - 1));
-      // OctreeNode? n = Octree.GetNodeAtPositionAndLod(parent);
-      //
-      // if (n == null) return;
+      chunkGeneration.Payload.Dispose();
     }
 
     private void ClearChunks()
@@ -121,15 +139,19 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
         ChunkChange?.Invoke(change);
       }
       _chunkDataStore.Clear();
-      //_selectedChunks.Clear();
     }
 
     public void Dispose()
     {
-      Octree.Dispose();
-      _octreeBuilder?.Dispose();
-      _chunkDataStore.Dispose();
       _chunkGenerationPipeline.OnChunkGenerated -= OnChunkGenerated;
+      _chunkGenerationPipeline.Reset();
+      ClearChunks();
+      _chunkDataStore.Dispose();
+
+      Octree = default;
+      _octreeBuilder?.Dispose();
+      _octreeBuilder = null;
+      OctreeReady = false;
     }
   }
 }

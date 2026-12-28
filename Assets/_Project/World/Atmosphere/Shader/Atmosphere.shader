@@ -226,6 +226,41 @@ Shader "Custom/Atmosphere" //todo credit seb
               return SAMPLE_TEXTURE2D(_Ramp, sampler_ramp, float2(t, 0.5));
             }
 
+            float3 EvalSky(float3 ray_origin, float3 ray_dir)
+            {
+                float3 up = normalize(ray_origin - planet_center);
+                float3 sun_dir = normalize(dir_to_sun);
+
+                float sun_height = dot(sun_dir, up);
+                float view_height = dot(ray_dir, up);
+                float sun_side = dot(ray_dir, sun_dir); 
+
+                float horizon = smoothstep(-0.15, 0.75, view_height);
+                float sun_glow = smoothstep(-0.85, 0.85, sun_side);
+
+                float3 sky_blue = SampleRamp(0.0).rgb;
+                float3 sky_yellow = SampleRamp(0.16).rgb;
+                float3 sky_orange = SampleRamp(0.36).rgb;
+
+                float3 day_zenith = sky_blue;
+                float3 day_horizon = lerp(sky_blue, sky_yellow, 0.25 + 0.15 * sun_glow);
+                float3 day_color = lerp(day_horizon, day_zenith, horizon);
+
+                float3 dusk_horizon = lerp(SampleRamp(0.20).rgb, SampleRamp(0.30).rgb, sun_glow);
+                float3 dusk_zenith = lerp(SampleRamp(0.27).rgb, sky_orange, sun_glow);
+                float3 dusk_color = lerp(dusk_horizon, dusk_zenith, horizon);
+
+                float3 night_horizon = float3(0.035, 0.055, 0.12);
+                float3 night_zenith = float3(0.012, 0.02, 0.055);
+                float3 night_color = lerp(night_horizon, night_zenith, horizon);
+
+                float night_weight = 1.0 - smoothstep(-0.45, 0.05, sun_height);
+                float day_weight = smoothstep(0.05, 0.55, sun_height);
+                float dusk_weight = saturate(1.0 - night_weight - day_weight);
+
+                return day_color * day_weight + dusk_color * dusk_weight + night_color * night_weight;
+            }
+
 
             half4 frag(varyings input) : SV_Target
             {
@@ -275,62 +310,17 @@ Shader "Custom/Atmosphere" //todo credit seb
 
 
 
-                float3 to_scene = sceneWorldPos - ray_origin;
-
-                float dst_to_scene = length(to_scene);
-
-                float3 ray_to_center = planet_center - ray_origin;
-                float dst_to_center = length(ray_to_center);
+                float dst_to_scene = length(sceneWorldPos - ray_origin);
 
                 float2 atmosphere_hit = ray_sphere(planet_center, atmosphere_radius, ray_origin, ray_dir);
                 float dst_to_atmosphere = atmosphere_hit.x;
                 float dst_through_atmosphere = min(atmosphere_hit.y, dst_to_scene - dst_to_atmosphere);
 
-                bool in_atmosphere = abs(dst_to_center) < atmosphere_radius;
-                if (in_atmosphere || true) {
-                  float dot_to_center = dot(normalize(to_scene), normalize(ray_to_center));
-
-                  float3 c = planet_center;
-                  float3 o = ray_origin;
-                  float3 d = ray_dir;
-                  float R = atmosphere_radius;
-
-                  float3 m = o-c;
-
-                  float b = 2.0 * dot(m,d);
-                  float q = dot(m, m)-dot(R, R);
-                  float a = dot(d, d);
-
-                  float t1 = (-b-sqrt(pow(b, 2)-4*a*q))/(2*a);
-                  float t2 = (-b+sqrt(pow(b, 2)-4*a*q))/(2*a); //TODO: extract to function
-                  float t=0;
-
-                  if (t1 > 0 || t2 > 0) {
-                    if (t1 < 0) t1 = t2;
-                    if (t2 < 0) t2 = t1;
-                    t = min(t1, t2);
-                  }
-
-                  float3 n = ((o+d*t)-c)/R;
-
-                  if (dst_through_atmosphere > 0) {
-                    float atmosphere_factor = max(dst_through_atmosphere, 1.0) / 500.0;
-                  return half4(SampleRamp(dot(normalize(n), normalize(dir_to_sun))) * atmosphere_factor + original_color.rgb * (1.0-atmosphere_factor), 1.0);
-                  } else {
-                      return original_color;
-                    }
-                }
-
-
-
                 if (dst_through_atmosphere > 0)
                 {
-                    const float epsilon = 0.0001;
-                    float3 point_in_atmosphere = ray_origin + ray_dir * (dst_to_atmosphere + epsilon);
-                    //if (input.uv.x > 0.5) return float4(optical_depth_bakedT(point_in_atmosphere, ray_dir), 0);
-                    float3 light = calculate_light(point_in_atmosphere, ray_dir, dst_through_atmosphere - epsilon * 2, original_color, input.uv);
-                    float light_strength = length(light);
-                    return float4(light * light_strength + original_color, 0); //todo make stars fade out when enough light is visible
+                    float atmosphere_factor = max(dst_through_atmosphere, 1.0) / 500.0;
+                    float3 sky_color = EvalSky(ray_origin, ray_dir);
+                    return half4(sky_color * atmosphere_factor + original_color.rgb * (1.0 - atmosphere_factor), 1.0);
                 }
                 return half4(original_color.rgb, 0.0);
             }

@@ -6,7 +6,6 @@ using _Project.World.Planet.Scripts.MarchingCubes.Materials;
 using _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering
 {
@@ -14,26 +13,93 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
   {
     private PlanetManager _planetManager;
 
-    //private FrustumCullingSystem _frustumCullingSystem;
-
     [SerializeField] private Camera viewer;
     [SerializeField, Range(0, 20)] private ushort minDrawDepth;
     [SerializeField, Range(0, 20)] private ushort maxDrawDepth = 20;
     [SerializeField] private bool drawGizmosPoints = true;
     [SerializeField] private bool drawGizmosOutlines = true;
     [SerializeField] private bool drawMesh = true;
+    [SerializeField, Min(16)] private int maxCachedChunks = 5120;
+    [SerializeField, Min(32)] private int maxCachedMeshMegabytes = 5120;
+
+    private const int DefaultMaxCachedChunks = 5120;
+    private const int DefaultMaxCachedMeshMegabytes = 5120;
+
+    private void Awake()
+    {
+      EnsureCacheSettings();
+    }
+
+    private void OnValidate()
+    {
+      EnsureCacheSettings();
+    }
+
+    private void EnsureCacheSettings()
+    {
+      if (maxCachedChunks < DefaultMaxCachedChunks) maxCachedChunks = DefaultMaxCachedChunks;
+      if (maxCachedMeshMegabytes < DefaultMaxCachedMeshMegabytes) maxCachedMeshMegabytes = DefaultMaxCachedMeshMegabytes;
+    }
 
     private MaterialDatabase _materialDatabase;
 
 
     private readonly Dictionary<Morton128, Mesh> _chunkMeshes = new();
+    private readonly Dictionary<Morton128, long> _meshBytes = new();
+    private readonly Dictionary<Morton128, long> _lastUsedFrame = new();
+    private long _cachedMeshBytes;
+    private readonly HashSet<Morton128> _visibleSet = new();
+    private readonly HashSet<Morton128> _drawNodes = new();
+    private readonly HashSet<Morton128> _fallbackAncestors = new();
+    private readonly List<Morton128> _suppressedScratch = new();
+    private readonly List<ChunkRequest> _requestScratch = new();
+    private readonly List<Morton128> _sortedRequests = new();
+
+    private int _diagLastMissing;
+    private int _diagEvictions;
+    private int _diagNextLogFrame;
+
+    private struct ChunkRequest
+    {
+      public Morton128 Morton;
+      public float BoundsDistanceSq;
+      public float CenterDistanceSq;
+    }
+
+    private static int CompareRequests(ChunkRequest a, ChunkRequest b)
+    {
+      int boundsCompare = a.BoundsDistanceSq.CompareTo(b.BoundsDistanceSq);
+      if (boundsCompare != 0) return boundsCompare;
+      return a.CenterDistanceSq.CompareTo(b.CenterDistanceSq);
+    }
+
+    private Vector3 _lastCheckedPos;
+
+
+    private readonly LodSelector _lodSelector = new();
+    private readonly Plane[] _frustumPlanes = new Plane[6];
+    private LodSelector.Settings _lodSettings = new()
+    {
+      TargetPixelError = 7f,
+      Hysteresis = 0.65f,
+      ChunkSize = 32,
+      MaxRenderDepth = 0, //0 = octree.MaxDepth
+      MaxRenderDistance = 0f,
+      FrustumMarginScale = 1.1f,
+      MinDistance = 0.001f,
+    };
+
+    private IReadOnlyList<Morton128> _visibleChunks;
 
 
     public void SetPlanetManager(PlanetManager planetManager)
     {
       if (_planetManager != null) _planetManager.ChunkChange -= OnChunkChange;
 
+
       _planetManager = planetManager;
+      _lodSettings.ChunkSize = planetManager.ChunkSize;
+      _lodSelector.Reset();
       _planetManager.ChunkChange += OnChunkChange;
     }
 
@@ -43,7 +109,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
     }
 
 
-    private void OnChunkChange(ChunkChange change) //TODO: remove old chunk first to prevent memory leaks
+    private void OnChunkChange(ChunkChange change)
     {
       switch (change.ChangeType)
       {
@@ -52,43 +118,343 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
           {
             if (change.Payload is { } payload)
             {
+              if (payload.MeshData.Vertices.Length == 0 || payload.MeshData.Triangles.Length == 0)
+              {
+                RemoveAndDestroyMesh(change.MortonCode);
+                break;
+              }
+
               Mesh mesh = UnityMeshBuilder.Build(
                   payload.MeshData
               );
+
+              long meshBytes =
+                  payload.MeshData.Vertices.Length * 12L +
+                  payload.MeshData.Normals.Length * 12L +
+                  payload.MeshData.Triangles.Length * 12L;
+
+              RemoveAndDestroyMesh(change.MortonCode);
+
+              mesh.UploadMeshData(true);
+
               _chunkMeshes[change.MortonCode] = mesh;
+              _meshBytes[change.MortonCode] = meshBytes;
+              _cachedMeshBytes += meshBytes;
+              _lastUsedFrame[change.MortonCode] = Time.frameCount;
             }
             else Debug.LogWarning($"Payload is null for MortonCode: {change.MortonCode}");
 
             break;
           }
         case ChunkChangeType.Unload:
-          _chunkMeshes.Remove(change.MortonCode); //FIXME: actually remove and destroy mesh stuff
+          RemoveAndDestroyMesh(change.MortonCode);
           break;
         default:
           throw new ArgumentOutOfRangeException();
       }
     }
 
-    /*private void OnEnable()
+    private void RemoveAndDestroyMesh(Morton128 mortonCode)
     {
-      _frustumCullingSystem = new FrustumCullingSystem();
-    }*/
+      if (!_chunkMeshes.Remove(mortonCode, out Mesh mesh))
+      {
+        if (_meshBytes.Remove(mortonCode, out long orphanedBytes))
+          _cachedMeshBytes -= orphanedBytes;
+        _lastUsedFrame.Remove(mortonCode);
+        return;
+      }
+
+      if (_meshBytes.Remove(mortonCode, out long bytes))
+        _cachedMeshBytes -= bytes;
+
+      _lastUsedFrame.Remove(mortonCode);
+      DestroyMesh(mesh);
+    }
+
+    private void RecalculateCachedMeshBytes()
+    {
+      if (_meshBytes.Count > 0)
+      {
+        _suppressedScratch.Clear();
+        foreach (Morton128 morton in _meshBytes.Keys)
+        {
+          if (!_chunkMeshes.ContainsKey(morton))
+            _suppressedScratch.Add(morton);
+        }
+        for (int i = 0; i < _suppressedScratch.Count; i++)
+          _meshBytes.Remove(_suppressedScratch[i]);
+      }
+
+      long totalBytes = 0;
+      foreach (KeyValuePair<Morton128, long> entry in _meshBytes)
+        totalBytes += entry.Value;
+      _cachedMeshBytes = totalBytes;
+    }
+
+    private static void DestroyMesh(Mesh mesh)
+    {
+      if (mesh == null) return;
+
+      if (Application.isPlaying) Destroy(mesh);
+      else DestroyImmediate(mesh);
+    }
 
     private void Update()
     {
-      //if (_frustumCullingSystem == null) Debug.LogWarning("FrustumCullingSystem is null");
       if (_planetManager == null) Debug.LogWarning("Planet Manager is null");
       if (viewer == null) Debug.LogWarning("Viewer is null");
-      if (/*_frustumCullingSystem == null || */_planetManager == null || viewer == null) return;
+      if (_planetManager == null || viewer == null) return;
 
 
-      _planetManager.Update(viewer.transform.position);
+      _planetManager.Update();
 
-      if (drawMesh) DrawChunks();
+      bool needsToRecheck = (viewer.transform.position - _lastCheckedPos).magnitude > 3 || true;
+
+      if (needsToRecheck || _visibleChunks == null || _lastCheckedPos == null)
+      {
+
+        GeometryUtility.CalculateFrustumPlanes(viewer, _frustumPlanes);
+
+        var context = new LodSelector.Context
+        {
+          CameraPosition = viewer.transform.position,
+          FrustumPlanes = _frustumPlanes,
+          ProjectionScale = LodSelector.ComputeProjectionScale(
+              viewer.pixelHeight,
+              viewer.fieldOfView),
+          Settings = _lodSettings,
+        };
+
+        _lodSelector.Evaluate(_planetManager.Octree, context);
+
+        _visibleChunks = _lodSelector.SelectedNodes;
+        _lastCheckedPos = new Vector3(viewer.transform.position.x, viewer.transform.position.y, viewer.transform.position.z);
+
+        UpdateChunkRequestsAndEviction();
+      }
+
+
+      if (drawMesh)
+      {
+        DrawChunksFromLods();
+      }
     }
 
+    private void BuildDrawNodes()
+    {
+      _drawNodes.Clear();
+      _fallbackAncestors.Clear();
 
-    private void DrawChunks()
+      for (int i = 0; i < _visibleChunks.Count; i++)
+      {
+        Morton128 desired = _visibleChunks[i];
+
+        if (_chunkMeshes.ContainsKey(desired))
+        {
+          _drawNodes.Add(desired);
+          continue;
+        }
+
+        bool hasCachedAncestor = false;
+        Morton128 ancestor = desired;
+        while (ancestor.GetDepth() > 0)
+        {
+          ancestor = ancestor.GetParent();
+          if (_chunkMeshes.ContainsKey(ancestor))
+          {
+            _fallbackAncestors.Add(ancestor);
+            _drawNodes.Add(ancestor);
+            hasCachedAncestor = true;
+            break;
+          }
+        }
+
+        if (hasCachedAncestor) continue;
+
+        foreach (Morton128 cached in _chunkMeshes.Keys)
+        {
+          if (!IsDescendantOf(cached, desired)) continue;
+
+          bool hasCachedAncestorBelowDesired = false;
+          Morton128 parent = cached;
+          while (parent.GetDepth() > desired.GetDepth())
+          {
+            parent = parent.GetParent();
+            if (parent.Equals(desired)) break;
+            if (_chunkMeshes.ContainsKey(parent))
+            {
+              hasCachedAncestorBelowDesired = true;
+              break;
+            }
+          }
+
+          if (!hasCachedAncestorBelowDesired)
+            _drawNodes.Add(cached);
+        }
+      }
+
+      if (_fallbackAncestors.Count == 0) return;
+
+      _suppressedScratch.Clear();
+      foreach (Morton128 node in _drawNodes)
+      {
+        Morton128 ancestor = node;
+        while (ancestor.GetDepth() > 0)
+        {
+          ancestor = ancestor.GetParent();
+          if (_fallbackAncestors.Contains(ancestor))
+          {
+            _suppressedScratch.Add(node);
+            break;
+          }
+        }
+      }
+
+      for (int i = 0; i < _suppressedScratch.Count; i++)
+        _drawNodes.Remove(_suppressedScratch[i]);
+    }
+
+    private static bool IsDescendantOf(Morton128 node, Morton128 ancestor)
+    {
+      int nodeDepth = node.GetDepth();
+      int ancestorDepth = ancestor.GetDepth();
+      if (nodeDepth <= ancestorDepth) return false;
+
+      Morton128 current = node;
+      while (current.GetDepth() > ancestorDepth)
+        current = current.GetParent();
+
+      return current.Equals(ancestor);
+    }
+
+    private void UpdateChunkRequestsAndEviction()
+    {
+      BuildDrawNodes();
+
+      _visibleSet.Clear();
+      for (int i = 0; i < _visibleChunks.Count; i++)
+      {
+        Morton128 morton = _visibleChunks[i];
+        if (_chunkMeshes.ContainsKey(morton))
+          _visibleSet.Add(morton);
+      }
+
+      foreach (Morton128 morton in _drawNodes)
+        _visibleSet.Add(morton);
+
+      foreach (Morton128 morton in _visibleSet)
+        _lastUsedFrame[morton] = Time.frameCount;
+
+      _requestScratch.Clear();
+      float3 cameraPos = viewer.transform.position;
+
+      if (_planetManager.OctreeReady)
+      {
+        Octree octree = _planetManager.Octree;
+        int maxDepth = octree.MaxDepth;
+        int maxOctreeSize = 1 << maxDepth;
+        float3 min = octree.Min;
+        float3 max = octree.Max;
+        float3 octreeSize = max - min;
+
+        for (int i = 0; i < _visibleChunks.Count; i++)
+        {
+          Morton128 morton = _visibleChunks[i];
+          if (_chunkMeshes.ContainsKey(morton)) continue;
+
+          byte depth = morton.GetDepth();
+          int logicalNodeSize = 1 << (maxDepth - depth);
+          float3 nodeSize = octreeSize * ((float)logicalNodeSize / maxOctreeSize);
+
+          float3 localPos = morton.DecodeToCoord();
+          float3 nodeMin = min + localPos * nodeSize;
+          float3 nodeMax = nodeMin + nodeSize;
+
+          float3 closest = math.clamp(cameraPos, nodeMin, nodeMax);
+          float boundsDistanceSq = math.lengthsq(cameraPos - closest);
+
+          float3 center = nodeMin + nodeSize * 0.5f;
+          float centerDistanceSq = math.lengthsq(center - cameraPos);
+
+          _requestScratch.Add(new ChunkRequest
+          {
+            Morton = morton,
+            BoundsDistanceSq = boundsDistanceSq,
+            CenterDistanceSq = centerDistanceSq
+          });
+        }
+      }
+
+      _requestScratch.Sort(CompareRequests);
+
+      _sortedRequests.Clear();
+      for (int i = 0; i < _requestScratch.Count; i++)
+        _sortedRequests.Add(_requestScratch[i].Morton);
+
+      int visibleCount = _visibleChunks.Count;
+      int cachedVisibleCount = 0;
+      for (int i = 0; i < _visibleChunks.Count; i++)
+      {
+        if (_chunkMeshes.ContainsKey(_visibleChunks[i]))
+          cachedVisibleCount++;
+      }
+
+      int missingCount = _requestScratch.Count;
+      int drawCount = _drawNodes.Count;
+
+      bool becameFullyCached = missingCount == 0 && _diagLastMissing > 0;
+      _diagLastMissing = missingCount;
+
+      if (Time.frameCount >= _diagNextLogFrame || becameFullyCached)
+      {
+        _diagNextLogFrame = Time.frameCount + 60;
+
+        Vector3 camPos = viewer.transform.position;
+      }
+
+      _planetManager.SetChunkRequests(_sortedRequests);
+      TrimMeshCache();
+    }
+
+    private void TrimMeshCache()
+    {
+      RecalculateCachedMeshBytes();
+
+      int maxChunks = maxCachedChunks >= DefaultMaxCachedChunks ? maxCachedChunks : DefaultMaxCachedChunks;
+      long maxBytes = (maxCachedMeshMegabytes >= DefaultMaxCachedMeshMegabytes ? maxCachedMeshMegabytes : DefaultMaxCachedMeshMegabytes) * 1024L * 1024L;
+
+      while (_chunkMeshes.Count > maxChunks || _cachedMeshBytes > maxBytes)
+      {
+        Morton128 oldestMorton = default;
+        long oldestFrame = long.MaxValue;
+        bool found = false;
+
+        foreach (Morton128 morton in _chunkMeshes.Keys)
+        {
+          if (_visibleSet.Contains(morton)) continue;
+
+          long frame = _lastUsedFrame.TryGetValue(morton, out long lastUsed) ? lastUsed : long.MinValue;
+          if (found && frame >= oldestFrame) continue;
+
+          found = true;
+          oldestFrame = frame;
+          oldestMorton = morton;
+        }
+
+        if (!found) break;
+
+        if (_diagEvictions < 20)
+        {
+          Debug.Log($"[PlanetRenderer] EVICT chunk cache: chunks={_chunkMeshes.Count}/{maxChunks} bytes={_cachedMeshBytes}/{maxBytes} frame={oldestFrame} currentFrame={Time.frameCount}");
+        }
+        _diagEvictions++;
+
+        _planetManager.UnloadChunk(oldestMorton);
+        RemoveAndDestroyMesh(oldestMorton);
+      }
+    }
+
+    private void DrawChunksFromLods()
     {
       int maxDepth = _planetManager.Octree.MaxDepth;
       float3 min = _planetManager.Octree.Min;
@@ -96,12 +462,10 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
 
       int maxOctreeSize = 1 << maxDepth;
 
-      int drawCalls = 0;
-
-      foreach (var (chunkMeshesCoord, mesh) in _chunkMeshes)
+      foreach (Morton128 chunkMeshesCoord in _drawNodes)
       {
         byte depth = chunkMeshesCoord.GetDepth();
-        if (depth < minDrawDepth || depth > maxDrawDepth) continue;
+        if (!_chunkMeshes.TryGetValue(chunkMeshesCoord, out Mesh mesh)) continue;
 
         int logicalNodeSize = 1 << (maxDepth - depth);
         float3 nodeSize = (max - min) * ((float)logicalNodeSize / maxOctreeSize);
@@ -109,12 +473,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
         float3 localPos = chunkMeshesCoord.DecodeToCoord();
         float3 worldPos = min + localPos * nodeSize;
 
-        if (mesh.vertexCount == 0) continue;
-
-        float3 size = max - min;
-
-
-        int submeshCount = _chunkMeshes[chunkMeshesCoord].subMeshCount;
+        int submeshCount = mesh.subMeshCount;
         for (int submeshIndex = 0; submeshIndex < submeshCount; submeshIndex++)
         {
           Material material = _materialDatabase.GetMaterial((VoxelMaterial)submeshIndex);
@@ -134,15 +493,13 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
 
           Graphics.RenderMesh(
               renderParams,
-              _chunkMeshes[chunkMeshesCoord],
+              mesh,
               submeshIndex,
               Matrix4x4.Translate(new Vector3(worldPos.x, worldPos.y, worldPos.z))
           );
-          drawCalls++;
         }
       }
 
-      Debug.Log($"Draw calls: {drawCalls}");
     }
 
     private void OnDrawGizmos()
@@ -167,11 +524,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
         float3 localPos = chunkMeshesCoord.DecodeToCoord();
         float3 worldPos = min + localPos * nodeSize;
 
-        /*float3 pos =
-            _planetManager.Octree.Min +
-            chunkMeshesCoord.DecodeToCoord() * nodeSize;
-        Gizmos.DrawWireCube(new Vector3(pos.x + (nodeSize / 2f), pos.y + (nodeSize / 2f), pos.z +
-            (nodeSize / 2f)), new Vector3(nodeSize, nodeSize, nodeSize));*/
         if (drawGizmosPoints)
         {
           OctreeNode? node = _planetManager.Octree.GetNodeAtPosition(chunkMeshesCoord);
@@ -198,8 +550,19 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
 
     private void OnDestroy()
     {
-      _planetManager.ChunkChange -= OnChunkChange;
-      _planetManager.Dispose();
+      if (_planetManager != null)
+      {
+        _planetManager.ChunkChange -= OnChunkChange;
+        _planetManager.Dispose();
+        _planetManager = null;
+      }
+
+      foreach (Mesh mesh in _chunkMeshes.Values)
+        DestroyMesh(mesh);
+      _chunkMeshes.Clear();
+      _meshBytes.Clear();
+      _lastUsedFrame.Clear();
+      _cachedMeshBytes = 0;
     }
   }
 }
