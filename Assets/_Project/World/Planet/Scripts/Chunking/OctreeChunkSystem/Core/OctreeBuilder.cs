@@ -44,23 +44,24 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
     {
       byte depth = mortonCode.GetDepth();
 
-      OctreeNodeState state = minMaxValue.Max < (BurstMeshGenerator.IsoLevel - 0.3)
+      float isoLevel = BurstMeshGenerator.IsoLevel;
+      OctreeNodeState state = minMaxValue.Max < isoLevel
           ? OctreeNodeState.Full
-          : minMaxValue.Min > (BurstMeshGenerator.IsoLevel + 0.3)
+          : minMaxValue.Min > isoLevel
               ? OctreeNodeState.Empty
               : OctreeNodeState.Mixed;
 
-      bool isValidNode = depth <= maxDepth && state == OctreeNodeState.Mixed;
+      bool hasChildren = depth < maxDepth && state == OctreeNodeState.Mixed;
 
       OctreeNode node = new()
       {
         MortonCode = mortonCode,
         State = state,
-        ChildMask = isValidNode ? (byte)0xFF : (byte)0,
+        ChildMask = hasChildren ? (byte)0xFF : (byte)0,
       };
 
       AddNode(node);
-      if (!isValidNode) return;
+      if (!hasChildren) return;
 
       for (int i = 0; i < 8; i++)
       {
@@ -105,7 +106,6 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       return _tree;
     }
 
-    private const int SampleResolution = 6;
     private const int MaxConcurrentJobs = JobsUtility.MaxJobThreadCount;
 
     private void StartNewJobs()
@@ -125,7 +125,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
             mortons,
             _tree.Min,
             _tree.Max,
-            SampleResolution,
+            _settings.ClassificationResolution,
             _tree.MaxDepth,
             ref tmp);
 

@@ -9,6 +9,14 @@ namespace _Project.World.Planet.Scripts.MarchingCubes.Materials
     Grass = 4,
     Snow = 5,
     Lava = 6,
-    Air = 7,
+
+    Moss = 7,
+    DryGrass = 8,
+    RedRock = 9,
+    Basalt = 10,
+    Ice = 11,
+    Crystal = 12,
+
+    Air = 13,
   }
 }

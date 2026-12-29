@@ -16,21 +16,22 @@ namespace _Project.World.Planet.Scripts.WorldGen
     public float3 Max;
 
     public BurstSphericalNoiseConfig Config;
+    [ReadOnly] public FloatingIslandField Islands;
 
     public void Execute(int index)
     {
-      Voxel voxel = new Voxel();
+      Voxel voxel = new();
       float3 worldPos = ToWorldPos(index);
 
-      (voxel.Density, voxel.VoxelMaterial) = BurstSphericalNoiseGenerator.GenerateAt(worldPos, Config);
+      (voxel.Density, voxel.VoxelMaterial) = BurstSphericalNoiseGenerator.GenerateAt(worldPos, Config, Islands);
 
       Fields[index] = voxel;
     }
 
-    private float3 ToWorldPos(int index)
+    private readonly float3 ToWorldPos(int index)
     {
       int x = index % Resolution;
-      int y = (index / Resolution) % Resolution;
+      int y = index / Resolution % Resolution;
       int z = index / (Resolution * Resolution);
 
       if (Resolution <= 1) return Min + (Max - Min) * 0.5f;

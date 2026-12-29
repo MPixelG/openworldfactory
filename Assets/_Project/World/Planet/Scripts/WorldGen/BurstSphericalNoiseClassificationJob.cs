@@ -6,7 +6,7 @@ using Unity.Mathematics;
 
 namespace _Project.World.Planet.Scripts.WorldGen
 {
-  [BurstCompile]
+  [BurstCompile(OptimizeFor = OptimizeFor.Performance)]
   public struct BurstSphericalNoiseClassificationJob : IJobParallelFor
   {
     public NativeArray<MinMaxValue> Results;
@@ -20,13 +20,12 @@ namespace _Project.World.Planet.Scripts.WorldGen
     public byte MaxDepth;
 
     public BurstSphericalNoiseConfig Config;
+    [ReadOnly] public FloatingIslandField Islands;
 
+    public float Safety;
 
     public void Execute(int mortonIndex)
     {
-      float minVal = float.PositiveInfinity;
-      float maxVal = float.NegativeInfinity;
-
       Morton128 morton = MortonCodes[mortonIndex];
       byte depth = morton.GetDepth();
 
@@ -36,34 +35,87 @@ namespace _Project.World.Planet.Scripts.WorldGen
 
       float3 localPos = morton.DecodeToCoord();
       float3 pos = Min + localPos * nodeSize;
+      float3 posMax = pos + nodeSize;
 
+      float3 closestPoint = math.clamp(float3.zero, pos, posMax);
+      float3 farthestPoint = math.max(math.abs(pos), math.abs(posMax));
+      float minDistSq = math.lengthsq(closestPoint);
+      float maxDistSq = math.lengthsq(farthestPoint);
 
-      for (int index = 0; index < Resolution * Resolution * Resolution; index++)
+      float innerRadius = BurstSphericalNoiseGenerator.GetInnerRadius(Config);
+      if (maxDistSq < innerRadius * innerRadius)
       {
-        float3 worldPos = ToWorldPos(pos, nodeSize, index);
-        float val = BurstSphericalNoiseGenerator.GenerateAt(worldPos, Config).Item1;
-
-        minVal = math.min(val, minVal);
-        maxVal = math.max(val, maxVal);
+        Results[mortonIndex] = new MinMaxValue() { Min = float.NegativeInfinity, Max = float.NegativeInfinity };
+        return;
       }
+
+      float outerRadius = BurstSphericalNoiseGenerator.GetOuterRadius(Config);
+      if (minDistSq > outerRadius * outerRadius)
+      {
+        if (!NodeIntersectsIslands(pos, posMax, minDistSq, maxDistSq))
+        {
+          Results[mortonIndex] = new MinMaxValue() { Min = float.PositiveInfinity, Max = float.PositiveInfinity };
+          return;
+        }
+      }
+
+      int resolution = Resolution > 1 ? Resolution : 1;
+      int sampleCount = resolution * resolution * resolution;
+      float invStep = resolution > 1 ? 1f / (resolution - 1) : 0f;
+      float3 step = nodeSize * invStep;
+
+      float minVal = float.PositiveInfinity;
+      float maxVal = float.NegativeInfinity;
+
+      if (resolution == 1)
+      {
+        float3 worldPos = pos + nodeSize * 0.5f;
+        float val = BurstSphericalNoiseGenerator.GenerateDensityAt(worldPos, Config, Islands);
+        minVal = val;
+        maxVal = val;
+      }
+      else
+      {
+        for (int index = 0; index < sampleCount; index++)
+        {
+          int x = index % resolution;
+          int y = index / resolution % resolution;
+          int z = index / (resolution * resolution);
+          float3 worldPos = new float3(x, y, z) * step + pos;
+
+          float val = BurstSphericalNoiseGenerator.GenerateDensityAt(worldPos, Config, Islands);
+          if (val < minVal) minVal = val;
+          if (val > maxVal) maxVal = val;
+        }
+      }
+
+      float safety = resolution > 1 ? math.max(Safety, 0f) * nodeSize.x * invStep : 0f;
+
       Results[mortonIndex] = new MinMaxValue()
       {
-
-        Min = minVal,
-        Max = maxVal
+        Min = minVal - safety,
+        Max = maxVal + safety
       };
     }
 
-    private readonly float3 ToWorldPos(float3 min, float3 nodeSize, int index)
+    private readonly bool NodeIntersectsIslands(float3 nodeMin, float3 nodeMax, float minDistSq, float maxDistSq)
     {
-      int x = index % Resolution;
-      int y = index / Resolution % Resolution;
-      int z = index / (Resolution * Resolution);
+      if (!Islands.IsCreated) return false;
 
-      if (Resolution <= 1) return min + nodeSize * 0.5f;
+      float minRadius = Islands.MinRadius;
+      float maxRadius = Islands.MaxRadius;
+      if (maxDistSq < minRadius * minRadius || minDistSq > maxRadius * maxRadius) return false;
 
-      float3 step = nodeSize / (Resolution - 1);
-      return new float3(x, y, z) * step + min;
+      for (int i = 0; i < Islands.Islands.Length; i++)
+      {
+        FloatingIsland island = Islands.Islands[i];
+        float3 center = island.Center;
+        float3 closest = math.clamp(center, nodeMin, nodeMax);
+        if (math.lengthsq(closest - center) < island.BoundRadius * island.BoundRadius)
+          return true;
+      }
+
+      return false;
     }
   }
 

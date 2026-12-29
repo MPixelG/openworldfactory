@@ -318,7 +318,7 @@ Shader "Custom/Atmosphere" //todo credit seb
 
                 if (dst_through_atmosphere > 0)
                 {
-                    float atmosphere_factor = max(dst_through_atmosphere, 1.0) / 500.0;
+                    float atmosphere_factor = sqrt(max(dst_through_atmosphere, 1.0) / atmosphere_radius);
                     float3 sky_color = EvalSky(ray_origin, ray_dir);
                     return half4(sky_color * atmosphere_factor + original_color.rgb * (1.0 - atmosphere_factor), 1.0);
                 }

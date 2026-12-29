@@ -24,8 +24,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
 
       public static Settings Default => new()
       {
-        TargetPixelError = 1.5f,
-        Hysteresis = 0.75f,
+        TargetPixelError = 7f,
+        Hysteresis = 0.3f,
         ChunkSize = 32f,
         MaxRenderDepth = 0,
         MaxRenderDistance = 0f,
@@ -78,7 +78,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       }
     }
 
-    private void EvaluateNode(
+    private bool EvaluateNode(
         in Octree octree,
         Morton128 morton,
         OctreeNode node,
@@ -87,19 +87,29 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
         float3 size,
         in Context context)
     {
-      if (node.State != OctreeNodeState.Mixed) return;
+      if (node.State != OctreeNodeState.Mixed)
+      {
+        _splitNodes.Remove(morton);
+        return false;
+      }
 
       float3 halfExtents = size * 0.5f;
       float3 center = min + halfExtents;
 
       if (!IsInsideFrustum(center, halfExtents, context.FrustumPlanes, context.Settings.FrustumMarginScale))
-        return;
+      {
+        _splitNodes.Remove(morton);
+        return false;
+      }
 
       float distanceSq = DistanceSqToBounds(context.CameraPosition, min, min + size);
 
       float maxRenderDistance = context.Settings.MaxRenderDistance;
       if (maxRenderDistance > 0f && distanceSq > maxRenderDistance * maxRenderDistance)
-        return;
+      {
+        _splitNodes.Remove(morton);
+        return false;
+      }
 
       int maxDepth = octree.MaxDepth;
       if (context.Settings.MaxRenderDepth > 0)
@@ -123,12 +133,12 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       {
         _splitNodes.Remove(morton);
         _selected.Add(morton);
-        return;
+        return true;
       }
 
       _splitNodes.Add(morton);
 
-      bool anyChildVisited = false;
+      bool anyChildSelected = false;
       float3 childSize = size * 0.5f;
 
       for (byte i = 0; i < 8; i++)
@@ -143,16 +153,18 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
             (i & 2) != 0 ? childSize.y : 0f,
             (i & 4) != 0 ? childSize.z : 0f);
 
-        EvaluateNode(in octree, childMorton, childNode, depth + 1, childMin, childSize, in context);
-        anyChildVisited = true;
+        if (EvaluateNode(in octree, childMorton, childNode, depth + 1, childMin, childSize, in context))
+          anyChildSelected = true;
       }
 
-      if (!anyChildVisited)
+      if (!anyChildSelected)
       {
         _splitNodes.Remove(morton);
         _selected.Add(morton);
-        return;
+        return true;
       }
+
+      return true;
     }
 
     private static bool TryGetNode(in Octree octree, Morton128 morton, out OctreeNode node)

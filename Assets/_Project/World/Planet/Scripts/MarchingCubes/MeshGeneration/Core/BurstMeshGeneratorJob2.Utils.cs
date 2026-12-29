@@ -14,22 +14,24 @@ namespace _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core
         VoxelMaterial f,
         int materialCount, ref int* counts)
     {
-      for (int i = 0; i < materialCount - 1; i++)
+      int solidMaterialCount = materialCount - 1;
+      for (int i = 0; i < solidMaterialCount; i++)
       {
         counts[i] = 0;
       }
-      counts[(int)a]++;
-      counts[(int)b]++;
-      counts[(int)c]++;
-      counts[(int)d]++;
-      counts[(int)e]++;
-      counts[(int)f]++;
+
+      int ia = (int)a; if (ia < solidMaterialCount) counts[ia]++;
+      int ib = (int)b; if (ib < solidMaterialCount) counts[ib]++;
+      int ic = (int)c; if (ic < solidMaterialCount) counts[ic]++;
+      int id = (int)d; if (id < solidMaterialCount) counts[id]++;
+      int ie = (int)e; if (ie < solidMaterialCount) counts[ie]++;
+      int iff = (int)f; if (iff < solidMaterialCount) counts[iff]++;
 
       int max = 0;
       int maxIndex = 0;
 
 
-      for (int i = 0; i < materialCount - 1; i++) //exclude air (its the last field)
+      for (int i = 0; i < materialCount - 1; i++)
       {
         if (counts[i] > max)
         {
@@ -41,7 +43,6 @@ namespace _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core
       return (VoxelMaterial)maxIndex;
     }
 
-    // lerps (linear interpolates) between 2 given points based on their density values and the iso level
     private float3 VertexInterp(float isoLevel, int3 p1, int3 p2, float valP1, float valP2)
     {
       float3 p;

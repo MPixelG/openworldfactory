@@ -21,6 +21,20 @@ namespace _Project.Gameplay
 
     private Vector3 _velocity;
 
+    public Transform planet;
+
+
+    public float minPitch = -85f;
+    public float maxPitch = 85f;
+
+    float yaw;
+    float pitch;
+
+    Vector3 previousUp;
+    Vector3 tangentForward;
+    bool initialized = false;
+
+
     static bool Focused
     {
       get => Cursor.lockState == CursorLockMode.Locked;
@@ -53,40 +67,49 @@ namespace _Project.Gameplay
       else if (Mouse.current.leftButton.wasPressedThisFrame)
         Focused = true;
 
-      // Damping
-      _velocity = Vector3.Lerp(
-          _velocity,
-          Vector3.zero,
-          dampingCoefficient * Time.deltaTime
-      );
+      _velocity *= Mathf.Exp(-dampingCoefficient * Time.deltaTime);
 
-      // Apply movement
+      Vector3 up = (transform.position - planet.position).normalized;
+
+
+      if (!initialized)
+      {
+        tangentForward = Vector3.ProjectOnPlane(transform.forward, up).normalized;
+
+        if (tangentForward.sqrMagnitude < 0.001f)
+          tangentForward = Vector3.ProjectOnPlane(planet.forward, up).normalized;
+
+        previousUp = up;
+        initialized = true;
+      }
+      else
+      {
+        Quaternion surfaceTurn = Quaternion.FromToRotation(previousUp, up);
+        tangentForward = surfaceTurn * tangentForward;
+        tangentForward = Vector3.ProjectOnPlane(tangentForward, up).normalized;
+        previousUp = up;
+      }
+
+      pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+
+      Quaternion surfaceRotation = Quaternion.LookRotation(tangentForward, up);
+      Quaternion playerLook =
+          Quaternion.AngleAxis(yaw, Vector3.up) *
+          Quaternion.AngleAxis(pitch, Vector3.right);
+
       transform.position += _velocity * Time.deltaTime;
+      transform.rotation = surfaceRotation * playerLook;
     }
 
     void UpdateInput()
     {
-      // Movement
       _velocity += GetAccelerationVector() * Time.deltaTime;
 
       // Mouse look
       Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-      mouseDelta *= lookSensitivity;
-
-      Quaternion rotation = transform.rotation;
-
-      Quaternion horiz = Quaternion.AngleAxis(
-          mouseDelta.x,
-          Vector3.up
-      );
-
-      Quaternion vert = Quaternion.AngleAxis(
-          -mouseDelta.y,
-          Vector3.right
-      );
-
-      transform.rotation = horiz * rotation * vert;
+      pitch -= mouseDelta.y * lookSensitivity;
+      yaw += mouseDelta.x * lookSensitivity;
 
       // Unlock cursor
       if (Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -117,8 +140,18 @@ namespace _Project.Gameplay
       if (kb.qKey.isPressed)
         moveInput += Vector3.down;
 
+
+      Vector3 up = (transform.position - planet.position).normalized;
+
+      Quaternion surfaceRotation = Quaternion.LookRotation(tangentForward, up);
+
+      Quaternion playerLook =
+          Quaternion.AngleAxis(yaw, Vector3.up);
+
+
+
       Vector3 direction =
-          transform.TransformVector(moveInput.normalized);
+          surfaceRotation * playerLook * moveInput.normalized;
 
       float currentAcceleration = acceleration;
 

@@ -9,36 +9,73 @@ namespace _Project.World.Planet.Scripts.WorldGen
   [CreateAssetMenu(menuName = "WorldGen/Burst Density Samplers/Spherical Noise")]
   public class ParallelBurstSamplerSettings : ScriptableObject
   {
-    public float radius;
+    public float radius = 100f;
 
-    private static BurstSphericalNoiseConfig GetDefaultConfig(float radius) => new()
+    [Header("Octree Classification")]
+    [Tooltip("Samples per axis used to classify octree nodes. Lower = faster octree build. 0 falls back to the default of 8.")]
+    [SerializeField, Range(2, 16)] private int classificationResolution = 8;
+
+    [Tooltip("Conservative safety margin added to the sampled min/max of a node, in sample spacings. 0 falls back to the default of 1.")]
+    [SerializeField, Range(0f, 4f)] private float classificationSafety = 1f;
+
+    public BurstSphericalNoiseConfig CreateConfig()
     {
-      Radius = radius,
+      return BurstSphericalNoiseConfig.CreateDefault(radius > 0f ? radius : 100f);
+    }
 
-      TerrainHeight = 0.428f,
+    public byte ClassificationResolution
+    {
+      get
+      {
+        int value = classificationResolution <= 0 ? 8 : classificationResolution;
+        return (byte)math.clamp(value, 2, 16);
+      }
+    }
 
-      ContinentOctaves = 5,
-      ContinentPersistence = 0.6f,
-      ContinentFrequency = 0.014f,
+    public float ClassificationSafety => classificationSafety <= 0f ? 1f : classificationSafety;
 
-      MountainMaskFrequency = 0f,
-      MountainThreshold = 0f,
-      MountainBlend = 0f,
+    private FloatingIslandField _islandField;
+    private bool _islandFieldCreated;
 
-      MountainFrequency = 0.0086f,
-      MountainOctaves = 8,
-      MountainPersistence = 0.575f,
-      MountainSharpness = 5f,
+    public FloatingIslandField Islands
+    {
+      get
+      {
+        if (!_islandFieldCreated)
+        {
+          _islandField = FloatingIslandGenerator.Create(CreateConfig(), Allocator.Persistent);
+          _islandFieldCreated = true;
+        }
 
-      PlainsStrength = 0f,
-      PlainsFrequency = 0f,
+        return _islandField;
+      }
+    }
 
-      DetailFrequency = 0f,
-      DetailStrength = 0f,
+    private void ReleaseIslandField()
+    {
+      if (!_islandFieldCreated) return;
+      FloatingIslandGenerator.Dispose(ref _islandField);
+      _islandField = default;
+      _islandFieldCreated = false;
+    }
 
-      WarpFrequency = 0.0053f,
-      WarpStrength = 0.32f,
-    };
+    private void OnDisable()
+    {
+      ReleaseIslandField();
+    }
+
+    private void OnDestroy()
+    {
+      ReleaseIslandField();
+    }
+
+    private void OnValidate()
+    {
+      if (!Application.isPlaying)
+      {
+        ReleaseIslandField();
+      }
+    }
 
     public ParallelBurstSphericalNoiseSamplingJob CreateParallelExactSampler(
         float3 minPos, float3 maxPos, byte resolution,
@@ -58,10 +95,10 @@ namespace _Project.World.Planet.Scripts.WorldGen
         Max = maxPos,
         Fields = field.Fields,
 
-        Config = GetDefaultConfig(radius)
+        Config = CreateConfig(),
+        Islands = Islands
       };
     }
-
 
     public BurstSphericalNoiseClassificationJob CreateMinMaxSamplers(
         NativeList<Morton128> mortons,
@@ -73,17 +110,16 @@ namespace _Project.World.Planet.Scripts.WorldGen
         Min = min,
         Max = max,
 
-
         Resolution = resolution,
-
 
         MortonCodes = mortons,
         Results = minMaxValues,
 
         MaxDepth = maxDepth,
 
-
-        Config = GetDefaultConfig(radius)
+        Config = CreateConfig(),
+        Islands = Islands,
+        Safety = ClassificationSafety
       };
     }
   }

@@ -44,7 +44,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem
       ClearChunks();
 
       _octreeBuilder?.Dispose();
-      _octreeBuilder = new OctreeBuilder(_config.origin, _config.origin + new int3(_config.size), maxDepth: 7, _config.samplerSettings);
+      _octreeBuilder = new OctreeBuilder(_config.origin, _config.origin + new int3(_config.size), maxDepth: 8, _config.samplerSettings);
       _octreeBuilderStopwatch.Reset();
       _octreeBuilderStopwatch.Start();
       _octreeBuilder.Build();

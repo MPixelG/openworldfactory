@@ -51,8 +51,13 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
     private readonly HashSet<Morton128> _visibleSet = new();
     private readonly HashSet<Morton128> _drawNodes = new();
     private readonly HashSet<Morton128> _fallbackAncestors = new();
+    private readonly List<Morton128> _fallbackCandidates = new();
+    private readonly List<Morton128> _heldAncestors = new();
+    private readonly HashSet<Morton128> _lastDrawNodes = new();
+    private readonly HashSet<Morton128> _emptyChunks = new();
     private readonly List<Morton128> _suppressedScratch = new();
     private readonly List<ChunkRequest> _requestScratch = new();
+    private readonly HashSet<Morton128> _requestSeen = new();
     private readonly List<Morton128> _sortedRequests = new();
 
     private int _diagLastMissing;
@@ -74,21 +79,12 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
     }
 
     private Vector3 _lastCheckedPos;
+    private Quaternion _lastCheckedRotation;
 
 
     private readonly LodSelector _lodSelector = new();
     private readonly Plane[] _frustumPlanes = new Plane[6];
-    private LodSelector.Settings _lodSettings = new()
-    {
-      TargetPixelError = 7f,
-      Hysteresis = 0.65f,
-      ChunkSize = 32,
-      MaxRenderDepth = 0, //0 = octree.MaxDepth
-      MaxRenderDistance = 0f,
-      FrustumMarginScale = 1.1f,
-      MinDistance = 0.001f,
-    };
-
+    private LodSelector.Settings _lodSettings = LodSelector.Settings.Default;
     private IReadOnlyList<Morton128> _visibleChunks;
 
 
@@ -121,8 +117,11 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
               if (payload.MeshData.Vertices.Length == 0 || payload.MeshData.Triangles.Length == 0)
               {
                 RemoveAndDestroyMesh(change.MortonCode);
+                _emptyChunks.Add(change.MortonCode);
                 break;
               }
+
+              _emptyChunks.Remove(change.MortonCode);
 
               Mesh mesh = UnityMeshBuilder.Build(
                   payload.MeshData
@@ -147,6 +146,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
             break;
           }
         case ChunkChangeType.Unload:
+          _emptyChunks.Remove(change.MortonCode);
           RemoveAndDestroyMesh(change.MortonCode);
           break;
         default:
@@ -208,7 +208,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
 
       _planetManager.Update();
 
-      bool needsToRecheck = (viewer.transform.position - _lastCheckedPos).magnitude > 3 || true;
+
+      bool needsToRecheck = viewer.transform.position != _lastCheckedPos || (viewer.transform.rotation != _lastCheckedRotation);
 
       if (needsToRecheck || _visibleChunks == null || _lastCheckedPos == null)
       {
@@ -238,12 +239,15 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
       {
         DrawChunksFromLods();
       }
+
     }
 
     private void BuildDrawNodes()
     {
       _drawNodes.Clear();
       _fallbackAncestors.Clear();
+      _fallbackCandidates.Clear();
+      _heldAncestors.Clear();
 
       for (int i = 0; i < _visibleChunks.Count; i++)
       {
@@ -255,22 +259,10 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
           continue;
         }
 
-        bool hasCachedAncestor = false;
-        Morton128 ancestor = desired;
-        while (ancestor.GetDepth() > 0)
-        {
-          ancestor = ancestor.GetParent();
-          if (_chunkMeshes.ContainsKey(ancestor))
-          {
-            _fallbackAncestors.Add(ancestor);
-            _drawNodes.Add(ancestor);
-            hasCachedAncestor = true;
-            break;
-          }
-        }
+        if (_emptyChunks.Contains(desired))
+          continue;
 
-        if (hasCachedAncestor) continue;
-
+        bool hasCachedDescendant = false;
         foreach (Morton128 cached in _chunkMeshes.Keys)
         {
           if (!IsDescendantOf(cached, desired)) continue;
@@ -289,29 +281,100 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
           }
 
           if (!hasCachedAncestorBelowDesired)
+          {
             _drawNodes.Add(cached);
+            hasCachedDescendant = true;
+          }
         }
-      }
 
-      if (_fallbackAncestors.Count == 0) return;
+        if (hasCachedDescendant) continue;
 
-      _suppressedScratch.Clear();
-      foreach (Morton128 node in _drawNodes)
-      {
-        Morton128 ancestor = node;
+        Morton128 ancestor = desired;
         while (ancestor.GetDepth() > 0)
         {
           ancestor = ancestor.GetParent();
-          if (_fallbackAncestors.Contains(ancestor))
+          if (_chunkMeshes.ContainsKey(ancestor))
           {
-            _suppressedScratch.Add(node);
+            _fallbackCandidates.Add(ancestor);
             break;
           }
         }
       }
 
-      for (int i = 0; i < _suppressedScratch.Count; i++)
-        _drawNodes.Remove(_suppressedScratch[i]);
+      for (int i = 0; i < _fallbackCandidates.Count; i++)
+      {
+        Morton128 ancestor = _fallbackCandidates[i];
+        while (true)
+        {
+          if (_lastDrawNodes.Contains(ancestor) && _chunkMeshes.ContainsKey(ancestor))
+          {
+            if (!_heldAncestors.Contains(ancestor))
+              _heldAncestors.Add(ancestor);
+            break;
+          }
+
+          if (ancestor.GetDepth() == 0) break;
+          ancestor = ancestor.GetParent();
+        }
+      }
+
+      for (int i = 0; i < _heldAncestors.Count; i++)
+      {
+        Morton128 held = _heldAncestors[i];
+
+        _suppressedScratch.Clear();
+        foreach (Morton128 node in _drawNodes)
+        {
+          if (IsDescendantOf(node, held))
+            _suppressedScratch.Add(node);
+        }
+
+        for (int j = 0; j < _suppressedScratch.Count; j++)
+          _drawNodes.Remove(_suppressedScratch[j]);
+
+        _fallbackAncestors.Add(held);
+        _drawNodes.Add(held);
+      }
+
+      _fallbackCandidates.Sort(CompareFallbackDepthDescending);
+      for (int i = 0; i < _fallbackCandidates.Count; i++)
+      {
+        Morton128 candidate = _fallbackCandidates[i];
+        if (_fallbackAncestors.Contains(candidate)) continue;
+
+        bool coveredByHeld = false;
+        for (int j = 0; j < _heldAncestors.Count; j++)
+        {
+          Morton128 held = _heldAncestors[j];
+          if (candidate.Equals(held) || IsDescendantOf(candidate, held))
+          {
+            coveredByHeld = true;
+            break;
+          }
+        }
+        if (coveredByHeld) continue;
+
+        bool hasDrawnDetail = false;
+        foreach (Morton128 node in _drawNodes)
+        {
+          if (!IsDescendantOf(node, candidate)) continue;
+          hasDrawnDetail = true;
+          break;
+        }
+
+        if (hasDrawnDetail) continue;
+
+        _fallbackAncestors.Add(candidate);
+        _drawNodes.Add(candidate);
+      }
+
+      _lastDrawNodes.Clear();
+      _lastDrawNodes.UnionWith(_drawNodes);
+    }
+
+    private static int CompareFallbackDepthDescending(Morton128 a, Morton128 b)
+    {
+      return b.GetDepth().CompareTo(a.GetDepth());
     }
 
     private static bool IsDescendantOf(Morton128 node, Morton128 ancestor)
@@ -346,6 +409,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
         _lastUsedFrame[morton] = Time.frameCount;
 
       _requestScratch.Clear();
+      _requestSeen.Clear();
       float3 cameraPos = viewer.transform.position;
 
       if (_planetManager.OctreeReady)
@@ -360,28 +424,28 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
         for (int i = 0; i < _visibleChunks.Count; i++)
         {
           Morton128 morton = _visibleChunks[i];
-          if (_chunkMeshes.ContainsKey(morton)) continue;
-
-          byte depth = morton.GetDepth();
-          int logicalNodeSize = 1 << (maxDepth - depth);
-          float3 nodeSize = octreeSize * ((float)logicalNodeSize / maxOctreeSize);
-
-          float3 localPos = morton.DecodeToCoord();
-          float3 nodeMin = min + localPos * nodeSize;
-          float3 nodeMax = nodeMin + nodeSize;
-
-          float3 closest = math.clamp(cameraPos, nodeMin, nodeMax);
-          float boundsDistanceSq = math.lengthsq(cameraPos - closest);
-
-          float3 center = nodeMin + nodeSize * 0.5f;
-          float centerDistanceSq = math.lengthsq(center - cameraPos);
-
-          _requestScratch.Add(new ChunkRequest
+          if (!_chunkMeshes.ContainsKey(morton) && !_emptyChunks.Contains(morton))
           {
-            Morton = morton,
-            BoundsDistanceSq = boundsDistanceSq,
-            CenterDistanceSq = centerDistanceSq
-          });
+            AddChunkRequest(
+                morton, cameraPos, maxDepth, maxOctreeSize, min, octreeSize);
+          }
+
+          if (morton.GetDepth() == 0) continue;
+
+          Morton128 parentMorton = morton.GetParent();
+          for (byte childIndex = 0; childIndex < 8; childIndex++)
+          {
+            Morton128 sibling = parentMorton.AppendChild(childIndex);
+            if (sibling.Equals(morton)) continue;
+            if (_chunkMeshes.ContainsKey(sibling)) continue;
+            if (_emptyChunks.Contains(sibling)) continue;
+
+            OctreeNode? siblingNode = octree.GetNodeAtPosition(sibling);
+            if (siblingNode is not { State: OctreeNodeState.Mixed }) continue;
+
+            AddChunkRequest(
+                sibling, cameraPos, maxDepth, maxOctreeSize, min, octreeSize);
+          }
         }
       }
 
@@ -414,6 +478,38 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
 
       _planetManager.SetChunkRequests(_sortedRequests);
       TrimMeshCache();
+    }
+
+    private void AddChunkRequest(
+        Morton128 morton,
+        float3 cameraPos,
+        int maxDepth,
+        int maxOctreeSize,
+        float3 min,
+        float3 octreeSize)
+    {
+      if (!_requestSeen.Add(morton)) return;
+
+      byte depth = morton.GetDepth();
+      int logicalNodeSize = 1 << (maxDepth - depth);
+      float3 nodeSize = octreeSize * ((float)logicalNodeSize / maxOctreeSize);
+
+      float3 localPos = morton.DecodeToCoord();
+      float3 nodeMin = min + localPos * nodeSize;
+      float3 nodeMax = nodeMin + nodeSize;
+
+      float3 closest = math.clamp(cameraPos, nodeMin, nodeMax);
+      float boundsDistanceSq = math.lengthsq(cameraPos - closest);
+
+      float3 center = nodeMin + nodeSize * 0.5f;
+      float centerDistanceSq = math.lengthsq(center - cameraPos);
+
+      _requestScratch.Add(new ChunkRequest
+      {
+        Morton = morton,
+        BoundsDistanceSq = boundsDistanceSq,
+        CenterDistanceSq = centerDistanceSq
+      });
     }
 
     private void TrimMeshCache()
@@ -460,6 +556,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
       float3 min = _planetManager.Octree.Min;
       float3 max = _planetManager.Octree.Max;
 
+      uint drawCalls = 0;
+
       int maxOctreeSize = 1 << maxDepth;
 
       foreach (Morton128 chunkMeshesCoord in _drawNodes)
@@ -497,9 +595,11 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
               submeshIndex,
               Matrix4x4.Translate(new Vector3(worldPos.x, worldPos.y, worldPos.z))
           );
+          drawCalls++;
         }
       }
 
+      Debug.Log($"Draw Calls: {drawCalls}");
     }
 
     private void OnDrawGizmos()
@@ -562,6 +662,8 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
       _chunkMeshes.Clear();
       _meshBytes.Clear();
       _lastUsedFrame.Clear();
+      _lastDrawNodes.Clear();
+      _emptyChunks.Clear();
       _cachedMeshBytes = 0;
     }
   }

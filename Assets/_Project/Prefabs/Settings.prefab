@@ -47,9 +47,9 @@ MonoBehaviour:
   config:
     chunkSize: 32
     origin:
-      x: -190
-      y: -190
-      z: -190
-    size: 380
+      x: -256
+      y: -256
+      z: -256
+    size: 512
     samplerSettings: {fileID: 11400000, guid: 2f70783060dd05999821f9d47d4ca88b, type: 2}
     materialDatabase: {fileID: 11400000, guid: 44d5c2fe13b6c5825b3e6f014ae4ed33, type: 2}
