@@ -1,0 +1,9 @@
+<map id="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSamplerSettings.ReleaseIslandField" name="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSamplerSettings.ReleaseIslandField">
+<area shape="rect" id="Node000001" title=" " alt="" coords="335,91,616,152"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html#a7b55cdd1789e60bc89339ce5bf3ae771" title=" " alt="" coords="5,5,287,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="337,87,268,70,268,65,342,86"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html#aeff0f6ca4adee2c8c0bea10c44e71cf6" title=" " alt="" coords="5,91,287,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="316,122,287,124,287,119,322,121"/>
+<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html#a1ab630f270fb916236ad469496831bc3" title=" " alt="" coords="5,176,287,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="342,156,269,178,267,173,337,157"/>
+</map>

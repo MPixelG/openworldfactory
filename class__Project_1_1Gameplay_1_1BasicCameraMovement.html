@@ -125,6 +125,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ab0f4b07eb377cb9f2a028fd423522b79" id="r_ab0f4b07eb377cb9f2a028fd423522b79"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0f4b07eb377cb9f2a028fd423522b79">dampingCoefficient</a> = 5f</td></tr>
 <tr class="memitem:a787651c7baebb2b65842a0ee0545b038" id="r_a787651c7baebb2b65842a0ee0545b038"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a787651c7baebb2b65842a0ee0545b038">lookSensitivity</a> = 0.1f</td></tr>
 <tr class="memitem:a60775c3f772d481e5b3670dc907fa903" id="r_a60775c3f772d481e5b3670dc907fa903"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60775c3f772d481e5b3670dc907fa903">focusOnEnable</a> = true</td></tr>
+<tr class="memitem:a3f79567a3b910d092ebedeb05293f231" id="r_a3f79567a3b910d092ebedeb05293f231"><td class="memItemLeft" align="right" valign="top">Transform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f79567a3b910d092ebedeb05293f231">planet</a></td></tr>
+<tr class="memitem:a56d007f90dd87e8f550d084b457c4d93" id="r_a56d007f90dd87e8f550d084b457c4d93"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56d007f90dd87e8f550d084b457c4d93">minPitch</a> = -85f</td></tr>
+<tr class="memitem:a44b5319c51815031523731c3134fe162" id="r_a44b5319c51815031523731c3134fe162"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44b5319c51815031523731c3134fe162">maxPitch</a> = 85f</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -141,6 +144,11 @@ Private Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ad0224ad98800295405e6ca6f9cb7edc6" id="r_ad0224ad98800295405e6ca6f9cb7edc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0224ad98800295405e6ca6f9cb7edc6">_velocity</a></td></tr>
+<tr class="memitem:ab509f5ee917b97f4927d20efb70d9091" id="r_ab509f5ee917b97f4927d20efb70d9091"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab509f5ee917b97f4927d20efb70d9091">yaw</a></td></tr>
+<tr class="memitem:abe5d35789ecc69bd819837e201c2edb8" id="r_abe5d35789ecc69bd819837e201c2edb8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe5d35789ecc69bd819837e201c2edb8">pitch</a></td></tr>
+<tr class="memitem:ad3e78d47979fc57203d533603608d680" id="r_ad3e78d47979fc57203d533603608d680"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3e78d47979fc57203d533603608d680">previousUp</a></td></tr>
+<tr class="memitem:af6c882abe25f3a0881e6227c15ee38a4" id="r_af6c882abe25f3a0881e6227c15ee38a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6c882abe25f3a0881e6227c15ee38a4">tangentForward</a></td></tr>
+<tr class="memitem:a7e49f48f2bf5e1d3096e8d31797e257c" id="r_a7e49f48f2bf5e1d3096e8d31797e257c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e49f48f2bf5e1d3096e8d31797e257c">initialized</a> = false</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Basic free-fly camera movement using the new Unity Input System. </p>
@@ -170,45 +178,55 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00096">96</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   97</span>    {</div>
-<div class="line"><span class="lineno">   98</span>      <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> moveInput = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero;</div>
-<div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span>      Keyboard kb = Keyboard.current;</div>
-<div class="line"><span class="lineno">  101</span> </div>
-<div class="line"><span class="lineno">  102</span>      <span class="keywordflow">if</span> (kb.wKey.isPressed)</div>
-<div class="line"><span class="lineno">  103</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.forward;</div>
-<div class="line"><span class="lineno">  104</span> </div>
-<div class="line"><span class="lineno">  105</span>      <span class="keywordflow">if</span> (kb.sKey.isPressed)</div>
-<div class="line"><span class="lineno">  106</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.back;</div>
-<div class="line"><span class="lineno">  107</span> </div>
-<div class="line"><span class="lineno">  108</span>      <span class="keywordflow">if</span> (kb.aKey.isPressed)</div>
-<div class="line"><span class="lineno">  109</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.left;</div>
-<div class="line"><span class="lineno">  110</span> </div>
-<div class="line"><span class="lineno">  111</span>      <span class="keywordflow">if</span> (kb.dKey.isPressed)</div>
-<div class="line"><span class="lineno">  112</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.right;</div>
-<div class="line"><span class="lineno">  113</span> </div>
-<div class="line"><span class="lineno">  114</span>      <span class="keywordflow">if</span> (kb.eKey.isPressed)</div>
-<div class="line"><span class="lineno">  115</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up;</div>
-<div class="line"><span class="lineno">  116</span> </div>
-<div class="line"><span class="lineno">  117</span>      <span class="keywordflow">if</span> (kb.qKey.isPressed)</div>
-<div class="line"><span class="lineno">  118</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.down;</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>      <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> direction =</div>
-<div class="line"><span class="lineno">  121</span>          transform.TransformVector(moveInput.normalized);</div>
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">119</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  120</span>    {</div>
+<div class="line"><span class="lineno">  121</span>      <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> moveInput = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero;</div>
 <div class="line"><span class="lineno">  122</span> </div>
-<div class="line"><span class="lineno">  123</span>      <span class="keywordtype">float</span> currentAcceleration = acceleration;</div>
+<div class="line"><span class="lineno">  123</span>      Keyboard kb = Keyboard.current;</div>
 <div class="line"><span class="lineno">  124</span> </div>
-<div class="line"><span class="lineno">  125</span>      <span class="keywordflow">if</span> (kb.leftShiftKey.isPressed)</div>
-<div class="line"><span class="lineno">  126</span>        currentAcceleration *= accSprintMultiplier;</div>
+<div class="line"><span class="lineno">  125</span>      <span class="keywordflow">if</span> (kb.wKey.isPressed)</div>
+<div class="line"><span class="lineno">  126</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.forward;</div>
 <div class="line"><span class="lineno">  127</span> </div>
-<div class="line"><span class="lineno">  128</span>      <span class="keywordflow">return</span> direction * currentAcceleration;</div>
-<div class="line"><span class="lineno">  129</span>    }</div>
+<div class="line"><span class="lineno">  128</span>      <span class="keywordflow">if</span> (kb.sKey.isPressed)</div>
+<div class="line"><span class="lineno">  129</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.back;</div>
+<div class="line"><span class="lineno">  130</span> </div>
+<div class="line"><span class="lineno">  131</span>      <span class="keywordflow">if</span> (kb.aKey.isPressed)</div>
+<div class="line"><span class="lineno">  132</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.left;</div>
+<div class="line"><span class="lineno">  133</span> </div>
+<div class="line"><span class="lineno">  134</span>      <span class="keywordflow">if</span> (kb.dKey.isPressed)</div>
+<div class="line"><span class="lineno">  135</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.right;</div>
+<div class="line"><span class="lineno">  136</span> </div>
+<div class="line"><span class="lineno">  137</span>      <span class="keywordflow">if</span> (kb.eKey.isPressed)</div>
+<div class="line"><span class="lineno">  138</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up;</div>
+<div class="line"><span class="lineno">  139</span> </div>
+<div class="line"><span class="lineno">  140</span>      <span class="keywordflow">if</span> (kb.qKey.isPressed)</div>
+<div class="line"><span class="lineno">  141</span>        moveInput += <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.down;</div>
+<div class="line"><span class="lineno">  142</span> </div>
+<div class="line"><span class="lineno">  143</span> </div>
+<div class="line"><span class="lineno">  144</span>      <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> up = (transform.position - planet.position).normalized;</div>
+<div class="line"><span class="lineno">  145</span> </div>
+<div class="line"><span class="lineno">  146</span>      Quaternion surfaceRotation = Quaternion.LookRotation(tangentForward, up);</div>
+<div class="line"><span class="lineno">  147</span> </div>
+<div class="line"><span class="lineno">  148</span>      Quaternion playerLook =</div>
+<div class="line"><span class="lineno">  149</span>          Quaternion.AngleAxis(yaw, <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up);</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span> </div>
+<div class="line"><span class="lineno">  152</span> </div>
+<div class="line"><span class="lineno">  153</span>      <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> direction =</div>
+<div class="line"><span class="lineno">  154</span>          surfaceRotation * playerLook * moveInput.normalized;</div>
+<div class="line"><span class="lineno">  155</span> </div>
+<div class="line"><span class="lineno">  156</span>      <span class="keywordtype">float</span> currentAcceleration = acceleration;</div>
+<div class="line"><span class="lineno">  157</span> </div>
+<div class="line"><span class="lineno">  158</span>      <span class="keywordflow">if</span> (kb.leftShiftKey.isPressed)</div>
+<div class="line"><span class="lineno">  159</span>        currentAcceleration *= accSprintMultiplier;</div>
+<div class="line"><span class="lineno">  160</span> </div>
+<div class="line"><span class="lineno">  161</span>      <span class="keywordflow">return</span> direction * currentAcceleration;</div>
+<div class="line"><span class="lineno">  162</span>    }</div>
 <div class="ttc" id="aMeshData_8cs_html_af3326292fdd04d2b384b6d781d9594f6"><div class="ttname"><a href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a></div><div class="ttdeci">UnityEngine.Vector3 Vector3</div><div class="ttdef"><b>Definition</b> <a href="MeshData_8cs_source.html#l00004">MeshData.cs:4</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00012">acceleration</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00013">accSprintMultiplier</a>.</p>
+<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00012">acceleration</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00013">accSprintMultiplier</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00024">planet</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00034">tangentForward</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00030">yaw</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00067">UpdateInput()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
@@ -248,12 +266,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00043">43</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   44</span>    {</div>
-<div class="line"><span class="lineno">   45</span>      Focused = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   46</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00057">57</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>    {</div>
+<div class="line"><span class="lineno">   59</span>      Focused = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   60</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00025">Focused</a>.</p>
+<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00039">Focused</a>.</p>
 
 </div>
 </div>
@@ -280,13 +298,13 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00037">37</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   38</span>    {</div>
-<div class="line"><span class="lineno">   39</span>      <span class="keywordflow">if</span> (focusOnEnable)</div>
-<div class="line"><span class="lineno">   40</span>        Focused = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   41</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00051">51</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   52</span>    {</div>
+<div class="line"><span class="lineno">   53</span>      <span class="keywordflow">if</span> (focusOnEnable)</div>
+<div class="line"><span class="lineno">   54</span>        Focused = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   55</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00025">Focused</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00020">focusOnEnable</a>.</p>
+<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00039">Focused</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00020">focusOnEnable</a>.</p>
 
 </div>
 </div>
@@ -313,26 +331,49 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00048">48</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   49</span>    {</div>
-<div class="line"><span class="lineno">   50</span>      <span class="comment">// Focus handling</span></div>
-<div class="line"><span class="lineno">   51</span>      <span class="keywordflow">if</span> (Focused)</div>
-<div class="line"><span class="lineno">   52</span>        UpdateInput();</div>
-<div class="line"><span class="lineno">   53</span>      <span class="keywordflow">else</span> <span class="keywordflow">if</span> (Mouse.current.leftButton.wasPressedThisFrame)</div>
-<div class="line"><span class="lineno">   54</span>        Focused = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>      <span class="comment">// Damping</span></div>
-<div class="line"><span class="lineno">   57</span>      _velocity = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.Lerp(</div>
-<div class="line"><span class="lineno">   58</span>          _velocity,</div>
-<div class="line"><span class="lineno">   59</span>          <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero,</div>
-<div class="line"><span class="lineno">   60</span>          dampingCoefficient * Time.deltaTime</div>
-<div class="line"><span class="lineno">   61</span>      );</div>
-<div class="line"><span class="lineno">   62</span> </div>
-<div class="line"><span class="lineno">   63</span>      <span class="comment">// Apply movement</span></div>
-<div class="line"><span class="lineno">   64</span>      transform.position += _velocity * Time.deltaTime;</div>
-<div class="line"><span class="lineno">   65</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">62</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   63</span>    {</div>
+<div class="line"><span class="lineno">   64</span>      <span class="comment">// Focus handling</span></div>
+<div class="line"><span class="lineno">   65</span>      <span class="keywordflow">if</span> (Focused)</div>
+<div class="line"><span class="lineno">   66</span>        UpdateInput();</div>
+<div class="line"><span class="lineno">   67</span>      <span class="keywordflow">else</span> <span class="keywordflow">if</span> (Mouse.current.leftButton.wasPressedThisFrame)</div>
+<div class="line"><span class="lineno">   68</span>        Focused = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   70</span>      _velocity *= Mathf.Exp(-dampingCoefficient * Time.deltaTime);</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>      <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> up = (transform.position - planet.position).normalized;</div>
+<div class="line"><span class="lineno">   73</span> </div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>      <span class="keywordflow">if</span> (!initialized)</div>
+<div class="line"><span class="lineno">   76</span>      {</div>
+<div class="line"><span class="lineno">   77</span>        tangentForward = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.ProjectOnPlane(transform.forward, up).normalized;</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>        <span class="keywordflow">if</span> (tangentForward.sqrMagnitude &lt; 0.001f)</div>
+<div class="line"><span class="lineno">   80</span>          tangentForward = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.ProjectOnPlane(planet.forward, up).normalized;</div>
+<div class="line"><span class="lineno">   81</span> </div>
+<div class="line"><span class="lineno">   82</span>        previousUp = up;</div>
+<div class="line"><span class="lineno">   83</span>        initialized = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   84</span>      }</div>
+<div class="line"><span class="lineno">   85</span>      <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   86</span>      {</div>
+<div class="line"><span class="lineno">   87</span>        Quaternion surfaceTurn = Quaternion.FromToRotation(previousUp, up);</div>
+<div class="line"><span class="lineno">   88</span>        tangentForward = surfaceTurn * tangentForward;</div>
+<div class="line"><span class="lineno">   89</span>        tangentForward = <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.ProjectOnPlane(tangentForward, up).normalized;</div>
+<div class="line"><span class="lineno">   90</span>        previousUp = up;</div>
+<div class="line"><span class="lineno">   91</span>      }</div>
+<div class="line"><span class="lineno">   92</span> </div>
+<div class="line"><span class="lineno">   93</span>      pitch = Mathf.Clamp(pitch, minPitch, maxPitch);</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>      Quaternion surfaceRotation = Quaternion.LookRotation(tangentForward, up);</div>
+<div class="line"><span class="lineno">   96</span>      Quaternion playerLook =</div>
+<div class="line"><span class="lineno">   97</span>          Quaternion.AngleAxis(yaw, <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up) *</div>
+<div class="line"><span class="lineno">   98</span>          Quaternion.AngleAxis(pitch, <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.right);</div>
+<div class="line"><span class="lineno">   99</span> </div>
+<div class="line"><span class="lineno">  100</span>      transform.position += _velocity * Time.deltaTime;</div>
+<div class="line"><span class="lineno">  101</span>      transform.rotation = surfaceRotation * playerLook;</div>
+<div class="line"><span class="lineno">  102</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00022">_velocity</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00014">dampingCoefficient</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00025">Focused</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00067">UpdateInput()</a>.</p>
+<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00022">_velocity</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00014">dampingCoefficient</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00039">Focused</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00035">initialized</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00028">maxPitch</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00027">minPitch</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00031">pitch</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00024">planet</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00033">previousUp</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00034">tangentForward</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00030">yaw</a>.</p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
@@ -372,38 +413,24 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00067">67</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   68</span>    {</div>
-<div class="line"><span class="lineno">   69</span>      <span class="comment">// Movement</span></div>
-<div class="line"><span class="lineno">   70</span>      _velocity += GetAccelerationVector() * Time.deltaTime;</div>
-<div class="line"><span class="lineno">   71</span> </div>
-<div class="line"><span class="lineno">   72</span>      <span class="comment">// Mouse look</span></div>
-<div class="line"><span class="lineno">   73</span>      Vector2 mouseDelta = Mouse.current.delta.ReadValue();</div>
-<div class="line"><span class="lineno">   74</span> </div>
-<div class="line"><span class="lineno">   75</span>      mouseDelta *= lookSensitivity;</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>      Quaternion rotation = transform.rotation;</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>      Quaternion horiz = Quaternion.AngleAxis(</div>
-<div class="line"><span class="lineno">   80</span>          mouseDelta.x,</div>
-<div class="line"><span class="lineno">   81</span>          <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.up</div>
-<div class="line"><span class="lineno">   82</span>      );</div>
-<div class="line"><span class="lineno">   83</span> </div>
-<div class="line"><span class="lineno">   84</span>      Quaternion vert = Quaternion.AngleAxis(</div>
-<div class="line"><span class="lineno">   85</span>          -mouseDelta.y,</div>
-<div class="line"><span class="lineno">   86</span>          <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.right</div>
-<div class="line"><span class="lineno">   87</span>      );</div>
-<div class="line"><span class="lineno">   88</span> </div>
-<div class="line"><span class="lineno">   89</span>      transform.rotation = horiz * rotation * vert;</div>
-<div class="line"><span class="lineno">   90</span> </div>
-<div class="line"><span class="lineno">   91</span>      <span class="comment">// Unlock cursor</span></div>
-<div class="line"><span class="lineno">   92</span>      <span class="keywordflow">if</span> (Keyboard.current.escapeKey.wasPressedThisFrame)</div>
-<div class="line"><span class="lineno">   93</span>        Focused = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   94</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">104</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  105</span>    {</div>
+<div class="line"><span class="lineno">  106</span>      _velocity += GetAccelerationVector() * Time.deltaTime;</div>
+<div class="line"><span class="lineno">  107</span> </div>
+<div class="line"><span class="lineno">  108</span>      <span class="comment">// Mouse look</span></div>
+<div class="line"><span class="lineno">  109</span>      Vector2 mouseDelta = Mouse.current.delta.ReadValue();</div>
+<div class="line"><span class="lineno">  110</span> </div>
+<div class="line"><span class="lineno">  111</span>      pitch -= mouseDelta.y * lookSensitivity;</div>
+<div class="line"><span class="lineno">  112</span>      yaw += mouseDelta.x * lookSensitivity;</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>      <span class="comment">// Unlock cursor</span></div>
+<div class="line"><span class="lineno">  115</span>      <span class="keywordflow">if</span> (Keyboard.current.escapeKey.wasPressedThisFrame)</div>
+<div class="line"><span class="lineno">  116</span>        Focused = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  117</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00022">_velocity</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00025">Focused</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00096">GetAccelerationVector()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00017">lookSensitivity</a>.</p>
+<p class="reference">References <a class="el" href="BasicCameraMovement_8cs_source.html#l00022">_velocity</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00039">Focused</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">GetAccelerationVector()</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00017">lookSensitivity</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00031">pitch</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00030">yaw</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00048">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
@@ -452,7 +479,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00022">22</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00048">Update()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00067">UpdateInput()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>.</p>
 
 </div>
 </div>
@@ -470,7 +497,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00012">12</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00096">GetAccelerationVector()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">GetAccelerationVector()</a>.</p>
 
 </div>
 </div>
@@ -488,7 +515,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00013">13</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00096">GetAccelerationVector()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">GetAccelerationVector()</a>.</p>
 
 </div>
 </div>
@@ -506,7 +533,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00014">14</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00048">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
 
 </div>
 </div>
@@ -524,7 +551,33 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00020">20</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00037">OnEnable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00051">OnEnable()</a>.</p>
+
+</div>
+</div>
+<a id="a7e49f48f2bf5e1d3096e8d31797e257c" name="a7e49f48f2bf5e1d3096e8d31797e257c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e49f48f2bf5e1d3096e8d31797e257c">&#9670;&#160;</a></span>initialized</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool _Project.Gameplay.BasicCameraMovement.initialized = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00035">35</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
 
 </div>
 </div>
@@ -542,7 +595,165 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00017">17</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00067">UpdateInput()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>.</p>
+
+</div>
+</div>
+<a id="a44b5319c51815031523731c3134fe162" name="a44b5319c51815031523731c3134fe162"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44b5319c51815031523731c3134fe162">&#9670;&#160;</a></span>maxPitch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float _Project.Gameplay.BasicCameraMovement.maxPitch = 85f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00028">28</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
+
+</div>
+</div>
+<a id="a56d007f90dd87e8f550d084b457c4d93" name="a56d007f90dd87e8f550d084b457c4d93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d007f90dd87e8f550d084b457c4d93">&#9670;&#160;</a></span>minPitch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float _Project.Gameplay.BasicCameraMovement.minPitch = -85f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00027">27</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
+
+</div>
+</div>
+<a id="abe5d35789ecc69bd819837e201c2edb8" name="abe5d35789ecc69bd819837e201c2edb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe5d35789ecc69bd819837e201c2edb8">&#9670;&#160;</a></span>pitch</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float _Project.Gameplay.BasicCameraMovement.pitch</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00031">31</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>.</p>
+
+</div>
+</div>
+<a id="a3f79567a3b910d092ebedeb05293f231" name="a3f79567a3b910d092ebedeb05293f231"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f79567a3b910d092ebedeb05293f231">&#9670;&#160;</a></span>planet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Transform _Project.Gameplay.BasicCameraMovement.planet</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00024">24</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">GetAccelerationVector()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
+
+</div>
+</div>
+<a id="ad3e78d47979fc57203d533603608d680" name="ad3e78d47979fc57203d533603608d680"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3e78d47979fc57203d533603608d680">&#9670;&#160;</a></span>previousUp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> _Project.Gameplay.BasicCameraMovement.previousUp</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00033">33</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
+
+</div>
+</div>
+<a id="af6c882abe25f3a0881e6227c15ee38a4" name="af6c882abe25f3a0881e6227c15ee38a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c882abe25f3a0881e6227c15ee38a4">&#9670;&#160;</a></span>tangentForward</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a> _Project.Gameplay.BasicCameraMovement.tangentForward</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00034">34</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">GetAccelerationVector()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>.</p>
+
+</div>
+</div>
+<a id="ab509f5ee917b97f4927d20efb70d9091" name="ab509f5ee917b97f4927d20efb70d9091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab509f5ee917b97f4927d20efb70d9091">&#9670;&#160;</a></span>yaw</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float _Project.Gameplay.BasicCameraMovement.yaw</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00030">30</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00119">GetAccelerationVector()</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>.</p>
 
 </div>
 </div>
@@ -567,20 +778,20 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00024">24</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   25</span>    {</div>
-<div class="line"><span class="lineno">   26</span>      <span class="keyword">get</span> =&gt; Cursor.lockState == CursorLockMode.Locked;</div>
-<div class="line"><span class="lineno">   27</span>      <span class="keyword">set</span></div>
-<div class="line"><span class="lineno">   28</span>      {</div>
-<div class="line"><span class="lineno">   29</span>        Cursor.lockState = value</div>
-<div class="line"><span class="lineno">   30</span>            ? CursorLockMode.Locked</div>
-<div class="line"><span class="lineno">   31</span>            : CursorLockMode.None;</div>
-<div class="line"><span class="lineno">   32</span> </div>
-<div class="line"><span class="lineno">   33</span>        Cursor.visible = !value;</div>
-<div class="line"><span class="lineno">   34</span>      }</div>
-<div class="line"><span class="lineno">   35</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="BasicCameraMovement_8cs_source.html#l00038">38</a> of file <a class="el" href="BasicCameraMovement_8cs_source.html">BasicCameraMovement.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   39</span>    {</div>
+<div class="line"><span class="lineno">   40</span>      <span class="keyword">get</span> =&gt; Cursor.lockState == CursorLockMode.Locked;</div>
+<div class="line"><span class="lineno">   41</span>      <span class="keyword">set</span></div>
+<div class="line"><span class="lineno">   42</span>      {</div>
+<div class="line"><span class="lineno">   43</span>        Cursor.lockState = value</div>
+<div class="line"><span class="lineno">   44</span>            ? CursorLockMode.Locked</div>
+<div class="line"><span class="lineno">   45</span>            : CursorLockMode.None;</div>
+<div class="line"><span class="lineno">   46</span> </div>
+<div class="line"><span class="lineno">   47</span>        Cursor.visible = !value;</div>
+<div class="line"><span class="lineno">   48</span>      }</div>
+<div class="line"><span class="lineno">   49</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00043">OnDisable()</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00037">OnEnable()</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00048">Update()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00067">UpdateInput()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BasicCameraMovement_8cs_source.html#l00057">OnDisable()</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00051">OnEnable()</a>, <a class="el" href="BasicCameraMovement_8cs_source.html#l00062">Update()</a>, and <a class="el" href="BasicCameraMovement_8cs_source.html#l00104">UpdateInput()</a>.</p>
 
 </div>
 </div>

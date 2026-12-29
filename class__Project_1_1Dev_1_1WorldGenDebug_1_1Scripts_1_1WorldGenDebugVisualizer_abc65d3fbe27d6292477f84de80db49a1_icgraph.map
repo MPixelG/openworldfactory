@@ -1,5 +1,0 @@
-<map id="_Project.Dev.WorldGenDebug.Scripts.WorldGenDebugVisualizer.RegenerateHeightMap" name="_Project.Dev.WorldGenDebug.Scripts.WorldGenDebugVisualizer.RegenerateHeightMap">
-<area shape="rect" id="Node000001" title="Manually regenerates the height map. Called automatically if autoUpdate is enabled." alt="" coords="295,5,536,67"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html#abc9ddb0c190a5e404f5aa781ab132d1b" title=" " alt="" coords="5,5,247,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="276,36,247,39,247,34,281,36"/>
-</map>

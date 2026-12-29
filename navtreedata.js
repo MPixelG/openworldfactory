@@ -55,9 +55,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AtmosphereController_8cs.html",
-"class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html#a11dfe0e4d7e310cfcf4fe2b816778ca8",
-"dir_4acd5e2227a6bb546008cd90e1101325.html",
-"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html#a1a7dea8aee5fc278d409e204182eba39"
+"class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkData.html#af5397afcecfeba6158ee3471eea76e91",
+"functions_func_d.html",
+"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html#a98e39d4207d1f4308ea2eb0047367283"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

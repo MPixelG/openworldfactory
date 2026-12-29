@@ -1,10 +1,12 @@
 <map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.BuildDrawNodes" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.BuildDrawNodes">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,308,67"/>
-<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html#aa6fe68a6ed7dfe41e3b281b3d21cbd7e" title=" " alt="" coords="701,5,958,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="308,26,356,24,504,22,653,24,688,28,683,28,653,29,504,27,356,29,308,31"/>
-<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a89e330900f45f7588e01aaa69d175dee" title=" " alt="" coords="356,39,653,100"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="308,48,343,54,338,54,308,53"/>
-<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html#ab60ae43372fa9589bea63670a539dd6b" title=" " alt="" coords="1006,5,1264,67"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="959,34,993,36,988,36,959,39"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="653,52,683,51,688,51,654,57"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,91,308,153"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a5841bcc1e171bbd9eec7d0c3d5ed961b" title=" " alt="" coords="356,5,662,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="299,88,343,81,338,82,301,93"/>
+<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html#aa6fe68a6ed7dfe41e3b281b3d21cbd7e" title=" " alt="" coords="710,126,967,188"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="308,127,662,145,697,149,692,149,662,150,308,132"/>
+<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html#a89e330900f45f7588e01aaa69d175dee" title=" " alt="" coords="360,159,658,221"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="308,149,347,158,342,158,308,154"/>
+<area shape="rect" id="Node000004" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html#ab60ae43372fa9589bea63670a539dd6b" title=" " alt="" coords="1015,126,1273,188"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="968,154,1002,157,997,157,968,159"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="658,172,692,171,697,171,658,178"/>
 </map>

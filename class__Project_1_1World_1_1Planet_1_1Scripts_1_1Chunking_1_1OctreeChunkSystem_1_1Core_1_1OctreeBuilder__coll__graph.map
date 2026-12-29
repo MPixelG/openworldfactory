@@ -1,9 +1,11 @@
 <map id="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder" name="_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder">
-<area shape="rect" id="Node000001" title="Manages asynchronous octree building with job scheduling." alt="" coords="575,44,833,106"/>
-<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html" title="a struct that represents an octree. it contains a list of octree nodes and the min and max bounds of ..." alt="" coords="193,5,450,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="466,48,578,62,572,62,466,53"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html" title=" " alt="" coords="183,91,460,136"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="475,95,572,88,578,88,476,101"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="5,100,134,127"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="149,111,185,113,180,114,149,116"/>
+<area shape="rect" id="Node000001" title="Manages asynchronous octree building with job scheduling." alt="" coords="742,44,999,106"/>
+<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html" title="a struct that represents an octree. it contains a list of octree nodes and the min and max bounds of ..." alt="" coords="360,5,617,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="632,48,744,62,739,62,632,53"/>
+<area shape="rect" id="Node000003" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html" title=" " alt="" coords="350,91,627,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="642,95,744,88,739,88,643,101"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="47,69,175,97"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="190,87,351,101,347,104,191,92"/>
+<area shape="rect" id="Node000005" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html" title=" " alt="" coords="5,120,217,165"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="232,131,325,124,352,124,347,125,326,129,233,136"/>
 </map>

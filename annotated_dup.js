@@ -1,16 +1,9 @@
 var annotated_dup =
 [
     [ "_Project", "namespace__Project.html", [
-      [ "Dev", "namespace__Project_1_1Dev.html", [
-        [ "WorldGenDebug", "namespace__Project_1_1Dev_1_1WorldGenDebug.html", [
-          [ "Scripts", "namespace__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts.html", [
-            [ "HeightMapRenderer", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapRenderer.html", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapRenderer" ],
-            [ "WorldGenDebugVisualizer", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer" ]
-          ] ]
-        ] ]
-      ] ],
       [ "Gameplay", "namespace__Project_1_1Gameplay.html", [
-        [ "BasicCameraMovement", "class__Project_1_1Gameplay_1_1BasicCameraMovement.html", "class__Project_1_1Gameplay_1_1BasicCameraMovement" ]
+        [ "BasicCameraMovement", "class__Project_1_1Gameplay_1_1BasicCameraMovement.html", "class__Project_1_1Gameplay_1_1BasicCameraMovement" ],
+        [ "PlanetOrbitTransform", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform.html", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform" ]
       ] ],
       [ "Rendering", "namespace__Project_1_1Rendering.html", [
         [ "Debug", "namespace__Project_1_1Rendering_1_1Debug.html", [
@@ -95,8 +88,11 @@ var annotated_dup =
               [ "BurstSphericalNoiseClassificationJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob" ],
               [ "MinMaxValue", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue" ],
               [ "ParallelBurstSphericalNoiseSamplingJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob" ],
+              [ "FloatingIsland", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIsland.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIsland" ],
+              [ "FloatingIslandField", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField" ],
               [ "ParallelBurstSamplerSettings", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings" ],
               [ "BurstSphericalNoiseConfig", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig" ],
+              [ "TerrainInfo", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1TerrainInfo.html", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1TerrainInfo" ],
               [ "BurstSphericalNoiseGenerator", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html", null ]
             ] ]
           ] ]

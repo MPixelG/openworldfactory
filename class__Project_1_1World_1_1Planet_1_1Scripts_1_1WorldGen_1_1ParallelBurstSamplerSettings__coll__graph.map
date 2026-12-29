@@ -1,5 +1,7 @@
 <map id="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSamplerSettings" name="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSamplerSettings">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,283,126"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="80,5,208,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,47,146,82,142,79,142,51"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="27,123,304,168"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,134,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,51,150,122,145,123,88,56"/>
+<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html" title=" " alt="" coords="157,5,368,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,61,185,125,182,120,232,63"/>
 </map>

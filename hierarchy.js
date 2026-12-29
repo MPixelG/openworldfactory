@@ -17,6 +17,8 @@ var hierarchy =
       [ "_Project.World.Atmosphere.Shader.RenderTextureDebugger", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1RenderTextureDebugger.html", null ]
     ] ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.FieldData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1FieldData.html", null ],
+    [ "_Project.World.Planet.Scripts.WorldGen.FloatingIsland", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIsland.html", null ],
+    [ "_Project.World.Planet.Scripts.WorldGen.FloatingIslandField", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html", null ],
     [ "_Project.World.Atmosphere.Shader.AtmospherePass.FullscreenPassData", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass_1_1FullscreenPassData.html", null ],
     [ "IEquatable", null, [
       [ "_Project.World.Planet.Scripts.Chunking.Core.ChunkCoord", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkCoord.html", null ],
@@ -27,7 +29,6 @@ var hierarchy =
       [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core.BurstMeshGeneratorJob2", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1BurstMeshGeneratorJob2.html", null ]
     ] ],
     [ "IJobParallelFor", null, [
-      [ "_Project.Dev.WorldGenDebug.Scripts.HeightMapGenerator2D.BurstLatLongSamplingJob", "struct__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapGenerator2D_1_1BurstLatLongSamplingJob.html", null ],
       [ "_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html", null ],
       [ "_Project.World.Planet.Scripts.WorldGen.ParallelBurstSphericalNoiseSamplingJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html", null ]
     ] ],
@@ -36,9 +37,8 @@ var hierarchy =
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.MeshDataManaged", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1MeshDataManaged.html", null ],
     [ "_Project.World.Planet.Scripts.WorldGen.MinMaxValue", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1MinMaxValue.html", null ],
     [ "MonoBehaviour", null, [
-      [ "_Project.Dev.WorldGenDebug.Scripts.HeightMapRenderer", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1HeightMapRenderer.html", null ],
-      [ "_Project.Dev.WorldGenDebug.Scripts.WorldGenDebugVisualizer", "class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html", null ],
       [ "_Project.Gameplay.BasicCameraMovement", "class__Project_1_1Gameplay_1_1BasicCameraMovement.html", null ],
+      [ "_Project.Gameplay.PlanetOrbitTransform", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform.html", null ],
       [ "_Project.Rendering.Debug.BillboardText", "class__Project_1_1Rendering_1_1Debug_1_1BillboardText.html", null ],
       [ "_Project.World.Atmosphere.Shader.AtmosphereController", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html", null ],
       [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetSettings", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetSettings.html", null ],
@@ -76,6 +76,7 @@ var hierarchy =
     [ "_Project.World.Atmosphere.Shader.AtmospherePass.StarMapComputePassData", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass_1_1StarMapComputePassData.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Tables", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Tables.html", null ],
     [ "_Project.World.Planet.Scripts.Deprecated.TerrainFace", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1TerrainFace.html", null ],
+    [ "_Project.World.Planet.Scripts.WorldGen.TerrainInfo", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1TerrainInfo.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1TransitionCellData.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core.Triangle", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1Triangle.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.Voxel", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html", null ]

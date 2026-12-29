@@ -1,0 +1,11 @@
+<map id="_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator.ResolveLandMaterial" name="_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator.ResolveLandMaterial">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,91,293,152"/>
+<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a7e7197358d165d42cd9204c93e99c4d2" title=" " alt="" coords="341,5,628,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,88,348,70,343,73,274,93"/>
+<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a752b855456caa94c7de4205a6b1c2eb4" title=" " alt="" coords="341,91,628,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="292,119,328,121,322,122,293,124"/>
+<area shape="rect" id="Node000004" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a435ce33afd9b85ff97137cfed27af2b8" title=" " alt="" coords="341,176,628,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="273,150,348,171,343,172,273,156"/>
+<area shape="rect" id="Node000005" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a2b4bb99ee63a01b27eb4285df6c9d62e" title=" " alt="" coords="676,176,963,238"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="628,204,663,207,658,207,628,209"/>
+</map>

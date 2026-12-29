@@ -109,11 +109,13 @@ $(function(){initNavTree('struct__Project_1_1World_1_1Planet_1_1Scripts_1_1World
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob__coll__graph.png" border="0" usemap="#a__Project_8World_8Planet_8Scripts_8WorldGen_8BurstSphericalNoiseClassificationJob_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a__Project_8World_8Planet_8Scripts_8WorldGen_8BurstSphericalNoiseClassificationJob_coll__map" id="a__Project_8World_8Planet_8Scripts_8WorldGen_8BurstSphericalNoiseClassificationJob_coll__map">
-<area shape="rect" title=" " alt="" coords="5,123,332,168"/>
-<area shape="rect" title=" " alt="" coords="6,14,120,42"/>
-<area shape="poly" title=" " alt="" coords="86,50,151,122,146,123,84,55"/>
-<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html" title=" " alt="" coords="144,5,404,50"/>
-<area shape="poly" title=" " alt="" coords="247,61,190,125,187,120,242,62"/>
+<area shape="rect" title=" " alt="" coords="368,57,694,102"/>
+<area shape="rect" title=" " alt="" coords="79,5,192,33"/>
+<area shape="poly" title=" " alt="" coords="207,26,344,46,395,56,390,57,343,51,207,31"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html" title=" " alt="" coords="5,57,266,102"/>
+<area shape="poly" title=" " alt="" coords="281,77,370,79,364,80,282,82"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html" title=" " alt="" coords="30,126,241,171"/>
+<area shape="poly" title=" " alt="" coords="256,125,397,103,402,102,257,130"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -130,10 +132,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a3c75fff4b074eca610c6ce98f11ea284" id="r_a3c75fff4b074eca610c6ce98f11ea284"><td class="memItemLeft" align="right" valign="top">float3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c75fff4b074eca610c6ce98f11ea284">Max</a></td></tr>
 <tr class="memitem:ad03ce9aa08bf75680042e3817b523cf9" id="r_ad03ce9aa08bf75680042e3817b523cf9"><td class="memItemLeft" align="right" valign="top">byte&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad03ce9aa08bf75680042e3817b523cf9">MaxDepth</a></td></tr>
 <tr class="memitem:a9f11ab9623b8fa9af4638fcf0b21addc" id="r_a9f11ab9623b8fa9af4638fcf0b21addc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html">BurstSphericalNoiseConfig</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f11ab9623b8fa9af4638fcf0b21addc">Config</a></td></tr>
+<tr class="memitem:a8cee36c3869df5a4d051eaea73c4566e" id="r_a8cee36c3869df5a4d051eaea73c4566e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html">FloatingIslandField</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cee36c3869df5a4d051eaea73c4566e">Islands</a></td></tr>
+<tr class="memitem:a1412b249e7981401a3bf3e15e209c80c" id="r_a1412b249e7981401a3bf3e15e209c80c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1412b249e7981401a3bf3e15e209c80c">Safety</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a5778d4edf4e87a14ba432c9b9981ecd6" id="r_a5778d4edf4e87a14ba432c9b9981ecd6"><td class="memItemLeft" align="right" valign="top">readonly float3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5778d4edf4e87a14ba432c9b9981ecd6">ToWorldPos</a> (float3 min, float3 nodeSize, int index)</td></tr>
+<tr class="memitem:a4a2611d343ed137d368100f475a0d803" id="r_a4a2611d343ed137d368100f475a0d803"><td class="memItemLeft" align="right" valign="top">readonly bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a2611d343ed137d368100f475a0d803">NodeIntersectsIslands</a> (float3 nodeMin, float3 nodeMax, float minDistSq, float maxDistSq)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
@@ -162,57 +166,127 @@ Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">25</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   26</span>    {</div>
-<div class="line"><span class="lineno">   27</span>      <span class="keywordtype">float</span> minVal = <span class="keywordtype">float</span>.PositiveInfinity;</div>
-<div class="line"><span class="lineno">   28</span>      <span class="keywordtype">float</span> maxVal = <span class="keywordtype">float</span>.NegativeInfinity;</div>
-<div class="line"><span class="lineno">   29</span> </div>
-<div class="line"><span class="lineno">   30</span>      Morton128 morton = MortonCodes[mortonIndex];</div>
-<div class="line"><span class="lineno">   31</span>      <span class="keywordtype">byte</span> depth = morton.GetDepth();</div>
-<div class="line"><span class="lineno">   32</span> </div>
-<div class="line"><span class="lineno">   33</span>      <span class="keywordtype">int</span> logicalNodeSize = 1 &lt;&lt; (MaxDepth - depth);</div>
-<div class="line"><span class="lineno">   34</span>      <span class="keywordtype">int</span> maxOctreeSize = 1 &lt;&lt; MaxDepth;</div>
-<div class="line"><span class="lineno">   35</span>      float3 nodeSize = (Max - Min) * ((<span class="keywordtype">float</span>)logicalNodeSize / maxOctreeSize);</div>
-<div class="line"><span class="lineno">   36</span> </div>
-<div class="line"><span class="lineno">   37</span>      float3 localPos = morton.DecodeToCoord();</div>
-<div class="line"><span class="lineno">   38</span>      float3 pos = Min + localPos * nodeSize;</div>
+<p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">27</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   28</span>    {</div>
+<div class="line"><span class="lineno">   29</span>      Morton128 morton = MortonCodes[mortonIndex];</div>
+<div class="line"><span class="lineno">   30</span>      <span class="keywordtype">byte</span> depth = morton.GetDepth();</div>
+<div class="line"><span class="lineno">   31</span> </div>
+<div class="line"><span class="lineno">   32</span>      <span class="keywordtype">int</span> logicalNodeSize = 1 &lt;&lt; (MaxDepth - depth);</div>
+<div class="line"><span class="lineno">   33</span>      <span class="keywordtype">int</span> maxOctreeSize = 1 &lt;&lt; MaxDepth;</div>
+<div class="line"><span class="lineno">   34</span>      float3 nodeSize = (Max - Min) * ((<span class="keywordtype">float</span>)logicalNodeSize / maxOctreeSize);</div>
+<div class="line"><span class="lineno">   35</span> </div>
+<div class="line"><span class="lineno">   36</span>      float3 localPos = morton.DecodeToCoord();</div>
+<div class="line"><span class="lineno">   37</span>      float3 pos = Min + localPos * nodeSize;</div>
+<div class="line"><span class="lineno">   38</span>      float3 posMax = pos + nodeSize;</div>
 <div class="line"><span class="lineno">   39</span> </div>
-<div class="line"><span class="lineno">   40</span> </div>
-<div class="line"><span class="lineno">   41</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> index = 0; index &lt; Resolution * Resolution * Resolution; index++)</div>
-<div class="line"><span class="lineno">   42</span>      {</div>
-<div class="line"><span class="lineno">   43</span>        float3 worldPos = ToWorldPos(pos, nodeSize, index);</div>
-<div class="line"><span class="lineno">   44</span>        <span class="keywordtype">float</span> val = BurstSphericalNoiseGenerator.GenerateAt(worldPos, Config).Item1;</div>
-<div class="line"><span class="lineno">   45</span> </div>
-<div class="line"><span class="lineno">   46</span>        minVal = math.min(val, minVal);</div>
-<div class="line"><span class="lineno">   47</span>        maxVal = math.max(val, maxVal);</div>
-<div class="line"><span class="lineno">   48</span>      }</div>
-<div class="line"><span class="lineno">   49</span>      Results[mortonIndex] = <span class="keyword">new</span> MinMaxValue()</div>
-<div class="line"><span class="lineno">   50</span>      {</div>
+<div class="line"><span class="lineno">   40</span>      float3 closestPoint = math.clamp(float3.zero, pos, posMax);</div>
+<div class="line"><span class="lineno">   41</span>      float3 farthestPoint = math.max(math.abs(pos), math.abs(posMax));</div>
+<div class="line"><span class="lineno">   42</span>      <span class="keywordtype">float</span> minDistSq = math.lengthsq(closestPoint);</div>
+<div class="line"><span class="lineno">   43</span>      <span class="keywordtype">float</span> maxDistSq = math.lengthsq(farthestPoint);</div>
+<div class="line"><span class="lineno">   44</span> </div>
+<div class="line"><span class="lineno">   45</span>      <span class="keywordtype">float</span> innerRadius = BurstSphericalNoiseGenerator.GetInnerRadius(Config);</div>
+<div class="line"><span class="lineno">   46</span>      <span class="keywordflow">if</span> (maxDistSq &lt; innerRadius * innerRadius)</div>
+<div class="line"><span class="lineno">   47</span>      {</div>
+<div class="line"><span class="lineno">   48</span>        Results[mortonIndex] = <span class="keyword">new</span> MinMaxValue() { Min = <span class="keywordtype">float</span>.NegativeInfinity, Max = float.NegativeInfinity };</div>
+<div class="line"><span class="lineno">   49</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   50</span>      }</div>
 <div class="line"><span class="lineno">   51</span> </div>
-<div class="line"><span class="lineno">   52</span>        Min = minVal,</div>
-<div class="line"><span class="lineno">   53</span>        Max = maxVal</div>
-<div class="line"><span class="lineno">   54</span>      };</div>
-<div class="line"><span class="lineno">   55</span>    }</div>
+<div class="line"><span class="lineno">   52</span>      <span class="keywordtype">float</span> outerRadius = BurstSphericalNoiseGenerator.GetOuterRadius(Config);</div>
+<div class="line"><span class="lineno">   53</span>      <span class="keywordflow">if</span> (minDistSq &gt; outerRadius * outerRadius)</div>
+<div class="line"><span class="lineno">   54</span>      {</div>
+<div class="line"><span class="lineno">   55</span>        <span class="keywordflow">if</span> (!NodeIntersectsIslands(pos, posMax, minDistSq, maxDistSq))</div>
+<div class="line"><span class="lineno">   56</span>        {</div>
+<div class="line"><span class="lineno">   57</span>          Results[mortonIndex] = <span class="keyword">new</span> MinMaxValue() { Min = <span class="keywordtype">float</span>.PositiveInfinity, Max = float.PositiveInfinity };</div>
+<div class="line"><span class="lineno">   58</span>          <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   59</span>        }</div>
+<div class="line"><span class="lineno">   60</span>      }</div>
+<div class="line"><span class="lineno">   61</span> </div>
+<div class="line"><span class="lineno">   62</span>      <span class="keywordtype">int</span> resolution = Resolution &gt; 1 ? Resolution : 1;</div>
+<div class="line"><span class="lineno">   63</span>      <span class="keywordtype">int</span> sampleCount = resolution * resolution * resolution;</div>
+<div class="line"><span class="lineno">   64</span>      <span class="keywordtype">float</span> invStep = resolution &gt; 1 ? 1f / (resolution - 1) : 0f;</div>
+<div class="line"><span class="lineno">   65</span>      float3 step = nodeSize * invStep;</div>
+<div class="line"><span class="lineno">   66</span> </div>
+<div class="line"><span class="lineno">   67</span>      <span class="keywordtype">float</span> minVal = <span class="keywordtype">float</span>.PositiveInfinity;</div>
+<div class="line"><span class="lineno">   68</span>      <span class="keywordtype">float</span> maxVal = <span class="keywordtype">float</span>.NegativeInfinity;</div>
+<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   70</span>      <span class="keywordflow">if</span> (resolution == 1)</div>
+<div class="line"><span class="lineno">   71</span>      {</div>
+<div class="line"><span class="lineno">   72</span>        float3 worldPos = pos + nodeSize * 0.5f;</div>
+<div class="line"><span class="lineno">   73</span>        <span class="keywordtype">float</span> val = BurstSphericalNoiseGenerator.GenerateDensityAt(worldPos, Config, Islands);</div>
+<div class="line"><span class="lineno">   74</span>        minVal = val;</div>
+<div class="line"><span class="lineno">   75</span>        maxVal = val;</div>
+<div class="line"><span class="lineno">   76</span>      }</div>
+<div class="line"><span class="lineno">   77</span>      <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   78</span>      {</div>
+<div class="line"><span class="lineno">   79</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> index = 0; index &lt; sampleCount; index++)</div>
+<div class="line"><span class="lineno">   80</span>        {</div>
+<div class="line"><span class="lineno">   81</span>          <span class="keywordtype">int</span> x = index % resolution;</div>
+<div class="line"><span class="lineno">   82</span>          <span class="keywordtype">int</span> y = index / resolution % resolution;</div>
+<div class="line"><span class="lineno">   83</span>          <span class="keywordtype">int</span> z = index / (resolution * resolution);</div>
+<div class="line"><span class="lineno">   84</span>          float3 worldPos = <span class="keyword">new</span> float3(x, y, z) * step + pos;</div>
+<div class="line"><span class="lineno">   85</span> </div>
+<div class="line"><span class="lineno">   86</span>          <span class="keywordtype">float</span> val = BurstSphericalNoiseGenerator.GenerateDensityAt(worldPos, Config, Islands);</div>
+<div class="line"><span class="lineno">   87</span>          <span class="keywordflow">if</span> (val &lt; minVal) minVal = val;</div>
+<div class="line"><span class="lineno">   88</span>          <span class="keywordflow">if</span> (val &gt; maxVal) maxVal = val;</div>
+<div class="line"><span class="lineno">   89</span>        }</div>
+<div class="line"><span class="lineno">   90</span>      }</div>
+<div class="line"><span class="lineno">   91</span> </div>
+<div class="line"><span class="lineno">   92</span>      <span class="keywordtype">float</span> safety = resolution &gt; 1 ? math.max(Safety, 0f) * nodeSize.x * invStep : 0f;</div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>      Results[mortonIndex] = <span class="keyword">new</span> MinMaxValue()</div>
+<div class="line"><span class="lineno">   95</span>      {</div>
+<div class="line"><span class="lineno">   96</span>        Min = minVal - safety,</div>
+<div class="line"><span class="lineno">   97</span>        Max = maxVal + safety</div>
+<div class="line"><span class="lineno">   98</span>      };</div>
+<div class="line"><span class="lineno">   99</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00022">Config</a>, <a class="el" href="SphericalNoiseGenerator_8cs_source.html#l00008">_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator.GenerateAt()</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00019">Max</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00020">MaxDepth</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00018">Min</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00016">MortonCodes</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00014">Resolution</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00012">Results</a>, and <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00057">ToWorldPos()</a>.</p>
+<p class="reference">References <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00022">Config</a>, <a class="el" href="SphericalNoiseGenerator_8cs_source.html#l00042">_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator.GenerateDensityAt()</a>, <a class="el" href="SphericalNoiseGenerator_8cs_source.html#l00071">_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator.GetInnerRadius()</a>, <a class="el" href="SphericalNoiseGenerator_8cs_source.html#l00063">_Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseGenerator.GetOuterRadius()</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00023">Islands</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00019">Max</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00020">MaxDepth</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00018">Min</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00016">MortonCodes</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00101">NodeIntersectsIslands()</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00014">Resolution</a>, <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00012">Results</a>, and <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Safety</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-2-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a462fab040cbb38551255138340abc0f7_cgraph.png" border="0" usemap="#astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a462fab040cbb38551255138340abc0f7_cgraph" loading="lazy" alt=""/></div>
 <map name="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a462fab040cbb38551255138340abc0f7_cgraph" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a462fab040cbb38551255138340abc0f7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,48,312,110"/>
-<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#aef82546c479456b23856e87bfe908f52" title=" " alt="" coords="369,5,656,67"/>
-<area shape="poly" title=" " alt="" coords="312,58,356,55,351,56,313,63"/>
-<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html#a5778d4edf4e87a14ba432c9b9981ecd6" title=" " alt="" coords="360,91,666,152"/>
-<area shape="poly" title=" " alt="" coords="312,95,347,101,341,101,312,100"/>
+<area shape="rect" title=" " alt="" coords="5,543,312,604"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a4214577a250740f043ee555e063f26a8" title=" " alt="" coords="369,399,656,460"/>
+<area shape="poly" title=" " alt="" coords="235,540,423,465,419,468,238,544"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#aeac850130fea59d672d6a1aeba6b701a" title=" " alt="" coords="1049,517,1337,579"/>
+<area shape="poly" title=" " alt="" coords="312,567,1034,549,1033,555,312,572"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#ad54f09f5b8e255927be98303ee3ad022" title=" " alt="" coords="1049,603,1337,664"/>
+<area shape="poly" title=" " alt="" coords="312,580,1034,622,1033,627,312,585"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html#a4a2611d343ed137d368100f475a0d803" title=" " alt="" coords="360,636,666,698"/>
+<area shape="poly" title=" " alt="" coords="279,602,381,631,376,632,278,608"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#afc355f447b0d39a1becbdd313940032f" title=" " alt="" coords="714,347,1001,408"/>
+<area shape="poly" title=" " alt="" coords="656,405,701,401,696,402,658,410"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#abccedfaef80d2de7ed7a77d1f224ad8d" title=" " alt="" coords="1049,5,1337,67"/>
+<area shape="poly" title=" " alt="" coords="868,344,892,288,931,215,982,141,1013,107,1048,77,1052,77,1056,74,1051,81,1017,110,987,144,935,218,897,290,872,348"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#abb48f46c20114bce9d05575a171aa94b" title=" " alt="" coords="1049,91,1337,152"/>
+<area shape="poly" title=" " alt="" coords="877,344,905,303,945,254,993,204,1048,162,1055,161,1059,158,1051,166,997,208,949,258,910,306,880,348"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a0e1a0b60b195b35847ea6782e9ec044a" title=" " alt="" coords="1049,176,1337,238"/>
+<area shape="poly" title=" " alt="" coords="897,344,965,295,1048,247,1060,245,1064,243,1051,252,968,299,899,348"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a5b4d55d079cb30311a238b9f2ad9cc63" title=" " alt="" coords="1049,261,1337,323"/>
+<area shape="poly" title=" " alt="" coords="981,344,1057,327,1052,328,982,349"/>
+<area shape="poly" title=" " alt="" coords="899,406,968,456,1051,503,1065,511,1059,511,1048,508,965,460,898,412"/>
+<area shape="poly" title=" " alt="" coords="880,406,910,449,949,497,997,547,1051,589,1059,596,1054,595,1048,593,993,551,945,501,905,452,878,411"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#aca52974071c15d67022ba59678fcf72d" title=" " alt="" coords="1049,347,1337,408"/>
+<area shape="poly" title=" " alt="" coords="1001,375,1036,377,1031,378,1002,380"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a2296a7a84d3dfb1862f9310da08e20cc" title=" " alt="" coords="1049,432,1337,494"/>
+<area shape="poly" title=" " alt="" coords="981,406,1057,427,1051,428,981,412"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a7e7197358d165d42cd9204c93e99c4d2" title=" " alt="" coords="1385,347,1672,408"/>
+<area shape="poly" title=" " alt="" coords="1316,429,1387,413,1392,412,1317,434"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a752b855456caa94c7de4205a6b1c2eb4" title=" " alt="" coords="1385,432,1672,494"/>
+<area shape="poly" title=" " alt="" coords="1337,460,1372,463,1366,463,1337,465"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a435ce33afd9b85ff97137cfed27af2b8" title=" " alt="" coords="1385,517,1672,579"/>
+<area shape="poly" title=" " alt="" coords="1317,492,1392,513,1387,513,1317,497"/>
+<area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseGenerator.html#a2b4bb99ee63a01b27eb4285df6c9d62e" title=" " alt="" coords="1720,517,2007,579"/>
+<area shape="poly" title=" " alt="" coords="1672,546,1707,548,1702,548,1672,551"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a5778d4edf4e87a14ba432c9b9981ecd6" name="a5778d4edf4e87a14ba432c9b9981ecd6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5778d4edf4e87a14ba432c9b9981ecd6">&#9670;&#160;</a></span>ToWorldPos()</h2>
+<a id="a4a2611d343ed137d368100f475a0d803" name="a4a2611d343ed137d368100f475a0d803"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a2611d343ed137d368100f475a0d803">&#9670;&#160;</a></span>NodeIntersectsIslands()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -221,19 +295,24 @@ Private Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly float3 _Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob.ToWorldPos </td>
+          <td class="memname">readonly bool _Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob.NodeIntersectsIslands </td>
           <td>(</td>
-          <td class="paramtype">float3</td>          <td class="paramname"><span class="paramname"><em>min</em></span>, </td>
+          <td class="paramtype">float3</td>          <td class="paramname"><span class="paramname"><em>nodeMin</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float3</td>          <td class="paramname"><span class="paramname"><em>nodeSize</em></span>, </td>
+          <td class="paramtype">float3</td>          <td class="paramname"><span class="paramname"><em>nodeMax</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>minDistSq</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>maxDistSq</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -243,27 +322,35 @@ Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00057">57</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   58</span>    {</div>
-<div class="line"><span class="lineno">   59</span>      <span class="keywordtype">int</span> x = index % Resolution;</div>
-<div class="line"><span class="lineno">   60</span>      <span class="keywordtype">int</span> y = index / Resolution % Resolution;</div>
-<div class="line"><span class="lineno">   61</span>      <span class="keywordtype">int</span> z = index / (Resolution * Resolution);</div>
-<div class="line"><span class="lineno">   62</span> </div>
-<div class="line"><span class="lineno">   63</span>      <span class="keywordflow">if</span> (Resolution &lt;= 1) <span class="keywordflow">return</span> min + nodeSize * 0.5f;</div>
-<div class="line"><span class="lineno">   64</span> </div>
-<div class="line"><span class="lineno">   65</span>      float3 step = nodeSize / (Resolution - 1);</div>
-<div class="line"><span class="lineno">   66</span>      <span class="keywordflow">return</span> <span class="keyword">new</span> float3(x, y, z) * step + min;</div>
-<div class="line"><span class="lineno">   67</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00101">101</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  102</span>    {</div>
+<div class="line"><span class="lineno">  103</span>      <span class="keywordflow">if</span> (!Islands.IsCreated) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>      <span class="keywordtype">float</span> minRadius = Islands.MinRadius;</div>
+<div class="line"><span class="lineno">  106</span>      <span class="keywordtype">float</span> maxRadius = Islands.MaxRadius;</div>
+<div class="line"><span class="lineno">  107</span>      <span class="keywordflow">if</span> (maxDistSq &lt; minRadius * minRadius || minDistSq &gt; maxRadius * maxRadius) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; Islands.Islands.Length; i++)</div>
+<div class="line"><span class="lineno">  110</span>      {</div>
+<div class="line"><span class="lineno">  111</span>        FloatingIsland island = Islands.Islands[i];</div>
+<div class="line"><span class="lineno">  112</span>        float3 center = island.Center;</div>
+<div class="line"><span class="lineno">  113</span>        float3 closest = math.clamp(center, nodeMin, nodeMax);</div>
+<div class="line"><span class="lineno">  114</span>        <span class="keywordflow">if</span> (math.lengthsq(closest - center) &lt; island.BoundRadius * island.BoundRadius)</div>
+<div class="line"><span class="lineno">  115</span>          <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  116</span>      }</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  119</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00014">Resolution</a>.</p>
+<p class="reference">References <a class="el" href="FloatingIslands_8cs_source.html#l00017">_Project.World.Planet.Scripts.WorldGen.FloatingIsland.BoundRadius</a>, <a class="el" href="FloatingIslands_8cs_source.html#l00008">_Project.World.Planet.Scripts.WorldGen.FloatingIsland.Center</a>, and <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00023">Islands</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><img src="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a5778d4edf4e87a14ba432c9b9981ecd6_icgraph.png" border="0" usemap="#astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a5778d4edf4e87a14ba432c9b9981ecd6_icgraph" loading="lazy" alt=""/></div>
-<map name="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a5778d4edf4e87a14ba432c9b9981ecd6_icgraph" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a5778d4edf4e87a14ba432c9b9981ecd6_icgraph">
+<div class="center"><img src="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a4a2611d343ed137d368100f475a0d803_icgraph.png" border="0" usemap="#astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a4a2611d343ed137d368100f475a0d803_icgraph" loading="lazy" alt=""/></div>
+<map name="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a4a2611d343ed137d368100f475a0d803_icgraph" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob_a4a2611d343ed137d368100f475a0d803_icgraph">
 <area shape="rect" title=" " alt="" coords="360,5,666,67"/>
 <area shape="rect" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html#a462fab040cbb38551255138340abc0f7" title=" " alt="" coords="5,5,312,67"/>
 <area shape="poly" title=" " alt="" coords="342,36,312,39,312,34,347,36"/>
@@ -287,7 +374,25 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00022">22</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
+
+</div>
+</div>
+<a id="a8cee36c3869df5a4d051eaea73c4566e" name="a8cee36c3869df5a4d051eaea73c4566e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cee36c3869df5a4d051eaea73c4566e">&#9670;&#160;</a></span>Islands</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1FloatingIslandField.html">FloatingIslandField</a> _Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob.Islands</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00023">23</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>, and <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00101">NodeIntersectsIslands()</a>.</p>
 
 </div>
 </div>
@@ -305,7 +410,7 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00019">19</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 
 </div>
 </div>
@@ -323,7 +428,7 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00020">20</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 
 </div>
 </div>
@@ -341,7 +446,7 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00018">18</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 
 </div>
 </div>
@@ -359,7 +464,7 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00016">16</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 
 </div>
 </div>
@@ -377,7 +482,7 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00014">14</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>, and <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00057">ToWorldPos()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 
 </div>
 </div>
@@ -395,7 +500,25 @@ Private Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00012">12</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">Execute()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
+
+</div>
+</div>
+<a id="a1412b249e7981401a3bf3e15e209c80c" name="a1412b249e7981401a3bf3e15e209c80c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1412b249e7981401a3bf3e15e209c80c">&#9670;&#160;</a></span>Safety</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float _Project.World.Planet.Scripts.WorldGen.BurstSphericalNoiseClassificationJob.Safety</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00025">25</a> of file <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html">BurstSphericalNoiseClassificationJob.cs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="BurstSphericalNoiseClassificationJob_8cs_source.html#l00027">Execute()</a>.</p>
 
 </div>
 </div>

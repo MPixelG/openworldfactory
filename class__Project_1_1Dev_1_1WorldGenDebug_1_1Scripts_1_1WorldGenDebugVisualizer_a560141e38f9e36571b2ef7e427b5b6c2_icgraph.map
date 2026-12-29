@@ -1,9 +1,0 @@
-<map id="_Project.Dev.WorldGenDebug.Scripts.WorldGenDebugVisualizer.BuildNoiseConfig" name="_Project.Dev.WorldGenDebug.Scripts.WorldGenDebugVisualizer.BuildNoiseConfig">
-<area shape="rect" id="Node000001" title=" " alt="" coords="584,48,825,110"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html#af4e16a3c92067e943d2249fc0c565652" title=" " alt="" coords="295,5,536,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="566,59,537,57,537,51,571,59"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html#abc65d3fbe27d6292477f84de80db49a1" title="Manually regenerates the height map. Called automatically if autoUpdate is enabled." alt="" coords="295,91,536,152"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="571,99,537,106,536,101,566,99"/>
-<area shape="rect" id="Node000004" href="$class__Project_1_1Dev_1_1WorldGenDebug_1_1Scripts_1_1WorldGenDebugVisualizer.html#abc9ddb0c190a5e404f5aa781ab132d1b" title=" " alt="" coords="5,91,247,152"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="276,122,247,124,247,119,281,121"/>
-</map>

@@ -113,7 +113,7 @@ Properties</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a0de787ee230a7a6fdc3a03c9f3a8a50d" id="r_a0de787ee230a7a6fdc3a03c9f3a8a50d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0de787ee230a7a6fdc3a03c9f3a8a50d">EvaluateNode</a> (in <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html">Octree</a> octree, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> morton, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html">OctreeNode</a> node, int depth, float3 min, float3 size, in <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Context.html">Context</a> context)</td></tr>
+<tr class="memitem:a61b242dc6202bcfcd42cb42e1106f205" id="r_a61b242dc6202bcfcd42cb42e1106f205"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61b242dc6202bcfcd42cb42e1106f205">EvaluateNode</a> (in <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html">Octree</a> octree, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a> morton, <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html">OctreeNode</a> node, int depth, float3 min, float3 size, in <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_1_1Context.html">Context</a> context)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -210,11 +210,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00171">171</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  172</span>    {</div>
-<div class="line"><span class="lineno">  173</span>      float3 closest = math.clamp(point, boundsMin, boundsMax);</div>
-<div class="line"><span class="lineno">  174</span>      <span class="keywordflow">return</span> math.lengthsq(point - closest);</div>
-<div class="line"><span class="lineno">  175</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00183">183</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  184</span>    {</div>
+<div class="line"><span class="lineno">  185</span>      float3 closest = math.clamp(point, boundsMin, boundsMax);</div>
+<div class="line"><span class="lineno">  186</span>      <span class="keywordflow">return</span> math.lengthsq(point - closest);</div>
+<div class="line"><span class="lineno">  187</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>.</p>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -224,7 +224,7 @@ Private Attributes</h2></td></tr>
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a51533fe8bc92b8f9c28a34334f750687_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a51533fe8bc92b8f9c28a34334f750687_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a51533fe8bc92b8f9c28a34334f750687_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a51533fe8bc92b8f9c28a34334f750687_icgraph">
 <area shape="rect" title=" " alt="" coords="616,29,873,91"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a0de787ee230a7a6fdc3a03c9f3a8a50d" title=" " alt="" coords="311,29,568,91"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a61b242dc6202bcfcd42cb42e1106f205" title=" " alt="" coords="311,29,568,91"/>
 <area shape="poly" title=" " alt="" coords="597,60,569,63,569,58,603,60"/>
 <area shape="poly" title=" " alt="" coords="487,15,470,11,439,8,413,10,395,15,386,21,385,31,381,27,382,19,393,10,412,5,439,3,471,5,493,15"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a6b2c6f6108c47427f593385147647dd7" title=" " alt="" coords="5,29,263,91"/>
@@ -277,7 +277,7 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   78</span>      }</div>
 <div class="line"><span class="lineno">   79</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="LodSelector_8cs_source.html#l00047">_selected</a>, <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>, and <a class="el" href="LodSelector_8cs_source.html#l00158">TryGetNode()</a>.</p>
+<p class="reference">References <a class="el" href="LodSelector_8cs_source.html#l00047">_selected</a>, <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>, and <a class="el" href="LodSelector_8cs_source.html#l00170">TryGetNode()</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
@@ -285,7 +285,7 @@ Private Attributes</h2></td></tr>
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a6b2c6f6108c47427f593385147647dd7_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a6b2c6f6108c47427f593385147647dd7_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a6b2c6f6108c47427f593385147647dd7_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a6b2c6f6108c47427f593385147647dd7_cgraph">
 <area shape="rect" title=" " alt="" coords="5,135,263,196"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a0de787ee230a7a6fdc3a03c9f3a8a50d" title=" " alt="" coords="311,96,568,158"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a61b242dc6202bcfcd42cb42e1106f205" title=" " alt="" coords="311,96,568,158"/>
 <area shape="poly" title=" " alt="" coords="263,147,298,144,292,146,264,152"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a69d9dc9731368b0df2fbaece4f858901" title=" " alt="" coords="616,176,873,238"/>
 <area shape="poly" title=" " alt="" coords="263,172,602,195,600,200,263,177"/>
@@ -300,8 +300,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a0de787ee230a7a6fdc3a03c9f3a8a50d" name="a0de787ee230a7a6fdc3a03c9f3a8a50d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0de787ee230a7a6fdc3a03c9f3a8a50d">&#9670;&#160;</a></span>EvaluateNode()</h2>
+<a id="a61b242dc6202bcfcd42cb42e1106f205" name="a61b242dc6202bcfcd42cb42e1106f205"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b242dc6202bcfcd42cb42e1106f205">&#9670;&#160;</a></span>EvaluateNode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -310,7 +310,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.EvaluateNode </td>
+          <td class="memname">bool _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.LodSelector.EvaluateNode </td>
           <td>(</td>
           <td class="paramtype">in <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Octree.html">Octree</a></td>          <td class="paramname"><span class="paramname"><em>octree</em></span>, </td>
         </tr>
@@ -354,84 +354,96 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00081">81</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   89</span>    {</div>
-<div class="line"><span class="lineno">   90</span>      <span class="keywordflow">if</span> (node.State != <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>.Mixed) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   91</span> </div>
-<div class="line"><span class="lineno">   92</span>      float3 halfExtents = size * 0.5f;</div>
-<div class="line"><span class="lineno">   93</span>      float3 center = min + halfExtents;</div>
-<div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>      <span class="keywordflow">if</span> (!IsInsideFrustum(center, halfExtents, context.FrustumPlanes, context.Settings.FrustumMarginScale))</div>
-<div class="line"><span class="lineno">   96</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>      <span class="keywordtype">float</span> distanceSq = DistanceSqToBounds(context.CameraPosition, min, min + size);</div>
-<div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span>      <span class="keywordtype">float</span> maxRenderDistance = context.Settings.MaxRenderDistance;</div>
-<div class="line"><span class="lineno">  101</span>      <span class="keywordflow">if</span> (maxRenderDistance &gt; 0f &amp;&amp; distanceSq &gt; maxRenderDistance * maxRenderDistance)</div>
-<div class="line"><span class="lineno">  102</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  103</span> </div>
-<div class="line"><span class="lineno">  104</span>      <span class="keywordtype">int</span> maxDepth = octree.MaxDepth;</div>
-<div class="line"><span class="lineno">  105</span>      <span class="keywordflow">if</span> (context.Settings.MaxRenderDepth &gt; 0)</div>
-<div class="line"><span class="lineno">  106</span>        maxDepth = math.min(maxDepth, context.Settings.MaxRenderDepth);</div>
-<div class="line"><span class="lineno">  107</span> </div>
-<div class="line"><span class="lineno">  108</span>      <span class="keywordtype">bool</span> canSplit = depth &lt; maxDepth &amp;&amp; node.ChildMask != 0;</div>
-<div class="line"><span class="lineno">  109</span> </div>
-<div class="line"><span class="lineno">  110</span>      <span class="keywordtype">float</span> cells = math.max(1f, context.Settings.ChunkSize);</div>
-<div class="line"><span class="lineno">  111</span>      <span class="keywordtype">float</span> voxelWorldSize = size.x / cells;</div>
-<div class="line"><span class="lineno">  112</span>      <span class="keywordtype">float</span> distance = math.max(math.sqrt(distanceSq), context.Settings.MinDistance);</div>
-<div class="line"><span class="lineno">  113</span>      <span class="keywordtype">float</span> pixelError = voxelWorldSize / distance * context.ProjectionScale;</div>
-<div class="line"><span class="lineno">  114</span> </div>
-<div class="line"><span class="lineno">  115</span>      <span class="keywordtype">bool</span> wasSplit = _splitNodes.Contains(morton);</div>
-<div class="line"><span class="lineno">  116</span>      <span class="keywordtype">float</span> threshold = wasSplit</div>
-<div class="line"><span class="lineno">  117</span>          ? context.Settings.TargetPixelError * context.Settings.Hysteresis</div>
-<div class="line"><span class="lineno">  118</span>          : context.Settings.TargetPixelError;</div>
+<div class="line"><span class="lineno">   90</span>      <span class="keywordflow">if</span> (node.State != <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a>.Mixed)</div>
+<div class="line"><span class="lineno">   91</span>      {</div>
+<div class="line"><span class="lineno">   92</span>        _splitNodes.Remove(morton);</div>
+<div class="line"><span class="lineno">   93</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   94</span>      }</div>
+<div class="line"><span class="lineno">   95</span> </div>
+<div class="line"><span class="lineno">   96</span>      float3 halfExtents = size * 0.5f;</div>
+<div class="line"><span class="lineno">   97</span>      float3 center = min + halfExtents;</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span>      <span class="keywordflow">if</span> (!IsInsideFrustum(center, halfExtents, context.FrustumPlanes, context.Settings.FrustumMarginScale))</div>
+<div class="line"><span class="lineno">  100</span>      {</div>
+<div class="line"><span class="lineno">  101</span>        _splitNodes.Remove(morton);</div>
+<div class="line"><span class="lineno">  102</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  103</span>      }</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>      <span class="keywordtype">float</span> distanceSq = DistanceSqToBounds(context.CameraPosition, min, min + size);</div>
+<div class="line"><span class="lineno">  106</span> </div>
+<div class="line"><span class="lineno">  107</span>      <span class="keywordtype">float</span> maxRenderDistance = context.Settings.MaxRenderDistance;</div>
+<div class="line"><span class="lineno">  108</span>      <span class="keywordflow">if</span> (maxRenderDistance &gt; 0f &amp;&amp; distanceSq &gt; maxRenderDistance * maxRenderDistance)</div>
+<div class="line"><span class="lineno">  109</span>      {</div>
+<div class="line"><span class="lineno">  110</span>        _splitNodes.Remove(morton);</div>
+<div class="line"><span class="lineno">  111</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  112</span>      }</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>      <span class="keywordtype">int</span> maxDepth = octree.MaxDepth;</div>
+<div class="line"><span class="lineno">  115</span>      <span class="keywordflow">if</span> (context.Settings.MaxRenderDepth &gt; 0)</div>
+<div class="line"><span class="lineno">  116</span>        maxDepth = math.min(maxDepth, context.Settings.MaxRenderDepth);</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>      <span class="keywordtype">bool</span> canSplit = depth &lt; maxDepth &amp;&amp; node.ChildMask != 0;</div>
 <div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>      <span class="keywordtype">bool</span> shouldSplit = canSplit &amp;&amp; pixelError &gt; threshold;</div>
-<div class="line"><span class="lineno">  121</span> </div>
-<div class="line"><span class="lineno">  122</span>      <span class="keywordflow">if</span> (!shouldSplit)</div>
-<div class="line"><span class="lineno">  123</span>      {</div>
-<div class="line"><span class="lineno">  124</span>        _splitNodes.Remove(morton);</div>
-<div class="line"><span class="lineno">  125</span>        _selected.Add(morton);</div>
-<div class="line"><span class="lineno">  126</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  127</span>      }</div>
-<div class="line"><span class="lineno">  128</span> </div>
-<div class="line"><span class="lineno">  129</span>      _splitNodes.Add(morton);</div>
-<div class="line"><span class="lineno">  130</span> </div>
-<div class="line"><span class="lineno">  131</span>      <span class="keywordtype">bool</span> anyChildVisited = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  132</span>      float3 childSize = size * 0.5f;</div>
-<div class="line"><span class="lineno">  133</span> </div>
-<div class="line"><span class="lineno">  134</span>      <span class="keywordflow">for</span> (<span class="keywordtype">byte</span> i = 0; i &lt; 8; i++)</div>
-<div class="line"><span class="lineno">  135</span>      {</div>
-<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">if</span> ((node.ChildMask &amp; (1 &lt;&lt; i)) == 0) <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  137</span> </div>
-<div class="line"><span class="lineno">  138</span>        Morton128 childMorton = morton.AppendChild(i);</div>
-<div class="line"><span class="lineno">  139</span>        <span class="keywordflow">if</span> (!TryGetNode(in octree, childMorton, out OctreeNode childNode)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  120</span>      <span class="keywordtype">float</span> cells = math.max(1f, context.Settings.ChunkSize);</div>
+<div class="line"><span class="lineno">  121</span>      <span class="keywordtype">float</span> voxelWorldSize = size.x / cells;</div>
+<div class="line"><span class="lineno">  122</span>      <span class="keywordtype">float</span> distance = math.max(math.sqrt(distanceSq), context.Settings.MinDistance);</div>
+<div class="line"><span class="lineno">  123</span>      <span class="keywordtype">float</span> pixelError = voxelWorldSize / distance * context.ProjectionScale;</div>
+<div class="line"><span class="lineno">  124</span> </div>
+<div class="line"><span class="lineno">  125</span>      <span class="keywordtype">bool</span> wasSplit = _splitNodes.Contains(morton);</div>
+<div class="line"><span class="lineno">  126</span>      <span class="keywordtype">float</span> threshold = wasSplit</div>
+<div class="line"><span class="lineno">  127</span>          ? context.Settings.TargetPixelError * context.Settings.Hysteresis</div>
+<div class="line"><span class="lineno">  128</span>          : context.Settings.TargetPixelError;</div>
+<div class="line"><span class="lineno">  129</span> </div>
+<div class="line"><span class="lineno">  130</span>      <span class="keywordtype">bool</span> shouldSplit = canSplit &amp;&amp; pixelError &gt; threshold;</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span>      <span class="keywordflow">if</span> (!shouldSplit)</div>
+<div class="line"><span class="lineno">  133</span>      {</div>
+<div class="line"><span class="lineno">  134</span>        _splitNodes.Remove(morton);</div>
+<div class="line"><span class="lineno">  135</span>        _selected.Add(morton);</div>
+<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  137</span>      }</div>
+<div class="line"><span class="lineno">  138</span> </div>
+<div class="line"><span class="lineno">  139</span>      _splitNodes.Add(morton);</div>
 <div class="line"><span class="lineno">  140</span> </div>
-<div class="line"><span class="lineno">  141</span>        float3 childMin = min + <span class="keyword">new</span> float3(</div>
-<div class="line"><span class="lineno">  142</span>            (i &amp; 1) != 0 ? childSize.x : 0f,</div>
-<div class="line"><span class="lineno">  143</span>            (i &amp; 2) != 0 ? childSize.y : 0f,</div>
-<div class="line"><span class="lineno">  144</span>            (i &amp; 4) != 0 ? childSize.z : 0f);</div>
-<div class="line"><span class="lineno">  145</span> </div>
-<div class="line"><span class="lineno">  146</span>        EvaluateNode(in octree, childMorton, childNode, depth + 1, childMin, childSize, in context);</div>
-<div class="line"><span class="lineno">  147</span>        anyChildVisited = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  148</span>      }</div>
-<div class="line"><span class="lineno">  149</span> </div>
-<div class="line"><span class="lineno">  150</span>      <span class="keywordflow">if</span> (!anyChildVisited)</div>
-<div class="line"><span class="lineno">  151</span>      {</div>
-<div class="line"><span class="lineno">  152</span>        _splitNodes.Remove(morton);</div>
-<div class="line"><span class="lineno">  153</span>        _selected.Add(morton);</div>
-<div class="line"><span class="lineno">  154</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  155</span>      }</div>
-<div class="line"><span class="lineno">  156</span>    }</div>
+<div class="line"><span class="lineno">  141</span>      <span class="keywordtype">bool</span> anyChildSelected = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  142</span>      float3 childSize = size * 0.5f;</div>
+<div class="line"><span class="lineno">  143</span> </div>
+<div class="line"><span class="lineno">  144</span>      <span class="keywordflow">for</span> (<span class="keywordtype">byte</span> i = 0; i &lt; 8; i++)</div>
+<div class="line"><span class="lineno">  145</span>      {</div>
+<div class="line"><span class="lineno">  146</span>        <span class="keywordflow">if</span> ((node.ChildMask &amp; (1 &lt;&lt; i)) == 0) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  147</span> </div>
+<div class="line"><span class="lineno">  148</span>        Morton128 childMorton = morton.AppendChild(i);</div>
+<div class="line"><span class="lineno">  149</span>        <span class="keywordflow">if</span> (!TryGetNode(in octree, childMorton, out OctreeNode childNode)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>        float3 childMin = min + <span class="keyword">new</span> float3(</div>
+<div class="line"><span class="lineno">  152</span>            (i &amp; 1) != 0 ? childSize.x : 0f,</div>
+<div class="line"><span class="lineno">  153</span>            (i &amp; 2) != 0 ? childSize.y : 0f,</div>
+<div class="line"><span class="lineno">  154</span>            (i &amp; 4) != 0 ? childSize.z : 0f);</div>
+<div class="line"><span class="lineno">  155</span> </div>
+<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">if</span> (EvaluateNode(in octree, childMorton, childNode, depth + 1, childMin, childSize, in context))</div>
+<div class="line"><span class="lineno">  157</span>          anyChildSelected = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  158</span>      }</div>
+<div class="line"><span class="lineno">  159</span> </div>
+<div class="line"><span class="lineno">  160</span>      <span class="keywordflow">if</span> (!anyChildSelected)</div>
+<div class="line"><span class="lineno">  161</span>      {</div>
+<div class="line"><span class="lineno">  162</span>        _splitNodes.Remove(morton);</div>
+<div class="line"><span class="lineno">  163</span>        _selected.Add(morton);</div>
+<div class="line"><span class="lineno">  164</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  165</span>      }</div>
+<div class="line"><span class="lineno">  166</span> </div>
+<div class="line"><span class="lineno">  167</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  168</span>    }</div>
 <div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_html_ac78846f4b47a61aebfd3cfea48b7de4b"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNodeState</a></div><div class="ttdeci">OctreeNodeState</div><div class="ttdef"><b>Definition</b> <a href="OctreeNode_8cs_source.html#l00046">OctreeNode.cs:47</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="LodSelector_8cs_source.html#l00047">_selected</a>, <a class="el" href="LodSelector_8cs_source.html#l00049">_splitNodes</a>, <a class="el" href="OctreeNode_8cs_source.html#l00033">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.ChildMask</a>, <a class="el" href="LodSelector_8cs_source.html#l00171">DistanceSqToBounds()</a>, <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>, <a class="el" href="LodSelector_8cs_source.html#l00177">IsInsideFrustum()</a>, <a class="el" href="OctreeNode_8cs_source.html#l00043">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.State</a>, and <a class="el" href="LodSelector_8cs_source.html#l00158">TryGetNode()</a>.</p>
+<p class="reference">References <a class="el" href="LodSelector_8cs_source.html#l00047">_selected</a>, <a class="el" href="LodSelector_8cs_source.html#l00049">_splitNodes</a>, <a class="el" href="OctreeNode_8cs_source.html#l00033">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.ChildMask</a>, <a class="el" href="LodSelector_8cs_source.html#l00183">DistanceSqToBounds()</a>, <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>, <a class="el" href="LodSelector_8cs_source.html#l00189">IsInsideFrustum()</a>, <a class="el" href="OctreeNode_8cs_source.html#l00043">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.State</a>, and <a class="el" href="LodSelector_8cs_source.html#l00170">TryGetNode()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="LodSelector_8cs_source.html#l00065">Evaluate()</a>, and <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>.</p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_cgraph">
+<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_cgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_cgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_cgraph">
 <area shape="rect" title=" " alt="" coords="5,91,263,152"/>
 <area shape="poly" title=" " alt="" coords="75,90,76,80,87,71,107,66,134,64,166,67,187,76,182,77,165,72,134,69,107,71,90,76,81,83,80,91"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a51533fe8bc92b8f9c28a34334f750687" title=" " alt="" coords="311,5,568,67"/>
@@ -446,8 +458,8 @@ Private Attributes</h2></td></tr>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-4-content" class="dyncontent" style="display:none;">
-<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_icgraph" loading="lazy" alt=""/></div>
-<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a0de787ee230a7a6fdc3a03c9f3a8a50d_icgraph">
+<div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_a61b242dc6202bcfcd42cb42e1106f205_icgraph">
 <area shape="rect" title=" " alt="" coords="311,29,568,91"/>
 <area shape="poly" title=" " alt="" coords="487,15,470,11,439,8,413,10,395,15,386,21,385,31,381,27,382,19,393,10,412,5,439,3,471,5,493,15"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a6b2c6f6108c47427f593385147647dd7" title=" " alt="" coords="5,29,263,91"/>
@@ -494,31 +506,31 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00177">177</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  178</span>    {</div>
-<div class="line"><span class="lineno">  179</span>      <span class="keywordflow">if</span> (planes == <span class="keyword">null</span>) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  180</span> </div>
-<div class="line"><span class="lineno">  181</span>      float3 extents = halfExtents * marginScale;</div>
-<div class="line"><span class="lineno">  182</span> </div>
-<div class="line"><span class="lineno">  183</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; planes.Length; i++)</div>
-<div class="line"><span class="lineno">  184</span>      {</div>
-<div class="line"><span class="lineno">  185</span>        Plane plane = planes[i];</div>
-<div class="line"><span class="lineno">  186</span>        <span class="keywordtype">float</span> nx = plane.normal.x;</div>
-<div class="line"><span class="lineno">  187</span>        <span class="keywordtype">float</span> ny = plane.normal.y;</div>
-<div class="line"><span class="lineno">  188</span>        <span class="keywordtype">float</span> nz = plane.normal.z;</div>
-<div class="line"><span class="lineno">  189</span> </div>
-<div class="line"><span class="lineno">  190</span>        <span class="keywordtype">float</span> projectedRadius =</div>
-<div class="line"><span class="lineno">  191</span>            math.abs(nx) * extents.x +</div>
-<div class="line"><span class="lineno">  192</span>            math.abs(ny) * extents.y +</div>
-<div class="line"><span class="lineno">  193</span>            math.abs(nz) * extents.z;</div>
+<p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00189">189</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  190</span>    {</div>
+<div class="line"><span class="lineno">  191</span>      <span class="keywordflow">if</span> (planes == <span class="keyword">null</span>) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  192</span> </div>
+<div class="line"><span class="lineno">  193</span>      float3 extents = halfExtents * marginScale;</div>
 <div class="line"><span class="lineno">  194</span> </div>
-<div class="line"><span class="lineno">  195</span>        <span class="keywordtype">float</span> planeDistance = nx * center.x + ny * center.y + nz * center.z + plane.distance;</div>
-<div class="line"><span class="lineno">  196</span> </div>
-<div class="line"><span class="lineno">  197</span>        <span class="keywordflow">if</span> (planeDistance &lt; -projectedRadius) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  198</span>      }</div>
-<div class="line"><span class="lineno">  199</span> </div>
-<div class="line"><span class="lineno">  200</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  201</span>    }</div>
+<div class="line"><span class="lineno">  195</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; planes.Length; i++)</div>
+<div class="line"><span class="lineno">  196</span>      {</div>
+<div class="line"><span class="lineno">  197</span>        Plane plane = planes[i];</div>
+<div class="line"><span class="lineno">  198</span>        <span class="keywordtype">float</span> nx = plane.normal.x;</div>
+<div class="line"><span class="lineno">  199</span>        <span class="keywordtype">float</span> ny = plane.normal.y;</div>
+<div class="line"><span class="lineno">  200</span>        <span class="keywordtype">float</span> nz = plane.normal.z;</div>
+<div class="line"><span class="lineno">  201</span> </div>
+<div class="line"><span class="lineno">  202</span>        <span class="keywordtype">float</span> projectedRadius =</div>
+<div class="line"><span class="lineno">  203</span>            math.abs(nx) * extents.x +</div>
+<div class="line"><span class="lineno">  204</span>            math.abs(ny) * extents.y +</div>
+<div class="line"><span class="lineno">  205</span>            math.abs(nz) * extents.z;</div>
+<div class="line"><span class="lineno">  206</span> </div>
+<div class="line"><span class="lineno">  207</span>        <span class="keywordtype">float</span> planeDistance = nx * center.x + ny * center.y + nz * center.z + plane.distance;</div>
+<div class="line"><span class="lineno">  208</span> </div>
+<div class="line"><span class="lineno">  209</span>        <span class="keywordflow">if</span> (planeDistance &lt; -projectedRadius) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  210</span>      }</div>
+<div class="line"><span class="lineno">  211</span> </div>
+<div class="line"><span class="lineno">  212</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  213</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">Referenced by <a class="el" href="LodSelector_8cs_source.html#l00081">EvaluateNode()</a>.</p>
 <div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
@@ -528,7 +540,7 @@ Private Attributes</h2></td></tr>
 <div class="center"><img src="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_ab3890e598c332eee5e9f919736d5e79d_icgraph.png" border="0" usemap="#aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_ab3890e598c332eee5e9f919736d5e79d_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_ab3890e598c332eee5e9f919736d5e79d_icgraph" id="aclass__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector_ab3890e598c332eee5e9f919736d5e79d_icgraph">
 <area shape="rect" title=" " alt="" coords="616,29,873,91"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a0de787ee230a7a6fdc3a03c9f3a8a50d" title=" " alt="" coords="311,29,568,91"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a61b242dc6202bcfcd42cb42e1106f205" title=" " alt="" coords="311,29,568,91"/>
 <area shape="poly" title=" " alt="" coords="597,60,569,63,569,58,603,60"/>
 <area shape="poly" title=" " alt="" coords="487,15,470,11,439,8,413,10,395,15,386,21,385,31,381,27,382,19,393,10,412,5,439,3,471,5,493,15"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a6b2c6f6108c47427f593385147647dd7" title=" " alt="" coords="5,29,263,91"/>
@@ -603,18 +615,18 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00158">158</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  159</span>    {</div>
-<div class="line"><span class="lineno">  160</span>      Morton128 key = <span class="keyword">new</span>(morton.Low, morton.High);</div>
-<div class="line"><span class="lineno">  161</span>      <span class="keywordflow">if</span> (!octree.IndexLookup.TryGetValue(key, out <span class="keywordtype">int</span> index) || (uint)index &gt;= (uint)octree.Nodes.Length)</div>
-<div class="line"><span class="lineno">  162</span>      {</div>
-<div class="line"><span class="lineno">  163</span>        node = <span class="keywordflow">default</span>;</div>
-<div class="line"><span class="lineno">  164</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  165</span>      }</div>
-<div class="line"><span class="lineno">  166</span> </div>
-<div class="line"><span class="lineno">  167</span>      node = octree.Nodes[index];</div>
-<div class="line"><span class="lineno">  168</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  169</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="LodSelector_8cs_source.html#l00170">170</a> of file <a class="el" href="LodSelector_8cs_source.html">LodSelector.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  171</span>    {</div>
+<div class="line"><span class="lineno">  172</span>      Morton128 key = <span class="keyword">new</span>(morton.Low, morton.High);</div>
+<div class="line"><span class="lineno">  173</span>      <span class="keywordflow">if</span> (!octree.IndexLookup.TryGetValue(key, out <span class="keywordtype">int</span> index) || (uint)index &gt;= (uint)octree.Nodes.Length)</div>
+<div class="line"><span class="lineno">  174</span>      {</div>
+<div class="line"><span class="lineno">  175</span>        node = <span class="keywordflow">default</span>;</div>
+<div class="line"><span class="lineno">  176</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  177</span>      }</div>
+<div class="line"><span class="lineno">  178</span> </div>
+<div class="line"><span class="lineno">  179</span>      node = octree.Nodes[index];</div>
+<div class="line"><span class="lineno">  180</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  181</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="Morton_8cs_source.html#l00011">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Morton128.High</a>, and <a class="el" href="Morton_8cs_source.html#l00010">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.Morton128.Low</a>.</p>
 
@@ -628,7 +640,7 @@ Private Attributes</h2></td></tr>
 <area shape="rect" title=" " alt="" coords="616,5,873,67"/>
 <area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a6b2c6f6108c47427f593385147647dd7" title=" " alt="" coords="5,5,263,67"/>
 <area shape="poly" title=" " alt="" coords="598,17,568,17,439,12,311,17,263,21,263,16,311,12,439,7,568,12,603,17"/>
-<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a0de787ee230a7a6fdc3a03c9f3a8a50d" title=" " alt="" coords="311,51,568,112"/>
+<area shape="rect" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1LodSelector.html#a61b242dc6202bcfcd42cb42e1106f205" title=" " alt="" coords="311,51,568,112"/>
 <area shape="poly" title=" " alt="" coords="603,57,569,65,568,60,598,58"/>
 <area shape="poly" title=" " alt="" coords="292,60,263,58,263,53,298,60"/>
 <area shape="poly" title=" " alt="" coords="487,36,470,32,439,29,413,31,395,36,386,43,385,52,381,49,382,40,393,31,412,26,439,24,471,27,493,37"/>

@@ -1,5 +1,7 @@
 <map id="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSamplerSettings.CreateMinMaxSamplers" name="_Project.World.Planet.Scripts.WorldGen.ParallelBurstSamplerSettings.CreateMinMaxSamplers">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,287,67"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html#ab984c8ef0cadf1ee56e9e2f19c2f6262" title=" " alt="" coords="335,5,616,67"/>
+<area shape="rect" id="Node000002" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSamplerSettings.html#afedc1f2db48b409d47f775929764e5b5" title=" " alt="" coords="335,5,616,67"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="287,34,322,36,317,36,287,39"/>
+<area shape="rect" id="Node000003" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html#a232dffaebaec4bc18da3b660f11a9666" title=" " alt="" coords="664,5,928,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="616,34,651,36,646,36,616,39"/>
 </map>
