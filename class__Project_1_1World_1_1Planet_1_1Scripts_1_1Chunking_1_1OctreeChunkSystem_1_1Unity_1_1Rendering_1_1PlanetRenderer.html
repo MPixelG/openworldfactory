@@ -183,7 +183,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a627ad77a3d5286e2ad1051149c418a82" id="r_a627ad77a3d5286e2ad1051149c418a82"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a627ad77a3d5286e2ad1051149c418a82">drawGizmosPoints</a> = true</td></tr>
 <tr class="memitem:aa345eb38ab55cd29765cbd2d7bf66c18" id="r_aa345eb38ab55cd29765cbd2d7bf66c18"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa345eb38ab55cd29765cbd2d7bf66c18">drawGizmosOutlines</a> = true</td></tr>
 <tr class="memitem:a0590456ead5cf50aad031f55795ccee9" id="r_a0590456ead5cf50aad031f55795ccee9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0590456ead5cf50aad031f55795ccee9">drawMesh</a> = true</td></tr>
-<tr class="memitem:a9eeacf4a0908408bdae870b78edb365a" id="r_a9eeacf4a0908408bdae870b78edb365a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eeacf4a0908408bdae870b78edb365a">maxCachedChunks</a> = 5120</td></tr>
+<tr class="memitem:a9eeacf4a0908408bdae870b78edb365a" id="r_a9eeacf4a0908408bdae870b78edb365a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eeacf4a0908408bdae870b78edb365a">maxCachedChunks</a> = 51200</td></tr>
 <tr class="memitem:abf664927df5b3035be9a30a07075adb5" id="r_abf664927df5b3035be9a30a07075adb5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf664927df5b3035be9a30a07075adb5">maxCachedMeshMegabytes</a> = 5120</td></tr>
 <tr class="memitem:a87b6258c4692c61fd89c6f80d42f6830" id="r_a87b6258c4692c61fd89c6f80d42f6830"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1MaterialDatabase.html">MaterialDatabase</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87b6258c4692c61fd89c6f80d42f6830">_materialDatabase</a></td></tr>
 <tr class="memitem:aa50d69e647e13d20368b206ed8d4f3b6" id="r_aa50d69e647e13d20368b206ed8d4f3b6"><td class="memItemLeft" align="right" valign="top">readonly Dictionary&lt; <a class="el" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1Morton128.html">Morton128</a>, Mesh &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa50d69e647e13d20368b206ed8d4f3b6">_chunkMeshes</a> = new()</td></tr>
@@ -681,7 +681,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  199</span>      <span class="keywordflow">else</span> DestroyImmediate(mesh);</div>
 <div class="line"><span class="lineno">  200</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>.</p>
 <div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary" style="display:block;">
 </div>
@@ -771,18 +771,22 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">  589</span>            worldBounds = chunkBounds</div>
 <div class="line"><span class="lineno">  590</span>          };</div>
 <div class="line"><span class="lineno">  591</span> </div>
-<div class="line"><span class="lineno">  592</span>          Graphics.RenderMesh(</div>
-<div class="line"><span class="lineno">  593</span>              renderParams,</div>
-<div class="line"><span class="lineno">  594</span>              mesh,</div>
-<div class="line"><span class="lineno">  595</span>              submeshIndex,</div>
-<div class="line"><span class="lineno">  596</span>              Matrix4x4.Translate(<span class="keyword">new</span> <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>(worldPos.x, worldPos.y, worldPos.z))</div>
-<div class="line"><span class="lineno">  597</span>          );</div>
-<div class="line"><span class="lineno">  598</span>          drawCalls++;</div>
-<div class="line"><span class="lineno">  599</span>        }</div>
-<div class="line"><span class="lineno">  600</span>      }</div>
-<div class="line"><span class="lineno">  601</span> </div>
-<div class="line"><span class="lineno">  602</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log($<span class="stringliteral">&quot;Draw Calls: {drawCalls}&quot;</span>);</div>
-<div class="line"><span class="lineno">  603</span>    }</div>
+<div class="line"><span class="lineno">  592</span> </div>
+<div class="line"><span class="lineno">  593</span> </div>
+<div class="line"><span class="lineno">  594</span> </div>
+<div class="line"><span class="lineno">  595</span> </div>
+<div class="line"><span class="lineno">  596</span>          Graphics.RenderMesh(</div>
+<div class="line"><span class="lineno">  597</span>              renderParams,</div>
+<div class="line"><span class="lineno">  598</span>              mesh,</div>
+<div class="line"><span class="lineno">  599</span>              submeshIndex,</div>
+<div class="line"><span class="lineno">  600</span>              Matrix4x4.Translate(<span class="keyword">new</span> <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>(worldPos.x, worldPos.y, worldPos.z))</div>
+<div class="line"><span class="lineno">  601</span>          );</div>
+<div class="line"><span class="lineno">  602</span>          drawCalls++;</div>
+<div class="line"><span class="lineno">  603</span>        }</div>
+<div class="line"><span class="lineno">  604</span>      }</div>
+<div class="line"><span class="lineno">  605</span> </div>
+<div class="line"><span class="lineno">  606</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log($<span class="stringliteral">&quot;Draw Calls: {drawCalls}&quot;</span>);</div>
+<div class="line"><span class="lineno">  607</span>    }</div>
 <div class="ttc" id="aMeshData_8cs_html_af3326292fdd04d2b384b6d781d9594f6"><div class="ttname"><a href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a></div><div class="ttdeci">UnityEngine.Vector3 Vector3</div><div class="ttdef"><b>Definition</b> <a href="MeshData_8cs_source.html#l00004">MeshData.cs:4</a></div></div>
 <div class="ttc" id="aPlanetManager_8cs_html_a0100be52d45f14348918ea69ec09f959"><div class="ttname"><a href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a></div><div class="ttdeci">UnityEngine.Debug Debug</div><div class="ttdef"><b>Definition</b> <a href="PlanetManager_8cs_source.html#l00009">PlanetManager.cs:9</a></div></div>
 <div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials_html_abc8e3d69cbb4f356ed131432dc31349b"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1Materials.html#abc8e3d69cbb4f356ed131432dc31349b">_Project.World.Planet.Scripts.MarchingCubes.Materials.VoxelMaterial</a></div><div class="ttdeci">VoxelMaterial</div><div class="ttdef"><b>Definition</b> <a href="VoxelMaterial_8cs_source.html#l00003">VoxelMaterial.cs:4</a></div></div>
@@ -1004,7 +1008,7 @@ Static Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="PlanetRenderer_8cs_source.html#l00050">_cachedMeshBytes</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00047">_chunkMeshes</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00057">_emptyChunks</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00049">_lastUsedFrame</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00048">_meshBytes</a>, <a class="el" href="OctreeChunkSystem_2Data_2ChunkChange_8cs_source.html#l00007">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkChange.ChangeType</a>, <a class="el" href="OctreeChunkSystem_2Data_2ChunkChange_8cs_source.html#l00008">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkChange.MortonCode</a>, <a class="el" href="OctreeChunkSystem_2Data_2ChunkChange_8cs_source.html#l00009">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkChange.Payload</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00091">SetPlanetManager()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00091">SetPlanetManager()</a>.</p>
 <div id="dynsection-13" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary" style="display:block;">
 </div>
@@ -1057,24 +1061,24 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00651">651</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  652</span>    {</div>
-<div class="line"><span class="lineno">  653</span>      <span class="keywordflow">if</span> (_planetManager != <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  654</span>      {</div>
-<div class="line"><span class="lineno">  655</span>        _planetManager.ChunkChange -= OnChunkChange;</div>
-<div class="line"><span class="lineno">  656</span>        _planetManager.Dispose();</div>
-<div class="line"><span class="lineno">  657</span>        _planetManager = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  658</span>      }</div>
-<div class="line"><span class="lineno">  659</span> </div>
-<div class="line"><span class="lineno">  660</span>      <span class="keywordflow">foreach</span> (Mesh mesh <span class="keywordflow">in</span> _chunkMeshes.Values)</div>
-<div class="line"><span class="lineno">  661</span>        DestroyMesh(mesh);</div>
-<div class="line"><span class="lineno">  662</span>      _chunkMeshes.Clear();</div>
-<div class="line"><span class="lineno">  663</span>      _meshBytes.Clear();</div>
-<div class="line"><span class="lineno">  664</span>      _lastUsedFrame.Clear();</div>
-<div class="line"><span class="lineno">  665</span>      _lastDrawNodes.Clear();</div>
-<div class="line"><span class="lineno">  666</span>      _emptyChunks.Clear();</div>
-<div class="line"><span class="lineno">  667</span>      _cachedMeshBytes = 0;</div>
-<div class="line"><span class="lineno">  668</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00655">655</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  656</span>    {</div>
+<div class="line"><span class="lineno">  657</span>      <span class="keywordflow">if</span> (_planetManager != <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  658</span>      {</div>
+<div class="line"><span class="lineno">  659</span>        _planetManager.ChunkChange -= OnChunkChange;</div>
+<div class="line"><span class="lineno">  660</span>        _planetManager.Dispose();</div>
+<div class="line"><span class="lineno">  661</span>        _planetManager = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  662</span>      }</div>
+<div class="line"><span class="lineno">  663</span> </div>
+<div class="line"><span class="lineno">  664</span>      <span class="keywordflow">foreach</span> (Mesh mesh <span class="keywordflow">in</span> _chunkMeshes.Values)</div>
+<div class="line"><span class="lineno">  665</span>        DestroyMesh(mesh);</div>
+<div class="line"><span class="lineno">  666</span>      _chunkMeshes.Clear();</div>
+<div class="line"><span class="lineno">  667</span>      _meshBytes.Clear();</div>
+<div class="line"><span class="lineno">  668</span>      _lastUsedFrame.Clear();</div>
+<div class="line"><span class="lineno">  669</span>      _lastDrawNodes.Clear();</div>
+<div class="line"><span class="lineno">  670</span>      _emptyChunks.Clear();</div>
+<div class="line"><span class="lineno">  671</span>      _cachedMeshBytes = 0;</div>
+<div class="line"><span class="lineno">  672</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="PlanetRenderer_8cs_source.html#l00050">_cachedMeshBytes</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00047">_chunkMeshes</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00057">_emptyChunks</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00056">_lastDrawNodes</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00049">_lastUsedFrame</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00048">_meshBytes</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00014">_planetManager</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00194">DestroyMesh()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>.</p>
 <div id="dynsection-15" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
@@ -1119,51 +1123,51 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00605">605</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  606</span>    {</div>
-<div class="line"><span class="lineno">  607</span>      <span class="keywordflow">if</span> (_planetManager == <span class="keyword">null</span> || (!drawGizmosPoints &amp;&amp; !drawGizmosOutlines))</div>
-<div class="line"><span class="lineno">  608</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  609</span> </div>
-<div class="line"><span class="lineno">  610</span>      <span class="keywordtype">int</span> maxDepth = _planetManager.Octree.MaxDepth;</div>
-<div class="line"><span class="lineno">  611</span>      float3 min = _planetManager.Octree.Min;</div>
-<div class="line"><span class="lineno">  612</span>      float3 max = _planetManager.Octree.Max;</div>
+<p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00609">609</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  610</span>    {</div>
+<div class="line"><span class="lineno">  611</span>      <span class="keywordflow">if</span> (_planetManager == <span class="keyword">null</span> || (!drawGizmosPoints &amp;&amp; !drawGizmosOutlines))</div>
+<div class="line"><span class="lineno">  612</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><span class="lineno">  613</span> </div>
-<div class="line"><span class="lineno">  614</span>      <span class="keywordtype">int</span> maxOctreeSize = 1 &lt;&lt; maxDepth;</div>
-<div class="line"><span class="lineno">  615</span> </div>
-<div class="line"><span class="lineno">  616</span>      <span class="keywordflow">foreach</span> (Morton128 chunkMeshesCoord <span class="keywordflow">in</span> _chunkMeshes.Keys)</div>
-<div class="line"><span class="lineno">  617</span>      {</div>
-<div class="line"><span class="lineno">  618</span>        <span class="keywordtype">byte</span> depth = chunkMeshesCoord.GetDepth();</div>
-<div class="line"><span class="lineno">  619</span>        <span class="keywordflow">if</span> (depth &lt; minDrawDepth || depth &gt; maxDrawDepth) <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  620</span> </div>
-<div class="line"><span class="lineno">  621</span>        <span class="keywordtype">int</span> logicalNodeSize = 1 &lt;&lt; (maxDepth - depth);</div>
-<div class="line"><span class="lineno">  622</span>        float3 nodeSize = (max - min) * ((<span class="keywordtype">float</span>)logicalNodeSize / maxOctreeSize);</div>
-<div class="line"><span class="lineno">  623</span> </div>
-<div class="line"><span class="lineno">  624</span>        float3 localPos = chunkMeshesCoord.DecodeToCoord();</div>
-<div class="line"><span class="lineno">  625</span>        float3 worldPos = min + localPos * nodeSize;</div>
-<div class="line"><span class="lineno">  626</span> </div>
-<div class="line"><span class="lineno">  627</span>        <span class="keywordflow">if</span> (drawGizmosPoints)</div>
-<div class="line"><span class="lineno">  628</span>        {</div>
-<div class="line"><span class="lineno">  629</span>          OctreeNode? node = _planetManager.Octree.GetNodeAtPosition(chunkMeshesCoord);</div>
-<div class="line"><span class="lineno">  630</span>          <span class="keywordflow">if</span> (node == <span class="keyword">null</span>) <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  631</span>          <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a> state = node.Value.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html#a40ecb0ef3fa3d3a6c0acbcb36e631b1a">State</a>;</div>
-<div class="line"><span class="lineno">  632</span>          Color gizmosColor = state <span class="keywordflow">switch</span></div>
-<div class="line"><span class="lineno">  633</span>          {</div>
-<div class="line"><span class="lineno">  634</span>            OctreeNodeState.Empty =&gt; Color.red,</div>
-<div class="line"><span class="lineno">  635</span>            OctreeNodeState.Full =&gt; Color.green,</div>
-<div class="line"><span class="lineno">  636</span>            OctreeNodeState.Mixed =&gt; Color.yellow,</div>
-<div class="line"><span class="lineno">  637</span>            OctreeNodeState.Unknown =&gt; Color.blue,</div>
-<div class="line"><span class="lineno">  638</span>            _ =&gt; <span class="keywordflow">throw</span> <span class="keyword">new</span> ArgumentOutOfRangeException()</div>
-<div class="line"><span class="lineno">  639</span>          };</div>
-<div class="line"><span class="lineno">  640</span>          Gizmos.color = gizmosColor;</div>
-<div class="line"><span class="lineno">  641</span>          Gizmos.DrawSphere(worldPos, 1);</div>
-<div class="line"><span class="lineno">  642</span>        }</div>
-<div class="line"><span class="lineno">  643</span> </div>
-<div class="line"><span class="lineno">  644</span>        <span class="keywordflow">if</span> (drawGizmosOutlines)</div>
-<div class="line"><span class="lineno">  645</span>        {</div>
-<div class="line"><span class="lineno">  646</span>          Gizmos.DrawWireCube(worldPos + <span class="keyword">new</span> float3(nodeSize / 2f), <span class="keyword">new</span> float3(nodeSize));</div>
-<div class="line"><span class="lineno">  647</span>        }</div>
-<div class="line"><span class="lineno">  648</span>      }</div>
-<div class="line"><span class="lineno">  649</span>    }</div>
+<div class="line"><span class="lineno">  614</span>      <span class="keywordtype">int</span> maxDepth = _planetManager.Octree.MaxDepth;</div>
+<div class="line"><span class="lineno">  615</span>      float3 min = _planetManager.Octree.Min;</div>
+<div class="line"><span class="lineno">  616</span>      float3 max = _planetManager.Octree.Max;</div>
+<div class="line"><span class="lineno">  617</span> </div>
+<div class="line"><span class="lineno">  618</span>      <span class="keywordtype">int</span> maxOctreeSize = 1 &lt;&lt; maxDepth;</div>
+<div class="line"><span class="lineno">  619</span> </div>
+<div class="line"><span class="lineno">  620</span>      <span class="keywordflow">foreach</span> (Morton128 chunkMeshesCoord <span class="keywordflow">in</span> _chunkMeshes.Keys)</div>
+<div class="line"><span class="lineno">  621</span>      {</div>
+<div class="line"><span class="lineno">  622</span>        <span class="keywordtype">byte</span> depth = chunkMeshesCoord.GetDepth();</div>
+<div class="line"><span class="lineno">  623</span>        <span class="keywordflow">if</span> (depth &lt; minDrawDepth || depth &gt; maxDrawDepth) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  624</span> </div>
+<div class="line"><span class="lineno">  625</span>        <span class="keywordtype">int</span> logicalNodeSize = 1 &lt;&lt; (maxDepth - depth);</div>
+<div class="line"><span class="lineno">  626</span>        float3 nodeSize = (max - min) * ((<span class="keywordtype">float</span>)logicalNodeSize / maxOctreeSize);</div>
+<div class="line"><span class="lineno">  627</span> </div>
+<div class="line"><span class="lineno">  628</span>        float3 localPos = chunkMeshesCoord.DecodeToCoord();</div>
+<div class="line"><span class="lineno">  629</span>        float3 worldPos = min + localPos * nodeSize;</div>
+<div class="line"><span class="lineno">  630</span> </div>
+<div class="line"><span class="lineno">  631</span>        <span class="keywordflow">if</span> (drawGizmosPoints)</div>
+<div class="line"><span class="lineno">  632</span>        {</div>
+<div class="line"><span class="lineno">  633</span>          OctreeNode? node = _planetManager.Octree.GetNodeAtPosition(chunkMeshesCoord);</div>
+<div class="line"><span class="lineno">  634</span>          <span class="keywordflow">if</span> (node == <span class="keyword">null</span>) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  635</span>          <a class="code hl_enumeration" href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">OctreeNodeState</a> state = node.Value.<a class="code hl_variable" href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html#a40ecb0ef3fa3d3a6c0acbcb36e631b1a">State</a>;</div>
+<div class="line"><span class="lineno">  636</span>          Color gizmosColor = state <span class="keywordflow">switch</span></div>
+<div class="line"><span class="lineno">  637</span>          {</div>
+<div class="line"><span class="lineno">  638</span>            OctreeNodeState.Empty =&gt; Color.red,</div>
+<div class="line"><span class="lineno">  639</span>            OctreeNodeState.Full =&gt; Color.green,</div>
+<div class="line"><span class="lineno">  640</span>            OctreeNodeState.Mixed =&gt; Color.yellow,</div>
+<div class="line"><span class="lineno">  641</span>            OctreeNodeState.Unknown =&gt; Color.blue,</div>
+<div class="line"><span class="lineno">  642</span>            _ =&gt; <span class="keywordflow">throw</span> <span class="keyword">new</span> ArgumentOutOfRangeException()</div>
+<div class="line"><span class="lineno">  643</span>          };</div>
+<div class="line"><span class="lineno">  644</span>          Gizmos.color = gizmosColor;</div>
+<div class="line"><span class="lineno">  645</span>          Gizmos.DrawSphere(worldPos, 1);</div>
+<div class="line"><span class="lineno">  646</span>        }</div>
+<div class="line"><span class="lineno">  647</span> </div>
+<div class="line"><span class="lineno">  648</span>        <span class="keywordflow">if</span> (drawGizmosOutlines)</div>
+<div class="line"><span class="lineno">  649</span>        {</div>
+<div class="line"><span class="lineno">  650</span>          Gizmos.DrawWireCube(worldPos + <span class="keyword">new</span> float3(nodeSize / 2f), <span class="keyword">new</span> float3(nodeSize));</div>
+<div class="line"><span class="lineno">  651</span>        }</div>
+<div class="line"><span class="lineno">  652</span>      }</div>
+<div class="line"><span class="lineno">  653</span>    }</div>
 <div class="ttc" id="anamespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_html_ac78846f4b47a61aebfd3cfea48b7de4b"><div class="ttname"><a href="namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core.html#ac78846f4b47a61aebfd3cfea48b7de4b">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNodeState</a></div><div class="ttdeci">OctreeNodeState</div><div class="ttdef"><b>Definition</b> <a href="OctreeNode_8cs_source.html#l00046">OctreeNode.cs:47</a></div></div>
 <div class="ttc" id="astruct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode_html_a40ecb0ef3fa3d3a6c0acbcb36e631b1a"><div class="ttname"><a href="struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeNode.html#a40ecb0ef3fa3d3a6c0acbcb36e631b1a">_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeNode.State</a></div><div class="ttdeci">OctreeNodeState State</div><div class="ttdoc">the state of the node is either empty, full, mixed or unknown. if its empty, it means that the densit...</div><div class="ttdef"><b>Definition</b> <a href="OctreeNode_8cs_source.html#l00043">OctreeNode.cs:43</a></div></div>
 </div><!-- fragment -->
@@ -1834,7 +1838,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00050">50</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00174">RecalculateCachedMeshBytes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00174">RecalculateCachedMeshBytes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>.</p>
 
 </div>
 </div>
@@ -1860,7 +1864,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00047">47</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00245">BuildDrawNodes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00553">DrawChunksFromLods()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00605">OnDrawGizmos()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00174">RecalculateCachedMeshBytes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00245">BuildDrawNodes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00553">DrawChunksFromLods()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00609">OnDrawGizmos()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00174">RecalculateCachedMeshBytes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
 
 </div>
 </div>
@@ -1990,7 +1994,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00057">57</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00245">BuildDrawNodes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00245">BuildDrawNodes()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
 
 </div>
 </div>
@@ -2172,7 +2176,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00056">56</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00245">BuildDrawNodes()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00245">BuildDrawNodes()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>.</p>
 
 </div>
 </div>
@@ -2198,7 +2202,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00049">49</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
 
 </div>
 </div>
@@ -2302,7 +2306,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00048">48</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00174">RecalculateCachedMeshBytes()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00108">OnChunkChange()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00174">RecalculateCachedMeshBytes()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00157">RemoveAndDestroyMesh()</a>.</p>
 
 </div>
 </div>
@@ -2328,7 +2332,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00014">14</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00553">DrawChunksFromLods()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00651">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00605">OnDrawGizmos()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00091">SetPlanetManager()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00202">Update()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00553">DrawChunksFromLods()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00655">OnDestroy()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00609">OnDrawGizmos()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00091">SetPlanetManager()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00515">TrimMeshCache()</a>, <a class="el" href="PlanetRenderer_8cs_source.html#l00202">Update()</a>, and <a class="el" href="PlanetRenderer_8cs_source.html#l00393">UpdateChunkRequestsAndEviction()</a>.</p>
 
 </div>
 </div>
@@ -2562,7 +2566,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00020">20</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00605">OnDrawGizmos()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00609">OnDrawGizmos()</a>.</p>
 
 </div>
 </div>
@@ -2588,7 +2592,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00019">19</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00605">OnDrawGizmos()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00609">OnDrawGizmos()</a>.</p>
 
 </div>
 </div>
@@ -2628,7 +2632,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.maxCachedChunks = 5120</td>
+          <td class="memname">int _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer.maxCachedChunks = 51200</td>
         </tr>
       </table>
   </td>
@@ -2692,7 +2696,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="PlanetRenderer_8cs_source.html#l00018">18</a> of file <a class="el" href="PlanetRenderer_8cs_source.html">PlanetRenderer.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00605">OnDrawGizmos()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PlanetRenderer_8cs_source.html#l00609">OnDrawGizmos()</a>.</p>
 
 </div>
 </div>

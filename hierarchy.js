@@ -45,6 +45,7 @@ var hierarchy =
       [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Rendering.PlanetRenderer", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html", null ],
       [ "_Project.World.Planet.Scripts.Deprecated.Planet", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1Planet.html", null ],
       [ "_Project.World.Planet.Scripts.Deprecated.PlanetCube", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1PlanetCube.html", null ],
+      [ "_Project.World.Planet.Scripts.GpuTest.GpuManager", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager.html", null ],
       [ "_Project.World.Planet.Scripts.v2.Unity.PlanetBootstrap", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1v2_1_1Unity_1_1PlanetBootstrap.html", null ]
     ] ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.NodeChange", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1NodeChange.html", null ],
@@ -79,5 +80,6 @@ var hierarchy =
     [ "_Project.World.Planet.Scripts.WorldGen.TerrainInfo", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1TerrainInfo.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1TransitionCellData.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Core.Triangle", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1Triangle.html", null ],
+    [ "_Project.World.Planet.Scripts.GpuTest.GpuManager.Voxel", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1Voxel.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.DensitySampling.Voxel", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html", null ]
 ];

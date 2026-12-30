@@ -426,7 +426,7 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   44</span>      ClearChunks();</div>
 <div class="line"><span class="lineno">   45</span> </div>
 <div class="line"><span class="lineno">   46</span>      _octreeBuilder?.Dispose();</div>
-<div class="line"><span class="lineno">   47</span>      _octreeBuilder = <span class="keyword">new</span> OctreeBuilder(_config.origin, _config.origin + <span class="keyword">new</span> int3(_config.size), maxDepth: 8, _config.samplerSettings);</div>
+<div class="line"><span class="lineno">   47</span>      _octreeBuilder = <span class="keyword">new</span> OctreeBuilder(_config.origin, _config.origin + <span class="keyword">new</span> int3(_config.size), maxDepth: 7, _config.samplerSettings);</div>
 <div class="line"><span class="lineno">   48</span>      _octreeBuilderStopwatch.Reset();</div>
 <div class="line"><span class="lineno">   49</span>      _octreeBuilderStopwatch.Start();</div>
 <div class="line"><span class="lineno">   50</span>      _octreeBuilder.Build();</div>
