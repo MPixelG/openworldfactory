@@ -105,7 +105,6 @@ namespace _Project.World.Planet.Scripts.WorldGen
       float3 dir = pos * invDist;
       float3 p = dir * radius;
 
-      // 2) Spherical height field.
       TerrainInfo terrain = EvaluateTerrain(p, config);
       float terrainRadius = radius + terrain.Elevation;
       bool ocean = terrain.Elevation < 0f;

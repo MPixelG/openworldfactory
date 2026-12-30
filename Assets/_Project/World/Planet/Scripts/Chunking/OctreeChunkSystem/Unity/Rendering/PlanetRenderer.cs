@@ -19,7 +19,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
     [SerializeField] private bool drawGizmosPoints = true;
     [SerializeField] private bool drawGizmosOutlines = true;
     [SerializeField] private bool drawMesh = true;
-    [SerializeField, Min(16)] private int maxCachedChunks = 5120;
+    [SerializeField, Min(16)] private int maxCachedChunks = 51200;
     [SerializeField, Min(32)] private int maxCachedMeshMegabytes = 5120;
 
     private const int DefaultMaxCachedChunks = 5120;
@@ -588,6 +588,10 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.Renderi
           {
             worldBounds = chunkBounds
           };
+
+
+
+
 
           Graphics.RenderMesh(
               renderParams,

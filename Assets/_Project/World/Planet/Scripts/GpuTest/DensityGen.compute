@@ -1,0 +1,179 @@
+#pragma kernel GenerateDensity
+
+
+// AI GENERATED FOR TESTING 
+
+struct Voxel
+{
+    float density;
+    uint material;
+};
+
+RWStructuredBuffer<Voxel> _Voxels;
+int _Resolution;
+float3 _Min;
+float3 _Max;
+float _Radius;
+float _Seed;
+
+// Benchmark-Stellschrauben
+int _Octaves;     // z.B. 5
+int _WorkLayers;  // z.B. 1 = ungefähr ein EvaluateTerrain, höher = teurer
+
+float Hash31(float3 p)
+{
+    p = frac(p * 0.1031);
+    p += dot(p, p.zyx + 31.32);
+    return frac((p.x + p.y) * p.z);
+}
+
+float ValueNoise3D(float3 p)
+{
+    float3 i = floor(p);
+    float3 f = frac(p);
+    float3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+
+    float n000 = Hash31(i + float3(0, 0, 0));
+    float n100 = Hash31(i + float3(1, 0, 0));
+    float n010 = Hash31(i + float3(0, 1, 0));
+    float n110 = Hash31(i + float3(1, 1, 0));
+    float n001 = Hash31(i + float3(0, 0, 1));
+    float n101 = Hash31(i + float3(1, 0, 1));
+    float n011 = Hash31(i + float3(0, 1, 1));
+    float n111 = Hash31(i + float3(1, 1, 1));
+
+    float nx00 = lerp(n000, n100, u.x);
+    float nx10 = lerp(n010, n110, u.x);
+    float nx01 = lerp(n001, n101, u.x);
+    float nx11 = lerp(n011, n111, u.x);
+
+    float nxy0 = lerp(nx00, nx10, u.y);
+    float nxy1 = lerp(nx01, nx11, u.y);
+
+    return lerp(nxy0, nxy1, u.z) * 2.0 - 1.0;
+}
+
+float Fbm(float3 p, int octaves, float persistence)
+{
+    float total = 0.0;
+    float amplitude = 1.0;
+    float norm = 0.0;
+
+    [loop]
+    for (int i = 0; i < octaves; i++)
+    {
+        total += ValueNoise3D(p) * amplitude;
+        norm += amplitude;
+        amplitude *= persistence;
+        p = p * 2.02 + float3(17.31, 13.77, 23.19);
+    }
+
+    return total / max(norm, 1e-5);
+}
+
+float RidgedFbm(float3 p, int octaves, float persistence, float sharpness)
+{
+    float total = 0.0;
+    float amplitude = 1.0;
+    float norm = 0.0;
+    float weight = 1.0;
+
+    [loop]
+    for (int i = 0; i < octaves; i++)
+    {
+        float n = 1.0 - abs(ValueNoise3D(p));
+        n = pow(max(n, 0.0), sharpness) * weight;
+        weight = saturate(n * 1.8);
+
+        total += n * amplitude;
+        norm += amplitude;
+        amplitude *= persistence;
+        p = p * 2.03 + float3(11.73, 29.41, 7.13);
+    }
+
+    return total / max(norm, 1e-5);
+}
+
+float ExpensiveWorldGen(float3 p, int octaves, int layers)
+{
+    float seed = _Seed * 13.37;
+    float acc = 0.0;
+
+    [loop]
+    for (int layer = 0; layer < layers; layer++)
+    {
+        float fl = (float)layer;
+        float3 offset = float3(
+            seed + fl * 3.1,
+            seed * 0.37 + fl * 7.7,
+            seed * 0.71 + fl * 5.3);
+
+        float3 q = p + offset;
+
+        // Domain Warping (3 Noise-Aufrufe)
+        float3 w = float3(
+            ValueNoise3D(q * 0.0020 + 1.3),
+            ValueNoise3D(q * 0.0020 + 41.3),
+            ValueNoise3D(q * 0.0020 + 87.1));
+        float3 pw = q + w * 80.0;
+
+        // Kontinent / Land
+        float continent = Fbm(pw * 0.0008 + 3.1, octaves, 0.38);
+        float land = continent - 0.11;
+        float landMask = smoothstep(0.0, 0.06, land);
+
+        if (landMask > 0.001)
+        {
+            float region =
+                ValueNoise3D(pw * 0.0081 + 5.1) * 0.65 +
+                ValueNoise3D(pw * 0.0186 + 17.9) * 0.35;
+
+            float hills = Fbm(pw * 0.024 + 3.3, max(octaves - 1, 1), 0.5);
+
+            float belt =
+                ValueNoise3D(pw * 0.0040 + 7.7) * 0.65 +
+                ValueNoise3D(pw * 0.0084 + 23.1) * 0.35;
+            float mountainMask = smoothstep(0.08, 0.40, belt) * landMask;
+
+            float ridges = RidgedFbm(pw * 0.0040 + 11.1, octaves, 0.45, 1.3);
+            float foothills = Fbm(pw * 0.0022 + 31.7, 2, 0.5);
+            float detail = Fbm(p * 0.055 + 9.9, 2, 0.5);
+
+            acc += (land * 0.85
+                  + hills * 0.032
+                  + mountainMask * (ridges * 0.42 + foothills * 0.08)
+                  + detail * 0.0065
+                  + region * 0.001) * landMask;
+        }
+        else
+        {
+            acc += land * 0.45;
+        }
+
+        float cave = Fbm(p * 0.042 + fl * 13.7, max(octaves - 2, 1), 0.45);
+        acc += cave * 0.01;
+    }
+
+    return acc;
+}
+
+[numthreads(4, 4, 4)]
+void GenerateDensity(uint3 id : SV_DispatchThreadID)
+{
+    uint res = (uint)_Resolution;
+    if (any(id >= res)) return;
+
+    float3 t = (float3)id / max((float)res - 1.0, 1.0);
+    float3 worldPos = lerp(_Min, _Max, t);
+
+    float3 p = worldPos * 100.0;
+
+    float density = ExpensiveWorldGen(p, _Octaves, _WorkLayers);
+
+    Voxel v;
+    v.density = density;
+    v.material = density > 0.0 ? 1u : 0u;
+
+    uint index = id.x + id.y * res + id.z * res * res;
+    _Voxels[index] = v;
+}
