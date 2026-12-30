@@ -41,7 +41,7 @@ Shader "Custom/Atmosphere" //todo credit seb
             SAMPLER(sampler_BakedStarMap);
 
             TEXTURE2D(_Ramp);
-            SAMPLER(sampler_ramp);
+            SAMPLER(sampler_Ramp);
 
 
 
@@ -223,7 +223,7 @@ Shader "Custom/Atmosphere" //todo credit seb
             float4 SampleRamp(float t) 
             {
               t = saturate(t);
-              return SAMPLE_TEXTURE2D(_Ramp, sampler_ramp, float2(t, 0.5));
+              return SAMPLE_TEXTURE2D(_Ramp, sampler_Ramp, float2(t, 0.5));
             }
 
             float3 EvalSky(float3 ray_origin, float3 ray_dir)

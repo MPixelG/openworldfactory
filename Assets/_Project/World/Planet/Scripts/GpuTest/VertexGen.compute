@@ -1,0 +1,74 @@
+#pragma kernel GenerateTestCube
+
+
+struct Vertex 
+{
+    float3 localPos;
+    float3 normal;
+};
+
+RWStructuredBuffer<Vertex> _Vertices;
+RWStructuredBuffer<uint> _Indices;
+
+[numthreads(1, 1, 1)]
+void GenerateTestCube(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x != 0 || id.y != 0 || id.z != 0) return;
+
+    float3 faceNormals[6] = {
+        float3( 0,  0,  1),
+        float3( 0,  0, -1),
+        float3( 1,  0,  0),
+        float3(-1,  0,  0),
+        float3( 0,  1,  0),
+        float3( 0, -1,  0)
+    };
+
+    float3 faceU[6] = {
+        float3( 1, 0, 0),
+        float3(-1, 0, 0),
+        float3( 0, 1, 0),
+        float3( 0, 0, 1),
+        float3( 0, 0, 1),
+        float3( 1, 0, 0)
+    };
+
+    float3 faceV[6] = {
+        float3(0, 1, 0),
+        float3(0, 1, 0),
+        float3(0, 0, 1),
+        float3(0, 1, 0),
+        float3(1, 0, 0),
+        float3(0, 0, 1)
+    };
+
+    for (uint f = 0; f < 6; f++)
+    {
+        uint vi = f * 4;
+        uint ii = f * 6;
+
+        float3 n = faceNormals[f];
+        float3 u = faceU[f];
+        float3 v = faceV[f];
+        float3 c = n * 0.5;
+
+        _Vertices[vi + 0].localPos = c - u * 0.5 - v * 0.5;
+        _Vertices[vi + 1].localPos = c + u * 0.5 - v * 0.5;
+        _Vertices[vi + 2].localPos = c + u * 0.5 + v * 0.5;
+        _Vertices[vi + 3].localPos = c - u * 0.5 + v * 0.5;
+
+        _Vertices[vi + 0].normal = n;
+        _Vertices[vi + 1].normal = n;
+        _Vertices[vi + 2].normal = n;
+        _Vertices[vi + 3].normal = n;
+
+
+        _Indices[ii + 0] = vi + 0;
+        _Indices[ii + 1] = vi + 1;
+        _Indices[ii + 2] = vi + 2;
+        _Indices[ii + 3] = vi + 0;
+        _Indices[ii + 4] = vi + 2;
+        _Indices[ii + 5] = vi + 3;
+    }
+
+}
