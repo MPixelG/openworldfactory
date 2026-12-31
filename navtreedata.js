@@ -55,9 +55,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AtmosphereController_8cs.html",
-"class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkData.html#a3a2e0007449607cda2cad04dbe40dee9",
-"dir_e60eae7a6ad8f097d8c998d949dc2e2f.html",
-"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseConfig.html#a48a3ad07a51d2a46a98d66ab9b6cbcf3"
+"class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html",
+"dir_a8243e582227659d83a9642e92d633a2.html",
+"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1VertexKey.html#a69e3b30d6232d51f5cb6cfbecc801bd3"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -1,25 +1,7 @@
 var annotated_dup =
 [
     [ "_Project", "namespace__Project.html", [
-      [ "Gameplay", "namespace__Project_1_1Gameplay.html", [
-        [ "BasicCameraMovement", "class__Project_1_1Gameplay_1_1BasicCameraMovement.html", "class__Project_1_1Gameplay_1_1BasicCameraMovement" ],
-        [ "PlanetOrbitTransform", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform.html", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform" ]
-      ] ],
-      [ "Rendering", "namespace__Project_1_1Rendering.html", [
-        [ "Debug", "namespace__Project_1_1Rendering_1_1Debug.html", [
-          [ "BillboardText", "class__Project_1_1Rendering_1_1Debug_1_1BillboardText.html", "class__Project_1_1Rendering_1_1Debug_1_1BillboardText" ]
-        ] ]
-      ] ],
       [ "World", "namespace__Project_1_1World.html", [
-        [ "Atmosphere", "namespace__Project_1_1World_1_1Atmosphere.html", [
-          [ "Shader", "namespace__Project_1_1World_1_1Atmosphere_1_1Shader.html", [
-            [ "AtmosphereController", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController" ],
-            [ "AtmosphereFeature", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereFeature.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereFeature" ],
-            [ "AtmospherePass", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass" ],
-            [ "RenderTextureDebugger", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1RenderTextureDebugger.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1RenderTextureDebugger" ],
-            [ "AtmosphereSettings", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings" ]
-          ] ]
-        ] ],
         [ "Planet", "namespace__Project_1_1World_1_1Planet.html", [
           [ "Scripts", "namespace__Project_1_1World_1_1Planet_1_1Scripts.html", [
             [ "Chunking", "namespace__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking.html", [
@@ -100,6 +82,15 @@ var annotated_dup =
             ] ]
           ] ]
         ] ],
+        [ "Atmosphere", "namespace__Project_1_1World_1_1Atmosphere.html", [
+          [ "Shader", "namespace__Project_1_1World_1_1Atmosphere_1_1Shader.html", [
+            [ "AtmosphereController", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController" ],
+            [ "AtmosphereFeature", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereFeature.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereFeature" ],
+            [ "AtmospherePass", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass" ],
+            [ "AtmosphereSettings", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings" ],
+            [ "TablesGpu", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu" ]
+          ] ]
+        ] ],
         [ "Ship", "namespace__Project_1_1World_1_1Ship.html", [
           [ "Generation", "namespace__Project_1_1World_1_1Ship_1_1Generation.html", [
             [ "ShipData", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipData.html", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipData" ],
@@ -108,6 +99,15 @@ var annotated_dup =
             [ "ShipTile", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipTile.html", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipTile" ],
             [ "ShipGenerator", "class__Project_1_1World_1_1Ship_1_1Generation_1_1ShipGenerator.html", "class__Project_1_1World_1_1Ship_1_1Generation_1_1ShipGenerator" ]
           ] ]
+        ] ]
+      ] ],
+      [ "Gameplay", "namespace__Project_1_1Gameplay.html", [
+        [ "BasicCameraMovement", "class__Project_1_1Gameplay_1_1BasicCameraMovement.html", "class__Project_1_1Gameplay_1_1BasicCameraMovement" ],
+        [ "PlanetOrbitTransform", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform.html", "class__Project_1_1Gameplay_1_1PlanetOrbitTransform" ]
+      ] ],
+      [ "Rendering", "namespace__Project_1_1Rendering.html", [
+        [ "Debug", "namespace__Project_1_1Rendering_1_1Debug.html", [
+          [ "BillboardText", "class__Project_1_1Rendering_1_1Debug_1_1BillboardText.html", "class__Project_1_1Rendering_1_1Debug_1_1BillboardText" ]
         ] ]
       ] ]
     ] ]
