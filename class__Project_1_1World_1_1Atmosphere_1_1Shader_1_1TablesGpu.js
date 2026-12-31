@@ -1,5 +1,0 @@
-var class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu =
-[
-    [ "RegularCellDataGpuOLD", "struct__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu_1_1RegularCellDataGpuOLD.html", "struct__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu_1_1RegularCellDataGpuOLD" ],
-    [ "RegularCellDataGpu", "struct__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu_1_1RegularCellDataGpu.html", "struct__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu_1_1RegularCellDataGpu" ]
-];

@@ -104,8 +104,8 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
-<tr class="memitem:a7c227b138b22d62feee9ba2de30650a7" id="r_a7c227b138b22d62feee9ba2de30650a7"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c227b138b22d62feee9ba2de30650a7">VertexCount</a><code> [get]</code></td></tr>
-<tr class="memitem:a4412c03f6f23ab9765d8cad7168d590f" id="r_a4412c03f6f23ab9765d8cad7168d590f"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4412c03f6f23ab9765d8cad7168d590f">TriangleCount</a><code> [get]</code></td></tr>
+<tr class="memitem:abdac220de29a240b9dcdb1972e7f07e2" id="r_abdac220de29a240b9dcdb1972e7f07e2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdac220de29a240b9dcdb1972e7f07e2">VertexCount</a><code> [get]</code></td></tr>
+<tr class="memitem:a65a2d34b09c9a95655ed30b3de203a68" id="r_a65a2d34b09c9a95655ed30b3de203a68"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65a2d34b09c9a95655ed30b3de203a68">TriangleCount</a><code> [get]</code></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
@@ -139,19 +139,19 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="Tables_8cs_source.html#l01007">1007</a> of file <a class="el" href="Tables_8cs_source.html">Tables.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1008</span>    {</div>
-<div class="line"><span class="lineno"> 1009</span>      this.geometryCounts = geometryCounts;</div>
-<div class="line"><span class="lineno"> 1010</span>      <span class="keywordtype">int</span> count = indices.Length &lt; 36 ? indices.Length : 36;</div>
-<div class="line"><span class="lineno"> 1011</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; count; i++)</div>
-<div class="line"><span class="lineno"> 1012</span>      {</div>
-<div class="line"><span class="lineno"> 1013</span>        vertexIndex[i] = indices[i];</div>
-<div class="line"><span class="lineno"> 1014</span>      }</div>
+<div class="fragment"><div class="line"><span class="lineno"> 1008</span>        {</div>
+<div class="line"><span class="lineno"> 1009</span>            this.geometryCounts = geometryCounts;</div>
+<div class="line"><span class="lineno"> 1010</span>            <span class="keywordtype">int</span> count = indices.Length &lt; 36 ? indices.Length : 36;</div>
+<div class="line"><span class="lineno"> 1011</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; count; i++)</div>
+<div class="line"><span class="lineno"> 1012</span>            {</div>
+<div class="line"><span class="lineno"> 1013</span>                vertexIndex[i] = indices[i];</div>
+<div class="line"><span class="lineno"> 1014</span>            }</div>
 <div class="line"><span class="lineno"> 1015</span> </div>
-<div class="line"><span class="lineno"> 1016</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = count; i &lt; 36; i++)</div>
-<div class="line"><span class="lineno"> 1017</span>      {</div>
-<div class="line"><span class="lineno"> 1018</span>        vertexIndex[i] = 255;</div>
-<div class="line"><span class="lineno"> 1019</span>      }</div>
-<div class="line"><span class="lineno"> 1020</span>    }</div>
+<div class="line"><span class="lineno"> 1016</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = count; i &lt; 36; i++)</div>
+<div class="line"><span class="lineno"> 1017</span>            {</div>
+<div class="line"><span class="lineno"> 1018</span>                vertexIndex[i] = 255;</div>
+<div class="line"><span class="lineno"> 1019</span>            }</div>
+<div class="line"><span class="lineno"> 1020</span>        }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="Tables_8cs_source.html#l01001">geometryCounts</a>, and <a class="el" href="Tables_8cs_source.html#l01002">vertexIndex</a>.</p>
 
@@ -195,8 +195,8 @@ Properties</h2></td></tr>
 </div>
 </div>
 <a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Property Documentation</h2>
-<a id="a4412c03f6f23ab9765d8cad7168d590f" name="a4412c03f6f23ab9765d8cad7168d590f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4412c03f6f23ab9765d8cad7168d590f">&#9670;&#160;</a></span>TriangleCount</h2>
+<a id="a65a2d34b09c9a95655ed30b3de203a68" name="a65a2d34b09c9a95655ed30b3de203a68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65a2d34b09c9a95655ed30b3de203a68">&#9670;&#160;</a></span>TriangleCount</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -205,7 +205,7 @@ Properties</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly int _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData.TriangleCount</td>
+          <td class="memname">int _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData.TriangleCount</td>
         </tr>
       </table>
   </td>
@@ -219,8 +219,8 @@ Properties</h2></td></tr>
 
 </div>
 </div>
-<a id="a7c227b138b22d62feee9ba2de30650a7" name="a7c227b138b22d62feee9ba2de30650a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c227b138b22d62feee9ba2de30650a7">&#9670;&#160;</a></span>VertexCount</h2>
+<a id="abdac220de29a240b9dcdb1972e7f07e2" name="abdac220de29a240b9dcdb1972e7f07e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdac220de29a240b9dcdb1972e7f07e2">&#9670;&#160;</a></span>VertexCount</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,7 +229,7 @@ Properties</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly int _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData.VertexCount</td>
+          <td class="memname">int _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData.VertexCount</td>
         </tr>
       </table>
   </td>
