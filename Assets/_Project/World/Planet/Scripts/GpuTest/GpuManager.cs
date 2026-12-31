@@ -42,7 +42,6 @@ namespace _Project.World.Planet.Scripts.GpuTest
     private NativeArray<Voxel> _result;
     private Material _material;
     private RenderParams _renderParams;
-    private int _densityKernel;
     private int _vertexKernel;
     private bool _testReady;
 
@@ -62,7 +61,6 @@ namespace _Project.World.Planet.Scripts.GpuTest
         return;
       }
 
-      _densityKernel = densityCompute.FindKernel("GenerateDensity");
 
       if (vertexCompute != null)
         _vertexKernel = vertexCompute.FindKernel("GenerateTestCube");
@@ -188,75 +186,6 @@ namespace _Project.World.Planet.Scripts.GpuTest
     public void Update()
     {
       DrawTestMesh();
-    }
-
-    [ContextMenu("Dispatch")]
-    private void Dispatch()
-    {
-      Stopwatch stopwatch = new Stopwatch();
-      stopwatch.Start();
-      densityCompute.SetBuffer(_densityKernel, "_Voxels", _voxels);
-      densityCompute.SetInt("_Resolution", resolution);
-      densityCompute.SetVector("_Min", new Vector4(-10f, -10f, -10f, 0f));
-      densityCompute.SetVector("_Max", new Vector4(10f, 10f, 10f, 0f));
-      densityCompute.SetFloat("_Radius", 100f);
-      densityCompute.SetInt("_Octaves", workOctaves);
-      densityCompute.SetInt("_WorkLayers", workLayers);
-      densityCompute.SetFloat("_Seed", seed);
-
-      int groups = Mathf.CeilToInt(resolution / 4f);
-      densityCompute.Dispatch(_densityKernel, groups, groups, groups);
-
-      AsyncGPUReadback.RequestIntoNativeArray(ref _result, _voxels, request =>
-      {
-        if (request.hasError) { Debug.LogError("Readback failed"); return; }
-        Debug.Log($"Readback completed in {stopwatch.ElapsedMilliseconds} ms");
-
-        foreach (Voxel voxel in _result)
-        {
-          //Debug.Log($"Voxel density = {voxel.density},  material = {voxel.material}");
-        }
-      });
-    }
-
-    [ContextMenu("Benchmark")]
-    private void Benchmark()
-    {
-      Voxel[] resultArray = new Voxel[resolution * resolution * resolution];
-      int groups = Mathf.CeilToInt(resolution / 4f);
-
-      densityCompute.SetBuffer(_densityKernel, "_Voxels", _voxels);
-      densityCompute.SetInt("_Resolution", resolution);
-      densityCompute.SetVector("_Min", new Vector4(-10, -10, -10, 0));
-      densityCompute.SetVector("_Max", new Vector4(10, 10, 10, 0));
-      densityCompute.SetFloat("_Radius", 100f);
-      densityCompute.SetInt("_Octaves", workOctaves);
-      densityCompute.SetInt("_WorkLayers", workLayers);
-      densityCompute.SetFloat("_Seed", seed);
-
-      for (int i = 0; i < 20; i++)
-        densityCompute.Dispatch(_densityKernel, groups, groups, groups);
-      _voxels.GetData(resultArray);
-
-      var sw = new Stopwatch();
-
-      sw.Restart();
-      densityCompute.Dispatch(_densityKernel, groups, groups, groups);
-      _voxels.GetData(resultArray);
-      sw.Stop();
-      double t1 = sw.Elapsed.TotalMilliseconds;
-
-      const int N = 2000;
-      sw.Restart();
-      for (int i = 0; i < N; i++)
-        densityCompute.Dispatch(_densityKernel, groups, groups, groups);
-      _voxels.GetData(resultArray);
-      sw.Stop();
-      double tN = sw.Elapsed.TotalMilliseconds;
-
-      Debug.Log(
-          $"1 Dispatch+Sync: {t1:F2} ms | {N} Dispatches: {tN:F2} ms " +
-          $"→ ca. {(tN - t1) / (N - 1):F3} ms pro Dispatch (CPU-Enqueue + GPU)");
     }
   }
 }

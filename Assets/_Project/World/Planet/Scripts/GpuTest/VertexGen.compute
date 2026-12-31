@@ -1,74 +1,262 @@
 #pragma kernel GenerateTestCube
 
+struct RegularCellData
+{
+  uint geometryCounts;
+  uint vertexIndex[15];
+};
+
+/*struct TransitionCellData
+{
+  uint geometryCounts;
+  uint vertexIndex[36];
+};*/
+
+StructuredBuffer<uint> _RegularCellClass;
+StructuredBuffer<RegularCellData> _RegularCellData;
+StructuredBuffer<uint> _RegularVertexData;
+
+//StructuredBuffer<uint> _TransitionCellClass;
+//StructuredBuffer<uint> _TransitionCornerData;
+//StructuredBuffer<uint> _TransitionVertexData;
+//StructuredBuffer<TransitionCellData> _TransitionCellData;
+
+
+StructuredBuffer<double> _Scale;
+
+
 
 struct Vertex 
 {
-    float3 localPos;
-    float3 normal;
+  float3 localPos;
+  float3 normal;
 };
 
 RWStructuredBuffer<Vertex> _Vertices;
 RWStructuredBuffer<uint> _Indices;
 
+struct Chunk
+{
+  float3 localPos;
+  float3 size;
+};
+
+struct Morton128
+{
+  uint64_t low;
+  uint64_t high;
+};
+
+
+Morton128 bitshiftMorton(Morton128 input, uint shift)
+{
+    Morton128 output = { 0, 0 };
+    if (shift == 0)
+        return input;
+    if (shift >= 128)
+        return output;
+
+    if (shift >= 64)
+    {
+        output.high = input.low << (shift - 64);
+    }
+    else
+    {
+        output.low  = input.low << shift;
+        output.high = (input.high << shift) | (input.low >> (64 - shift));
+    }
+    return output;
+}
+
+Morton128 bitshiftDownMorton(Morton128 input, uint shift)
+{
+    Morton128 output = { 0, 0 };
+    if (shift == 0)
+        return input;
+    if (shift >= 128)
+        return output;
+
+    if (shift >= 64)
+    {
+        output.low = input.high >> (shift - 64);
+    }
+    else
+    {
+        output.low  = (input.low >> shift) | (input.high << (64 - shift));
+        output.high = input.high >> shift;
+    }
+    return output;
+}
+
+
+Morton128 bitorMorton(Morton128 first, Morton128 second) 
+{
+  Morton128 output = {first.low | second.low, first.high | second.high};
+  return output;
+}
+Morton128 bitandMorton(Morton128 first, Morton128 second) 
+{
+  Morton128 output = {first.low & second.low, first.high & second.high};
+  return output;
+}
+
+uint lzcnt(uint64_t x)
+{
+    if (x == 0) return 64u;
+    uint hi = uint(x >> 32);
+    uint lo = uint(x);
+    return (hi != 0u) ? (31u - firstbithigh(hi)) : (63u - firstbithigh(lo));
+}
+
+
+uint64_t ExpandBits21(uint v)
+{
+  uint64_t x = v & 0x1FFFFF; // only use the lowest 21 bits, since we can only encode up to 2^21 - 1 in each axis
+  x = (x | (x << 32)) & 0x1F00000000FFFF;
+  x = (x | (x << 16)) & 0x1F0000FF0000FF;
+  x = (x | (x << 8)) & 0x100F00F00F00F00F;
+  x = (x | (x << 4)) & 0x10C30C30C30C30C3;
+  x = (x | (x << 2)) & 0x1249249249249249;
+  return x;
+}
+
+Morton128 ExpandBits128(uint64_t v)
+{
+  uint64_t low = ExpandBits21((uint)(v & 0x1FFFFF));
+  uint64_t upperExpanded = ExpandBits21((uint)(v >> 21) & 0x1FFFFF);
+  low |= upperExpanded << 63;
+  uint64_t high = upperExpanded >> 1;
+  Morton128 morton = {low, high};
+  return morton;
+}
+
+
+uint CompactBits21(uint64_t x)
+{
+  x &= 0x1249249249249249;
+  x = (x ^ (x >> 2)) & 0x10C30C30C30C30C3;
+  x = (x ^ (x >> 4)) & 0x100F00F00F00F00F;
+  x = (x ^ (x >> 8)) & 0x1F0000FF0000FF;
+  x = (x ^ (x >> 16)) & 0x1F00000000FFFF;
+  x = (x ^ (x >> 32)) & 0x1FFFFF;
+  return (uint)x;
+}
+
+uint CompactBits128(Morton128 m)
+{
+  uint lowPart = CompactBits21(m.low);
+  uint64_t upperPacked = (m.high << 1) | (m.low >> 63);
+  uint highPart = CompactBits21(upperPacked);
+  return lowPart | (highPart << 21);
+}
+
+
+/// <summary>
+/// returns the morton code for the given 3d coordinate and depth. the coordinate should be in the range of [0, 2^depth) for each axis, where depth is the maximum depth of the octree.
+/// </summary>
+Morton128 EncodeToMorton(int3 coord, int depth) //TODO: still capped to max depth of 32 because of int3
+{
+  // we can encode the 3d coordinate into a morton code by interleaving the bits of the x, y and z coordinates
+  Morton128 morton = bitorMorton(bitorMorton(ExpandBits128((uint)coord.x),
+                  bitshiftMorton(ExpandBits128((uint)coord.y), 1)),
+                  bitshiftMorton(ExpandBits128((uint)coord.z), 2));
+
+  // set the sentinel bit to the left of the last used bit to encode the depth
+  int sentinelBit = depth * 3;
+  bool isFirstSentinel =sentinelBit < 64; 
+
+  Morton128 sentinel;
+  if (isFirstSentinel) {
+    Morton128 tmp = {uint64_t(1) << sentinelBit, 0}; 
+    sentinel = tmp;
+  } else {
+      Morton128 tmp = {0, uint64_t(1) << (sentinelBit - 64)}; 
+    sentinel = tmp;
+  };
+
+  Morton128 result = bitorMorton(morton, sentinel);
+
+  return result;
+}
+
+/// <summary>
+/// returns a 3d coordinate from that location
+/// </summary>
+int3 DecodeToCoord(Morton128 morton)
+{
+  //lzcnt returns the number of leading zeros, so we subtract that from 63 to get the index of the highest set bit (the sentinel bit). However if the second ulong is not even used the sentinel bit is stored in the first ulong. thats why we need to check bot ulongs.
+  int highestBitIndex = morton.high != 0 ? 127 - lzcnt(morton.high) : 63 - lzcnt(morton.low);
+
+
+  Morton128 mask; 
+  if(highestBitIndex < 64) {
+    Morton128 tmp = {(uint64_t(1) << highestBitIndex) - 1, 0}; 
+    mask=tmp;
+  } else {
+    Morton128 tmp = {~uint64_t(0), (uint64_t(1) << (highestBitIndex-64)) - 1}; 
+    mask=tmp;
+  } // a mask that sets all bits below that sentinel bit to 1 and all bits above to 0
+
+  Morton128 rawMortonRaw = {morton.low, morton.high};
+  Morton128 rawMorton = bitandMorton(rawMortonRaw, mask);
+
+
+  // now we can extract the x, y and z coordinates by compacting the bits. since we know that the x bits are at position 0, 3, 6... we can just shift the raw morton code to the right by 0, 1 and 2 bits and then compact the bits to get the original coordinates.
+  return int3(
+      (int)CompactBits128(rawMorton),
+      (int)CompactBits128(bitshiftDownMorton(rawMorton, 1)),
+      (int)CompactBits128(bitshiftDownMorton(rawMorton, 2))
+  );
+}
+
+/// <summary>
+/// reads the depth of that location extremely efficiently. make sure the location code contains a sentinel bit.
+/// </summary>
+uint GetDepth(Morton128 morton)
+{
+  uint highestBitIndex = morton.high != 0 ? 127 - lzcnt(morton.high) : 63 - lzcnt(morton.low);
+  return (highestBitIndex / 3);
+}
+
+/// <summary>
+/// returns the morton code of the child node
+/// </summary>
+Morton128 GetParent(Morton128 morton)
+{
+  Morton128 stripped = bitshiftDownMorton(morton, 3);
+  return stripped; //TODO: explaination
+}
+
+/// <summary>
+/// adds a new child index and returns the morton code of the child node. the child index is a value between 0 and 7 that indicates which child node it is.
+/// </summary>
+Morton128 AppendChild(Morton128 morton, uint childIndex)
+{
+  Morton128 stripped = bitshiftMorton(morton, 3);
+  stripped.low |= childIndex;
+  return stripped; //TODO: explaination
+}
+
+
+Chunk ChunkFromMorton(Morton128 morton) {
+  uint depth = GetDepth(morton);
+  double sizeSingle = (double(1) / double(uint64_t(1) << depth)) * _Scale[0];
+  float3 startCoord = float3(double3(DecodeToCoord(morton)) * sizeSingle);
+  float3 size = float3(sizeSingle, sizeSingle, sizeSingle);
+
+  Chunk output = {startCoord, size};
+  return output;
+}
+
+
+void GenerateCell() {
+}
+
 [numthreads(1, 1, 1)]
 void GenerateTestCube(uint3 id : SV_DispatchThreadID)
 {
-    if (id.x != 0 || id.y != 0 || id.z != 0) return;
 
-    float3 faceNormals[6] = {
-        float3( 0,  0,  1),
-        float3( 0,  0, -1),
-        float3( 1,  0,  0),
-        float3(-1,  0,  0),
-        float3( 0,  1,  0),
-        float3( 0, -1,  0)
-    };
-
-    float3 faceU[6] = {
-        float3( 1, 0, 0),
-        float3(-1, 0, 0),
-        float3( 0, 1, 0),
-        float3( 0, 0, 1),
-        float3( 0, 0, 1),
-        float3( 1, 0, 0)
-    };
-
-    float3 faceV[6] = {
-        float3(0, 1, 0),
-        float3(0, 1, 0),
-        float3(0, 0, 1),
-        float3(0, 1, 0),
-        float3(1, 0, 0),
-        float3(0, 0, 1)
-    };
-
-    for (uint f = 0; f < 6; f++)
-    {
-        uint vi = f * 4;
-        uint ii = f * 6;
-
-        float3 n = faceNormals[f];
-        float3 u = faceU[f];
-        float3 v = faceV[f];
-        float3 c = n * 0.5;
-
-        _Vertices[vi + 0].localPos = c - u * 0.5 - v * 0.5;
-        _Vertices[vi + 1].localPos = c + u * 0.5 - v * 0.5;
-        _Vertices[vi + 2].localPos = c + u * 0.5 + v * 0.5;
-        _Vertices[vi + 3].localPos = c - u * 0.5 + v * 0.5;
-
-        _Vertices[vi + 0].normal = n;
-        _Vertices[vi + 1].normal = n;
-        _Vertices[vi + 2].normal = n;
-        _Vertices[vi + 3].normal = n;
-
-
-        _Indices[ii + 0] = vi + 0;
-        _Indices[ii + 1] = vi + 1;
-        _Indices[ii + 2] = vi + 2;
-        _Indices[ii + 3] = vi + 0;
-        _Indices[ii + 4] = vi + 2;
-        _Indices[ii + 5] = vi + 3;
-    }
-
+  
+  
+  
 }

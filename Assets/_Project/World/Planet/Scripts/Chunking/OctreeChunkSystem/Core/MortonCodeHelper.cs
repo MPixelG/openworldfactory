@@ -80,7 +80,7 @@ namespace _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core
       int highestBitIndex = morton.High != 0 ? 127 - math.lzcnt(morton.High) : 63 - math.lzcnt(morton.Low);
 
 
-      Morton128 mask = highestBitIndex < 64 ? new Morton128((1ul << highestBitIndex) - 1ul, 0) : new Morton128(0, (1ul << highestBitIndex) - 1ul); // a mask that sets all bits below that sentinel bit to 1 and all bits above to 0
+      Morton128 mask = highestBitIndex < 64 ? new Morton128((1ul << highestBitIndex) - 1ul, 0) : new Morton128(0, (1ul << (highestBitIndex - 64)) - 1ul); // a mask that sets all bits below that sentinel bit to 1 and all bits above to 0
 
       Morton128 rawMorton = new Morton128(morton.Low, morton.High) & mask;
 
