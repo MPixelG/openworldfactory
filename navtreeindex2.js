@@ -230,7 +230,9 @@ var NAVTREEINDEX2 =
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0.html#ae81152537d0ac852f64d360898979bd1":[1,0,0,0,0,0,0,1,2,0,0,0,0],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendeaffb3bc554321e86abbf935e4b58d6f0.html#afbfd573613d58d107a31ef4d7560c79c":[1,0,0,0,0,0,0,1,2,0,0,0,1],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html":[1,0,0,0,0,0,3,0,2],
+"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html#a0a7b194cdc037758f280a5ad30d540e5":[1,0,0,0,0,0,3,0,2,5],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html#a16a1dc5b12fe4176633fcc5b409a4e4a":[1,0,0,0,0,0,3,0,2,3],
+"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html#a26a24fe7fff10c5ddab6d8b673382c52":[1,0,0,0,0,0,3,0,2,6],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html#a43077a98e08898bbb99abcee1f12e5f5":[1,0,0,0,0,0,3,0,2,2],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html#a46311b57edee3c5dd7a48b8237c728df":[1,0,0,0,0,0,3,0,2,4],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html#a6057eec7f5c2f46180ed806111763b9e":[1,0,0,0,0,0,3,0,2,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1FieldData.html#ae793483189573615d478a0739ac5b0cb":[1,0,0,0,0,0,4,0,0,2],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html":[1,0,0,0,0,0,4,0,1],
 "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a059d5fbec89482fc975d6e202e8b3193":[1,0,0,0,0,0,4,0,1,1],
-"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a3a863b6b0ed93ee5e10478ca9db293ca":[1,0,0,0,0,0,4,0,1,0],
-"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1BurstMeshGeneratorJob2.html":[1,0,0,0,0,0,4,1,0,0],
-"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Core_1_1BurstMeshGeneratorJob2.html#a100e6be67b6c6c291a0fde5762d8ed3a":[1,0,0,0,0,0,4,1,0,0,11]
+"struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1DensitySampling_1_1Voxel.html#a3a863b6b0ed93ee5e10478ca9db293ca":[1,0,0,0,0,0,4,0,1,0]
 };

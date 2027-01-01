@@ -202,113 +202,111 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00127">127</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  128</span>    {</div>
-<div class="line"><span class="lineno">  129</span>      ReleaseBuffers();</div>
-<div class="line"><span class="lineno">  130</span>      </div>
-<div class="line"><span class="lineno">  131</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> chunkCount = 2; <span class="comment">//TODO: DYNAMIC;</span></div>
-<div class="line"><span class="lineno">  132</span> </div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00130">130</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  131</span>    {</div>
+<div class="line"><span class="lineno">  132</span>      ReleaseBuffers();</div>
 <div class="line"><span class="lineno">  133</span> </div>
-<div class="line"><span class="lineno">  134</span>      resolution = Mathf.Max(1, resolution);</div>
-<div class="line"><span class="lineno">  135</span>      <span class="keywordtype">int</span> res = resolution;</div>
-<div class="line"><span class="lineno">  136</span>      <span class="keywordtype">long</span> cellsL = (long)res * res * res;</div>
-<div class="line"><span class="lineno">  137</span>      <span class="keywordtype">long</span> samplesL = (long)res + 1;</div>
-<div class="line"><span class="lineno">  138</span>      <span class="keywordtype">long</span> densityCountL = samplesL * samplesL * samplesL;</div>
-<div class="line"><span class="lineno">  139</span>      <span class="keywordtype">long</span> edgeCountL = 3L * res * samplesL * samplesL * chunkCount;</div>
-<div class="line"><span class="lineno">  140</span>      <span class="keywordtype">long</span> maxIndexCountL = 15L * cellsL * chunkCount; <span class="comment">// worst case: 5 triangles per Marching Cubes cell</span></div>
-<div class="line"><span class="lineno">  141</span> </div>
-<div class="line"><span class="lineno">  142</span>      <span class="keywordflow">if</span> (maxIndexCountL &gt; <span class="keywordtype">int</span>.MaxValue)</div>
-<div class="line"><span class="lineno">  143</span>      {</div>
-<div class="line"><span class="lineno">  144</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError($<span class="stringliteral">&quot;Resolution {res} is too large for 32-bit buffer indices/memory.&quot;</span>);</div>
-<div class="line"><span class="lineno">  145</span>        enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  146</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  147</span>      }</div>
-<div class="line"><span class="lineno">  148</span> </div>
-<div class="line"><span class="lineno">  149</span>      <span class="keywordtype">int</span> count = (int)cellsL;</div>
-<div class="line"><span class="lineno">  150</span>      <span class="keywordtype">int</span> densityCount = (int)densityCountL;</div>
-<div class="line"><span class="lineno">  151</span>      <span class="keywordtype">int</span> edgeCount = (int)edgeCountL;</div>
-<div class="line"><span class="lineno">  152</span>      <span class="keywordtype">int</span> maxIndexCount = (int)maxIndexCountL;</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span> </div>
-<div class="line"><span class="lineno">  155</span>      _voxels = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  156</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  157</span>          count,</div>
-<div class="line"><span class="lineno">  158</span>          Marshal.SizeOf&lt;Voxel&gt;());</div>
-<div class="line"><span class="lineno">  159</span>      _result = <span class="keyword">new</span> NativeArray&lt;Voxel&gt;(count, Allocator.Persistent);</div>
-<div class="line"><span class="lineno">  160</span> </div>
-<div class="line"><span class="lineno">  161</span>      <span class="comment">// A vertex is allocated per triangle corner before deduplication, so</span></div>
-<div class="line"><span class="lineno">  162</span>      <span class="comment">// maxIndexCount is a safe upper bound for the vertex buffer as well.</span></div>
-<div class="line"><span class="lineno">  163</span>      _vertices = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  164</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  165</span>          maxIndexCount,</div>
-<div class="line"><span class="lineno">  166</span>          Marshal.SizeOf&lt;Vertex&gt;());</div>
-<div class="line"><span class="lineno">  167</span> </div>
-<div class="line"><span class="lineno">  168</span>      _indices = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  169</span>          GraphicsBuffer.Target.Index | GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  170</span>          maxIndexCount,</div>
-<div class="line"><span class="lineno">  171</span>          <span class="keyword">sizeof</span>(uint));</div>
-<div class="line"><span class="lineno">  172</span> </div>
-<div class="line"><span class="lineno">  173</span>      _densities = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  174</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  175</span>          densityCount * chunkCount,</div>
-<div class="line"><span class="lineno">  176</span>          <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>));</div>
-<div class="line"><span class="lineno">  177</span> </div>
-<div class="line"><span class="lineno">  178</span>      _mcRegularCellClass = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  179</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  180</span>          TablesGpu.RawRegularCellClass.Length,</div>
-<div class="line"><span class="lineno">  181</span>          <span class="keyword">sizeof</span>(uint));</div>
-<div class="line"><span class="lineno">  182</span> </div>
-<div class="line"><span class="lineno">  183</span>      _mcRegularCellData = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  184</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  185</span>          TablesGpu.RawRegularCellData.Length,</div>
-<div class="line"><span class="lineno">  186</span>          Marshal.SizeOf&lt;TablesGpu.RegularCellDataGpu&gt;());</div>
-<div class="line"><span class="lineno">  187</span> </div>
-<div class="line"><span class="lineno">  188</span>      _mcRegularVertexData = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  189</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  190</span>          TablesGpu.RawRegularVertexData.Length,</div>
-<div class="line"><span class="lineno">  191</span>          <span class="keyword">sizeof</span>(uint));</div>
-<div class="line"><span class="lineno">  192</span> </div>
-<div class="line"><span class="lineno">  193</span>      _mcRegularCellClass.SetData(TablesGpu.RawRegularCellClass);</div>
-<div class="line"><span class="lineno">  194</span>      _mcRegularCellData.SetData(TablesGpu.RawRegularCellData);</div>
-<div class="line"><span class="lineno">  195</span>      _mcRegularVertexData.SetData(TablesGpu.RawRegularVertexData);</div>
-<div class="line"><span class="lineno">  196</span> </div>
-<div class="line"><span class="lineno">  197</span>      _edgeToVertex = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  198</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  199</span>          edgeCount,</div>
-<div class="line"><span class="lineno">  200</span>          <span class="keyword">sizeof</span>(uint));</div>
-<div class="line"><span class="lineno">  201</span>      _edgeInit = <span class="keyword">new</span> uint[edgeCount];</div>
-<div class="line"><span class="lineno">  202</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; edgeCount; i++)</div>
-<div class="line"><span class="lineno">  203</span>        _edgeInit[i] = 0xFFFFFFFFu;</div>
-<div class="line"><span class="lineno">  204</span> </div>
-<div class="line"><span class="lineno">  205</span>      _vertexCounts = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  206</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  207</span>          chunkCount,</div>
-<div class="line"><span class="lineno">  208</span>          <span class="keyword">sizeof</span>(uint));</div>
-<div class="line"><span class="lineno">  209</span>      _indexCounts = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  210</span>        GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  211</span>        chunkCount,</div>
-<div class="line"><span class="lineno">  212</span>        <span class="keyword">sizeof</span>(uint));</div>
-<div class="line"><span class="lineno">  213</span> </div>
-<div class="line"><span class="lineno">  214</span>      _chunks = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  215</span>          GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  216</span>          chunkCount,</div>
-<div class="line"><span class="lineno">  217</span>          Marshal.SizeOf&lt;Morton128&gt;());</div>
-<div class="line"><span class="lineno">  218</span>      </div>
-<div class="line"><span class="lineno">  219</span>      _infos = <span class="keyword">new</span> GraphicsBuffer(</div>
-<div class="line"><span class="lineno">  220</span>        GraphicsBuffer.Target.Structured,</div>
-<div class="line"><span class="lineno">  221</span>        chunkCount,</div>
-<div class="line"><span class="lineno">  222</span>        Marshal.SizeOf&lt;ChunkDataInfo&gt;());</div>
-<div class="line"><span class="lineno">  223</span>      </div>
-<div class="line"><span class="lineno">  224</span>      </div>
-<div class="line"><span class="lineno">  225</span>      </div>
+<div class="line"><span class="lineno">  134</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> chunkCount = 19; <span class="comment">//TODO: DYNAMIC;</span></div>
+<div class="line"><span class="lineno">  135</span> </div>
+<div class="line"><span class="lineno">  136</span> </div>
+<div class="line"><span class="lineno">  137</span>      resolution = Mathf.Max(1, resolution);</div>
+<div class="line"><span class="lineno">  138</span>      <span class="keywordtype">int</span> res = resolution;</div>
+<div class="line"><span class="lineno">  139</span>      <span class="keywordtype">long</span> cellsL = (long)res * res * res;</div>
+<div class="line"><span class="lineno">  140</span>      <span class="keywordtype">long</span> samplesL = (long)res + 1;</div>
+<div class="line"><span class="lineno">  141</span>      <span class="keywordtype">long</span> densityCountL = samplesL * samplesL * samplesL;</div>
+<div class="line"><span class="lineno">  142</span>      <span class="keywordtype">long</span> edgeCountL = 3L * res * samplesL * samplesL * chunkCount;</div>
+<div class="line"><span class="lineno">  143</span>      <span class="keywordtype">long</span> maxIndexCountL = 15L * cellsL * chunkCount;</div>
+<div class="line"><span class="lineno">  144</span> </div>
+<div class="line"><span class="lineno">  145</span>      <span class="keywordflow">if</span> (maxIndexCountL &gt; <span class="keywordtype">int</span>.MaxValue)</div>
+<div class="line"><span class="lineno">  146</span>      {</div>
+<div class="line"><span class="lineno">  147</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError($<span class="stringliteral">&quot;Resolution {res} is too large for 32-bit buffer indices/memory.&quot;</span>);</div>
+<div class="line"><span class="lineno">  148</span>        enabled = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  149</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  150</span>      }</div>
+<div class="line"><span class="lineno">  151</span> </div>
+<div class="line"><span class="lineno">  152</span>      <span class="keywordtype">int</span> count = (int)cellsL;</div>
+<div class="line"><span class="lineno">  153</span>      <span class="keywordtype">int</span> densityCount = (int)densityCountL;</div>
+<div class="line"><span class="lineno">  154</span>      <span class="keywordtype">int</span> edgeCount = (int)edgeCountL;</div>
+<div class="line"><span class="lineno">  155</span>      <span class="keywordtype">int</span> maxIndexCount = (int)maxIndexCountL;</div>
+<div class="line"><span class="lineno">  156</span> </div>
+<div class="line"><span class="lineno">  157</span> </div>
+<div class="line"><span class="lineno">  158</span>      _voxels = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  159</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  160</span>          count,</div>
+<div class="line"><span class="lineno">  161</span>          Marshal.SizeOf&lt;Voxel&gt;());</div>
+<div class="line"><span class="lineno">  162</span>      _result = <span class="keyword">new</span> NativeArray&lt;Voxel&gt;(count, Allocator.Persistent);</div>
+<div class="line"><span class="lineno">  163</span> </div>
+<div class="line"><span class="lineno">  164</span>      _vertices = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  165</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  166</span>          maxIndexCount,</div>
+<div class="line"><span class="lineno">  167</span>          Marshal.SizeOf&lt;Vertex&gt;());</div>
+<div class="line"><span class="lineno">  168</span> </div>
+<div class="line"><span class="lineno">  169</span>      _indices = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  170</span>          GraphicsBuffer.Target.Index | GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  171</span>          maxIndexCount,</div>
+<div class="line"><span class="lineno">  172</span>          <span class="keyword">sizeof</span>(uint));</div>
+<div class="line"><span class="lineno">  173</span> </div>
+<div class="line"><span class="lineno">  174</span>      _densities = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  175</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  176</span>          densityCount * chunkCount,</div>
+<div class="line"><span class="lineno">  177</span>          <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>));</div>
+<div class="line"><span class="lineno">  178</span> </div>
+<div class="line"><span class="lineno">  179</span>      _mcRegularCellClass = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  180</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  181</span>          TablesGpu.RawRegularCellClass.Length,</div>
+<div class="line"><span class="lineno">  182</span>          <span class="keyword">sizeof</span>(uint));</div>
+<div class="line"><span class="lineno">  183</span> </div>
+<div class="line"><span class="lineno">  184</span>      _mcRegularCellData = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  185</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  186</span>          TablesGpu.RawRegularCellData.Length,</div>
+<div class="line"><span class="lineno">  187</span>          Marshal.SizeOf&lt;TablesGpu.RegularCellDataGpu&gt;());</div>
+<div class="line"><span class="lineno">  188</span> </div>
+<div class="line"><span class="lineno">  189</span>      _mcRegularVertexData = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  190</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  191</span>          TablesGpu.RawRegularVertexData.Length,</div>
+<div class="line"><span class="lineno">  192</span>          <span class="keyword">sizeof</span>(uint));</div>
+<div class="line"><span class="lineno">  193</span> </div>
+<div class="line"><span class="lineno">  194</span>      _mcRegularCellClass.SetData(TablesGpu.RawRegularCellClass);</div>
+<div class="line"><span class="lineno">  195</span>      _mcRegularCellData.SetData(TablesGpu.RawRegularCellData);</div>
+<div class="line"><span class="lineno">  196</span>      _mcRegularVertexData.SetData(TablesGpu.RawRegularVertexData);</div>
+<div class="line"><span class="lineno">  197</span> </div>
+<div class="line"><span class="lineno">  198</span>      _edgeToVertex = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  199</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  200</span>          edgeCount,</div>
+<div class="line"><span class="lineno">  201</span>          <span class="keyword">sizeof</span>(uint));</div>
+<div class="line"><span class="lineno">  202</span>      _edgeInit = <span class="keyword">new</span> uint[edgeCount];</div>
+<div class="line"><span class="lineno">  203</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; edgeCount; i++)</div>
+<div class="line"><span class="lineno">  204</span>        _edgeInit[i] = 0xFFFFFFFFu;</div>
+<div class="line"><span class="lineno">  205</span> </div>
+<div class="line"><span class="lineno">  206</span>      _vertexCounts = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  207</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  208</span>          chunkCount,</div>
+<div class="line"><span class="lineno">  209</span>          <span class="keyword">sizeof</span>(uint));</div>
+<div class="line"><span class="lineno">  210</span>      _indexCounts = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  211</span>        GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  212</span>        chunkCount,</div>
+<div class="line"><span class="lineno">  213</span>        <span class="keyword">sizeof</span>(uint));</div>
+<div class="line"><span class="lineno">  214</span> </div>
+<div class="line"><span class="lineno">  215</span>      _chunks = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  216</span>          GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  217</span>          chunkCount,</div>
+<div class="line"><span class="lineno">  218</span>          Marshal.SizeOf&lt;Morton128&gt;());</div>
+<div class="line"><span class="lineno">  219</span> </div>
+<div class="line"><span class="lineno">  220</span>      _infos = <span class="keyword">new</span> GraphicsBuffer(</div>
+<div class="line"><span class="lineno">  221</span>        GraphicsBuffer.Target.Structured,</div>
+<div class="line"><span class="lineno">  222</span>        chunkCount,</div>
+<div class="line"><span class="lineno">  223</span>        Marshal.SizeOf&lt;ChunkDataInfo&gt;());</div>
+<div class="line"><span class="lineno">  224</span> </div>
+<div class="line"><span class="lineno">  225</span> </div>
 <div class="line"><span class="lineno">  226</span> </div>
-<div class="line"><span class="lineno">  227</span>      _allocatedResolution = res;</div>
-<div class="line"><span class="lineno">  228</span>    }</div>
+<div class="line"><span class="lineno">  227</span> </div>
+<div class="line"><span class="lineno">  228</span>      _allocatedResolution = res;</div>
+<div class="line"><span class="lineno">  229</span>    }</div>
 <div class="ttc" id="aPlanetManager_8cs_html_a0100be52d45f14348918ea69ec09f959"><div class="ttname"><a href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a></div><div class="ttdeci">UnityEngine.Debug Debug</div><div class="ttdef"><b>Definition</b> <a href="PlanetManager_8cs_source.html#l00009">PlanetManager.cs:9</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00067">_allocatedResolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00082">_chunks</a>, <a class="el" href="GpuManager_8cs_source.html#l00059">_densities</a>, <a class="el" href="GpuManager_8cs_source.html#l00070">_edgeInit</a>, <a class="el" href="GpuManager_8cs_source.html#l00077">_edgeToVertex</a>, <a class="el" href="GpuManager_8cs_source.html#l00079">_indexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00060">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00083">_infos</a>, <a class="el" href="GpuManager_8cs_source.html#l00074">_mcRegularCellClass</a>, <a class="el" href="GpuManager_8cs_source.html#l00073">_mcRegularCellData</a>, <a class="el" href="GpuManager_8cs_source.html#l00075">_mcRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_result</a>, <a class="el" href="GpuManager_8cs_source.html#l00078">_vertexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00058">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00057">_voxels</a>, <a class="el" href="TablesGpu_8cs_source.html#l00016">_Project.World.Atmosphere.Shader.TablesGpu.RawRegularCellClass</a>, <a class="el" href="TablesGpu_8cs_source.html#l00036">_Project.World.Atmosphere.Shader.TablesGpu.RawRegularCellData</a>, <a class="el" href="TablesGpu_8cs_source.html#l00056">_Project.World.Atmosphere.Shader.TablesGpu.RawRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00020">resolution</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00070">_allocatedResolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00085">_chunks</a>, <a class="el" href="GpuManager_8cs_source.html#l00062">_densities</a>, <a class="el" href="GpuManager_8cs_source.html#l00073">_edgeInit</a>, <a class="el" href="GpuManager_8cs_source.html#l00080">_edgeToVertex</a>, <a class="el" href="GpuManager_8cs_source.html#l00082">_indexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00063">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00086">_infos</a>, <a class="el" href="GpuManager_8cs_source.html#l00077">_mcRegularCellClass</a>, <a class="el" href="GpuManager_8cs_source.html#l00076">_mcRegularCellData</a>, <a class="el" href="GpuManager_8cs_source.html#l00078">_mcRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00064">_result</a>, <a class="el" href="GpuManager_8cs_source.html#l00081">_vertexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00060">_voxels</a>, <a class="el" href="TablesGpu_8cs_source.html#l00016">_Project.World.Atmosphere.Shader.TablesGpu.RawRegularCellClass</a>, <a class="el" href="TablesGpu_8cs_source.html#l00036">_Project.World.Atmosphere.Shader.TablesGpu.RawRegularCellData</a>, <a class="el" href="TablesGpu_8cs_source.html#l00056">_Project.World.Atmosphere.Shader.TablesGpu.RawRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00020">resolution</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
@@ -359,37 +357,37 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00276">276</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  277</span>    {</div>
-<div class="line"><span class="lineno">  278</span>      Shader shader = vertexShader != <span class="keyword">null</span></div>
-<div class="line"><span class="lineno">  279</span>          ? vertexShader</div>
-<div class="line"><span class="lineno">  280</span>          : Shader.Find(<span class="stringliteral">&quot;GpuTest/ProceduralVertices&quot;</span>);</div>
-<div class="line"><span class="lineno">  281</span> </div>
-<div class="line"><span class="lineno">  282</span>      <span class="keywordflow">if</span> (shader == <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  283</span>      {</div>
-<div class="line"><span class="lineno">  284</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex shader &#39;GpuTest/ProceduralVertices&#39; not found&quot;</span>);</div>
-<div class="line"><span class="lineno">  285</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  286</span>      }</div>
-<div class="line"><span class="lineno">  287</span> </div>
-<div class="line"><span class="lineno">  288</span>      _material = <span class="keyword">new</span> Material(shader) { hideFlags = HideFlags.HideAndDontSave };</div>
-<div class="line"><span class="lineno">  289</span>      _material.SetFloat(<span class="stringliteral">&quot;_Scale&quot;</span>, TestCubeScale);</div>
-<div class="line"><span class="lineno">  290</span>      _material.SetBuffer(<span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
-<div class="line"><span class="lineno">  291</span> </div>
-<div class="line"><span class="lineno">  292</span>      <span class="keywordtype">float</span> boundsSize = TestCubeScale * 3f;</div>
-<div class="line"><span class="lineno">  293</span>      _renderParams = <span class="keyword">new</span> RenderParams(_material)</div>
-<div class="line"><span class="lineno">  294</span>      {</div>
-<div class="line"><span class="lineno">  295</span>        camera = <span class="keyword">null</span>,</div>
-<div class="line"><span class="lineno">  296</span>        layer = 0,</div>
-<div class="line"><span class="lineno">  297</span>        worldBounds = <span class="keyword">new</span> Bounds(<a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero, <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.one * boundsSize),</div>
-<div class="line"><span class="lineno">  298</span>        shadowCastingMode = ShadowCastingMode.Off,</div>
-<div class="line"><span class="lineno">  299</span>        receiveShadows = <span class="keyword">false</span></div>
-<div class="line"><span class="lineno">  300</span>      };</div>
-<div class="line"><span class="lineno">  301</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00277">277</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  278</span>    {</div>
+<div class="line"><span class="lineno">  279</span>      Shader shader = vertexShader != <span class="keyword">null</span></div>
+<div class="line"><span class="lineno">  280</span>          ? vertexShader</div>
+<div class="line"><span class="lineno">  281</span>          : Shader.Find(<span class="stringliteral">&quot;GpuTest/ProceduralVertices&quot;</span>);</div>
+<div class="line"><span class="lineno">  282</span> </div>
+<div class="line"><span class="lineno">  283</span>      <span class="keywordflow">if</span> (shader == <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  284</span>      {</div>
+<div class="line"><span class="lineno">  285</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex shader &#39;GpuTest/ProceduralVertices&#39; not found&quot;</span>);</div>
+<div class="line"><span class="lineno">  286</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  287</span>      }</div>
+<div class="line"><span class="lineno">  288</span> </div>
+<div class="line"><span class="lineno">  289</span>      _material = <span class="keyword">new</span> Material(shader) { hideFlags = HideFlags.HideAndDontSave };</div>
+<div class="line"><span class="lineno">  290</span>      _material.SetFloat(<span class="stringliteral">&quot;_Scale&quot;</span>, TestCubeScale);</div>
+<div class="line"><span class="lineno">  291</span>      _material.SetBuffer(<span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
+<div class="line"><span class="lineno">  292</span> </div>
+<div class="line"><span class="lineno">  293</span>      <span class="keywordtype">float</span> boundsSize = TestCubeScale * 3f;</div>
+<div class="line"><span class="lineno">  294</span>      _renderParams = <span class="keyword">new</span> RenderParams(_material)</div>
+<div class="line"><span class="lineno">  295</span>      {</div>
+<div class="line"><span class="lineno">  296</span>        camera = <span class="keyword">null</span>,</div>
+<div class="line"><span class="lineno">  297</span>        layer = 0,</div>
+<div class="line"><span class="lineno">  298</span>        worldBounds = <span class="keyword">new</span> Bounds(<a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.zero, <a class="code hl_typedef" href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a>.one * boundsSize),</div>
+<div class="line"><span class="lineno">  299</span>        shadowCastingMode = ShadowCastingMode.Off,</div>
+<div class="line"><span class="lineno">  300</span>        receiveShadows = <span class="keyword">false</span></div>
+<div class="line"><span class="lineno">  301</span>      };</div>
+<div class="line"><span class="lineno">  302</span>    }</div>
 <div class="ttc" id="aMeshData_8cs_html_af3326292fdd04d2b384b6d781d9594f6"><div class="ttname"><a href="MeshData_8cs.html#af3326292fdd04d2b384b6d781d9594f6">Vector3</a></div><div class="ttdeci">UnityEngine.Vector3 Vector3</div><div class="ttdef"><b>Definition</b> <a href="MeshData_8cs_source.html#l00004">MeshData.cs:4</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00062">_material</a>, <a class="el" href="GpuManager_8cs_source.html#l00063">_renderParams</a>, <a class="el" href="GpuManager_8cs_source.html#l00058">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00055">TestCubeScale</a>, and <a class="el" href="GpuManager_8cs_source.html#l00019">vertexShader</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00065">_material</a>, <a class="el" href="GpuManager_8cs_source.html#l00066">_renderParams</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00058">TestCubeScale</a>, and <a class="el" href="GpuManager_8cs_source.html#l00019">vertexShader</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
@@ -429,20 +427,20 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00484">484</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  485</span>    {</div>
-<div class="line"><span class="lineno">  486</span>      <span class="keywordflow">if</span> (!_testReady || _material == <span class="keyword">null</span> || _indices == <span class="keyword">null</span> || _currentIndexCount &lt;= 0) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  487</span> </div>
-<div class="line"><span class="lineno">  488</span>      Graphics.RenderPrimitivesIndexed(</div>
-<div class="line"><span class="lineno">  489</span>          _renderParams,</div>
-<div class="line"><span class="lineno">  490</span>          MeshTopology.Triangles,</div>
-<div class="line"><span class="lineno">  491</span>          _indices,</div>
-<div class="line"><span class="lineno">  492</span>          _currentIndexCount);</div>
-<div class="line"><span class="lineno">  493</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00510">510</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  511</span>    {</div>
+<div class="line"><span class="lineno">  512</span>      <span class="keywordflow">if</span> (!_testReady || _material == <span class="keyword">null</span> || _indices == <span class="keyword">null</span> || _currentIndexCount &lt;= 0) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  513</span> </div>
+<div class="line"><span class="lineno">  514</span>      Graphics.RenderPrimitivesIndexed(</div>
+<div class="line"><span class="lineno">  515</span>          _renderParams,</div>
+<div class="line"><span class="lineno">  516</span>          MeshTopology.Triangles,</div>
+<div class="line"><span class="lineno">  517</span>          _indices,</div>
+<div class="line"><span class="lineno">  518</span>          _currentIndexCount);</div>
+<div class="line"><span class="lineno">  519</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00069">_currentIndexCount</a>, <a class="el" href="GpuManager_8cs_source.html#l00060">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00062">_material</a>, <a class="el" href="GpuManager_8cs_source.html#l00063">_renderParams</a>, and <a class="el" href="GpuManager_8cs_source.html#l00068">_testReady</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00072">_currentIndexCount</a>, <a class="el" href="GpuManager_8cs_source.html#l00063">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00065">_material</a>, <a class="el" href="GpuManager_8cs_source.html#l00066">_renderParams</a>, and <a class="el" href="GpuManager_8cs_source.html#l00071">_testReady</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00495">Update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00521">Update()</a>.</p>
 <div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
@@ -482,19 +480,19 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00264">264</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  265</span>    {</div>
-<div class="line"><span class="lineno">  266</span>      ReleaseBuffers();</div>
-<div class="line"><span class="lineno">  267</span> </div>
-<div class="line"><span class="lineno">  268</span>      <span class="keywordflow">if</span> (_material != <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  269</span>      {</div>
-<div class="line"><span class="lineno">  270</span>        <span class="keywordflow">if</span> (Application.isPlaying) Destroy(_material);</div>
-<div class="line"><span class="lineno">  271</span>        <span class="keywordflow">else</span> DestroyImmediate(_material);</div>
-<div class="line"><span class="lineno">  272</span>        _material = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  273</span>      }</div>
-<div class="line"><span class="lineno">  274</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00265">265</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  266</span>    {</div>
+<div class="line"><span class="lineno">  267</span>      ReleaseBuffers();</div>
+<div class="line"><span class="lineno">  268</span> </div>
+<div class="line"><span class="lineno">  269</span>      <span class="keywordflow">if</span> (_material != <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  270</span>      {</div>
+<div class="line"><span class="lineno">  271</span>        <span class="keywordflow">if</span> (Application.isPlaying) Destroy(_material);</div>
+<div class="line"><span class="lineno">  272</span>        <span class="keywordflow">else</span> DestroyImmediate(_material);</div>
+<div class="line"><span class="lineno">  273</span>        _material = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  274</span>      }</div>
+<div class="line"><span class="lineno">  275</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00062">_material</a>, and <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00065">_material</a>, and <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>.</p>
 <div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
@@ -532,43 +530,43 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00086">86</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   87</span>    {</div>
-<div class="line"><span class="lineno">   88</span>      <span class="keywordflow">if</span> (!SystemInfo.supportsComputeShaders)</div>
-<div class="line"><span class="lineno">   89</span>      {</div>
-<div class="line"><span class="lineno">   90</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Compute shaders not supported&quot;</span>);</div>
-<div class="line"><span class="lineno">   91</span>        enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   92</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   93</span>      }</div>
-<div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>      <span class="keywordflow">if</span> (densityCompute == <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">   96</span>      {</div>
-<div class="line"><span class="lineno">   97</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Density compute shader not assigned&quot;</span>);</div>
-<div class="line"><span class="lineno">   98</span>        enabled = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   99</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  100</span>      }</div>
-<div class="line"><span class="lineno">  101</span> </div>
-<div class="line"><span class="lineno">  102</span> </div>
-<div class="line"><span class="lineno">  103</span>      <span class="keywordflow">if</span> (vertexGenCompute != <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  104</span>        _vertexGenKernel = vertexGenCompute.FindKernel(<span class="stringliteral">&quot;GenerateMesh&quot;</span>);</div>
-<div class="line"><span class="lineno">  105</span>      <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  106</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex gen compute shader not assigned&quot;</span>);</div>
-<div class="line"><span class="lineno">  107</span>      <span class="keywordflow">if</span> (vertexCountCompute != <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  108</span>        _vertexCountKernel = vertexCountCompute.FindKernel(<span class="stringliteral">&quot;CalculateVertexCounts&quot;</span>);</div>
-<div class="line"><span class="lineno">  109</span>      <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  110</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex count compute shader not assigned&quot;</span>);</div>
-<div class="line"><span class="lineno">  111</span>      <span class="keywordflow">if</span> (densityCompute != <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  112</span>        _densityKernel = densityCompute.FindKernel(<span class="stringliteral">&quot;GenerateDensity&quot;</span>);</div>
-<div class="line"><span class="lineno">  113</span>      <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  114</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex compute shader not assigned&quot;</span>);</div>
-<div class="line"><span class="lineno">  115</span> </div>
-<div class="line"><span class="lineno">  116</span>      AllocateBuffers();</div>
-<div class="line"><span class="lineno">  117</span>      <span class="keywordflow">if</span> (_vertices == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00089">89</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   90</span>    {</div>
+<div class="line"><span class="lineno">   91</span>      <span class="keywordflow">if</span> (!SystemInfo.supportsComputeShaders)</div>
+<div class="line"><span class="lineno">   92</span>      {</div>
+<div class="line"><span class="lineno">   93</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Compute shaders not supported&quot;</span>);</div>
+<div class="line"><span class="lineno">   94</span>        enabled = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   95</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   96</span>      }</div>
+<div class="line"><span class="lineno">   97</span> </div>
+<div class="line"><span class="lineno">   98</span>      <span class="keywordflow">if</span> (densityCompute == <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">   99</span>      {</div>
+<div class="line"><span class="lineno">  100</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Density compute shader not assigned&quot;</span>);</div>
+<div class="line"><span class="lineno">  101</span>        enabled = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  102</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  103</span>      }</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span> </div>
+<div class="line"><span class="lineno">  106</span>      <span class="keywordflow">if</span> (vertexGenCompute != <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  107</span>        _vertexGenKernel = vertexGenCompute.FindKernel(<span class="stringliteral">&quot;GenerateMesh&quot;</span>);</div>
+<div class="line"><span class="lineno">  108</span>      <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  109</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex gen compute shader not assigned&quot;</span>);</div>
+<div class="line"><span class="lineno">  110</span>      <span class="keywordflow">if</span> (vertexCountCompute != <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  111</span>        _vertexCountKernel = vertexCountCompute.FindKernel(<span class="stringliteral">&quot;CalculateVertexCounts&quot;</span>);</div>
+<div class="line"><span class="lineno">  112</span>      <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  113</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex count compute shader not assigned&quot;</span>);</div>
+<div class="line"><span class="lineno">  114</span>      <span class="keywordflow">if</span> (densityCompute != <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  115</span>        _densityKernel = densityCompute.FindKernel(<span class="stringliteral">&quot;GenerateDensity&quot;</span>);</div>
+<div class="line"><span class="lineno">  116</span>      <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  117</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex compute shader not assigned&quot;</span>);</div>
 <div class="line"><span class="lineno">  118</span> </div>
-<div class="line"><span class="lineno">  119</span>      CreateMaterial();</div>
-<div class="line"><span class="lineno">  120</span>    }</div>
+<div class="line"><span class="lineno">  119</span>      AllocateBuffers();</div>
+<div class="line"><span class="lineno">  120</span>      <span class="keywordflow">if</span> (_vertices == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  121</span> </div>
+<div class="line"><span class="lineno">  122</span>      CreateMaterial();</div>
+<div class="line"><span class="lineno">  123</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00066">_densityKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00064">_vertexCountKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00065">_vertexGenKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00058">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00016">densityCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00017">vertexCountCompute</a>, and <a class="el" href="GpuManager_8cs_source.html#l00018">vertexGenCompute</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00069">_densityKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00067">_vertexCountKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00068">_vertexGenKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00016">densityCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00017">vertexCountCompute</a>, and <a class="el" href="GpuManager_8cs_source.html#l00018">vertexGenCompute</a>.</p>
 <div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary" style="display:block;">
 </div>
@@ -610,10 +608,10 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00122">122</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  123</span>    {</div>
-<div class="line"><span class="lineno">  124</span>      resolution = Mathf.Max(1, resolution);</div>
-<div class="line"><span class="lineno">  125</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00125">125</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  126</span>    {</div>
+<div class="line"><span class="lineno">  127</span>      resolution = Mathf.Max(1, resolution);</div>
+<div class="line"><span class="lineno">  128</span>    }</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00020">resolution</a>.</p>
 
@@ -642,43 +640,43 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00230">230</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  231</span>    {</div>
-<div class="line"><span class="lineno">  232</span>      _testReady = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  233</span>      _currentIndexCount = 0;</div>
-<div class="line"><span class="lineno">  234</span>      _allocatedResolution = -1;</div>
-<div class="line"><span class="lineno">  235</span> </div>
-<div class="line"><span class="lineno">  236</span>      _vertices?.Dispose();</div>
-<div class="line"><span class="lineno">  237</span>      _indices?.Dispose();</div>
-<div class="line"><span class="lineno">  238</span>      _voxels?.Dispose();</div>
-<div class="line"><span class="lineno">  239</span>      _densities?.Dispose();</div>
-<div class="line"><span class="lineno">  240</span>      _mcRegularCellClass?.Dispose();</div>
-<div class="line"><span class="lineno">  241</span>      _mcRegularCellData?.Dispose();</div>
-<div class="line"><span class="lineno">  242</span>      _mcRegularVertexData?.Dispose();</div>
-<div class="line"><span class="lineno">  243</span>      _edgeToVertex?.Dispose();</div>
-<div class="line"><span class="lineno">  244</span>      _vertexCounts?.Dispose();</div>
-<div class="line"><span class="lineno">  245</span>      _indexCounts?.Dispose();</div>
-<div class="line"><span class="lineno">  246</span>      _chunks?.Dispose();</div>
-<div class="line"><span class="lineno">  247</span>      _infos?.Dispose();</div>
-<div class="line"><span class="lineno">  248</span>      _vertices = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  249</span>      _indices = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  250</span>      _voxels = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  251</span>      _densities = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  252</span>      _mcRegularCellClass = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  253</span>      _mcRegularCellData = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  254</span>      _mcRegularVertexData = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  255</span>      _edgeToVertex = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  256</span>      _vertexCounts = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  257</span>      _indexCounts = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  258</span>      _chunks = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  259</span>      _infos = <span class="keyword">null</span>;</div>
-<div class="line"><span class="lineno">  260</span> </div>
-<div class="line"><span class="lineno">  261</span>      <span class="keywordflow">if</span> (_result.IsCreated) _result.Dispose();</div>
-<div class="line"><span class="lineno">  262</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00231">231</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  232</span>    {</div>
+<div class="line"><span class="lineno">  233</span>      _testReady = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  234</span>      _currentIndexCount = 0;</div>
+<div class="line"><span class="lineno">  235</span>      _allocatedResolution = -1;</div>
+<div class="line"><span class="lineno">  236</span> </div>
+<div class="line"><span class="lineno">  237</span>      _vertices?.Dispose();</div>
+<div class="line"><span class="lineno">  238</span>      _indices?.Dispose();</div>
+<div class="line"><span class="lineno">  239</span>      _voxels?.Dispose();</div>
+<div class="line"><span class="lineno">  240</span>      _densities?.Dispose();</div>
+<div class="line"><span class="lineno">  241</span>      _mcRegularCellClass?.Dispose();</div>
+<div class="line"><span class="lineno">  242</span>      _mcRegularCellData?.Dispose();</div>
+<div class="line"><span class="lineno">  243</span>      _mcRegularVertexData?.Dispose();</div>
+<div class="line"><span class="lineno">  244</span>      _edgeToVertex?.Dispose();</div>
+<div class="line"><span class="lineno">  245</span>      _vertexCounts?.Dispose();</div>
+<div class="line"><span class="lineno">  246</span>      _indexCounts?.Dispose();</div>
+<div class="line"><span class="lineno">  247</span>      _chunks?.Dispose();</div>
+<div class="line"><span class="lineno">  248</span>      _infos?.Dispose();</div>
+<div class="line"><span class="lineno">  249</span>      _vertices = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  250</span>      _indices = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  251</span>      _voxels = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  252</span>      _densities = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  253</span>      _mcRegularCellClass = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  254</span>      _mcRegularCellData = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  255</span>      _mcRegularVertexData = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  256</span>      _edgeToVertex = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  257</span>      _vertexCounts = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  258</span>      _indexCounts = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  259</span>      _chunks = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  260</span>      _infos = <span class="keyword">null</span>;</div>
+<div class="line"><span class="lineno">  261</span> </div>
+<div class="line"><span class="lineno">  262</span>      <span class="keywordflow">if</span> (_result.IsCreated) _result.Dispose();</div>
+<div class="line"><span class="lineno">  263</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00067">_allocatedResolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00082">_chunks</a>, <a class="el" href="GpuManager_8cs_source.html#l00069">_currentIndexCount</a>, <a class="el" href="GpuManager_8cs_source.html#l00059">_densities</a>, <a class="el" href="GpuManager_8cs_source.html#l00077">_edgeToVertex</a>, <a class="el" href="GpuManager_8cs_source.html#l00079">_indexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00060">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00083">_infos</a>, <a class="el" href="GpuManager_8cs_source.html#l00074">_mcRegularCellClass</a>, <a class="el" href="GpuManager_8cs_source.html#l00073">_mcRegularCellData</a>, <a class="el" href="GpuManager_8cs_source.html#l00075">_mcRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_result</a>, <a class="el" href="GpuManager_8cs_source.html#l00068">_testReady</a>, <a class="el" href="GpuManager_8cs_source.html#l00078">_vertexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00058">_vertices</a>, and <a class="el" href="GpuManager_8cs_source.html#l00057">_voxels</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00070">_allocatedResolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00085">_chunks</a>, <a class="el" href="GpuManager_8cs_source.html#l00072">_currentIndexCount</a>, <a class="el" href="GpuManager_8cs_source.html#l00062">_densities</a>, <a class="el" href="GpuManager_8cs_source.html#l00080">_edgeToVertex</a>, <a class="el" href="GpuManager_8cs_source.html#l00082">_indexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00063">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00086">_infos</a>, <a class="el" href="GpuManager_8cs_source.html#l00077">_mcRegularCellClass</a>, <a class="el" href="GpuManager_8cs_source.html#l00076">_mcRegularCellData</a>, <a class="el" href="GpuManager_8cs_source.html#l00078">_mcRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00064">_result</a>, <a class="el" href="GpuManager_8cs_source.html#l00071">_testReady</a>, <a class="el" href="GpuManager_8cs_source.html#l00081">_vertexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_vertices</a>, and <a class="el" href="GpuManager_8cs_source.html#l00060">_voxels</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00264">OnDisable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00265">OnDisable()</a>.</p>
 <div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary" style="display:block;">
 </div>
@@ -722,17 +720,34 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00304">304</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  305</span>    {</div>
-<div class="line"><span class="lineno">  306</span>      TestVertices(<span class="keyword">new</span>[] {</div>
-<div class="line"><span class="lineno">  307</span>        <span class="keyword">new</span> int3(1, 0, 0).EncodeToMorton(2),</div>
-<div class="line"><span class="lineno">  308</span>        <span class="keyword">new</span> int3(0, 1, 0).EncodeToMorton(2),</div>
-<div class="line"><span class="lineno">  309</span>      });</div>
-<div class="line"><span class="lineno">  310</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00305">305</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  306</span>    {</div>
+<div class="line"><span class="lineno">  307</span>      TestVertices(<span class="keyword">new</span>[] {</div>
+<div class="line"><span class="lineno">  308</span>        <span class="keyword">new</span> int3(0, 0, 1).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  309</span>        <span class="keyword">new</span> int3(0, 1, 0).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  310</span>        <span class="keyword">new</span> int3(1, 0, 0).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  311</span>        <span class="keyword">new</span> int3(1, 0, 1).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  312</span>        <span class="keyword">new</span> int3(1, 1, 1).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  313</span>        <span class="keyword">new</span> int3(1, 1, 0).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  314</span>        <span class="keyword">new</span> int3(0, 1, 1).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  315</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(3),</div>
+<div class="line"><span class="lineno">  316</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  317</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  318</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  319</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  320</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  321</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  322</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  323</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  324</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  325</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  326</span>        <span class="keyword">new</span> int3(0, 0, 0).EncodeToMorton(0),</div>
+<div class="line"><span class="lineno">  327</span>      });</div>
+<div class="line"><span class="lineno">  328</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00304">TestVertices()</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00305">TestVertices()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00304">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00305">TestVertices()</a>.</p>
 <div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary" style="display:block;">
 </div>
@@ -779,177 +794,185 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00311">311</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  312</span>    {</div>
-<div class="line"><span class="lineno">  313</span>      <span class="keywordflow">if</span> (vertexGenCompute == <span class="keyword">null</span> || densityCompute == <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  314</span>      {</div>
-<div class="line"><span class="lineno">  315</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex test is not set up correctly&quot;</span>);</div>
-<div class="line"><span class="lineno">  316</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  317</span>      }</div>
-<div class="line"><span class="lineno">  318</span> </div>
-<div class="line"><span class="lineno">  319</span>      <span class="keywordflow">if</span> (_vertices == <span class="keyword">null</span> || _indices == <span class="keyword">null</span> || _allocatedResolution != resolution)</div>
-<div class="line"><span class="lineno">  320</span>      {</div>
-<div class="line"><span class="lineno">  321</span>        AllocateBuffers();</div>
-<div class="line"><span class="lineno">  322</span>        <span class="keywordflow">if</span> (_vertices == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  323</span>        <span class="keywordflow">if</span> (_material == <span class="keyword">null</span>) CreateMaterial();</div>
-<div class="line"><span class="lineno">  324</span>        _material.SetBuffer(<span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
-<div class="line"><span class="lineno">  325</span>      }</div>
-<div class="line"><span class="lineno">  326</span>      </div>
-<div class="line"><span class="lineno">  327</span>      </div>
-<div class="line"><span class="lineno">  328</span>      _counterInit = <span class="keyword">new</span> uint[chunks.Length];</div>
-<div class="line"><span class="lineno">  329</span> </div>
-<div class="line"><span class="lineno">  330</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> chunkCount = 2;</div>
-<div class="line"><span class="lineno">  331</span> </div>
-<div class="line"><span class="lineno">  332</span>      <span class="keywordtype">int</span> samples = resolution + 1;</div>
-<div class="line"><span class="lineno">  333</span>      <span class="keywordtype">int</span> samplesPerChunk = samples * samples * samples;</div>
-<div class="line"><span class="lineno">  334</span> </div>
-<div class="line"><span class="lineno">  335</span>      <span class="keywordtype">int</span> groupsPerDimension = Mathf.CeilToInt(resolution / 4f);</div>
-<div class="line"><span class="lineno">  336</span>      <span class="keywordtype">int</span> groupsPerChunk = groupsPerDimension * groupsPerDimension * groupsPerDimension;</div>
-<div class="line"><span class="lineno">  337</span> </div>
-<div class="line"><span class="lineno">  338</span>      <span class="keywordtype">int</span> totalGroups = chunkCount * groupsPerChunk;</div>
-<div class="line"><span class="lineno">  339</span>      <span class="keywordtype">int</span> totalDensityCount = chunkCount * samplesPerChunk;</div>
-<div class="line"><span class="lineno">  340</span> </div>
-<div class="line"><span class="lineno">  341</span> </div>
-<div class="line"><span class="lineno">  342</span>      _chunks.SetData(chunks);</div>
-<div class="line"><span class="lineno">  343</span> </div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00329">329</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  330</span>    {</div>
+<div class="line"><span class="lineno">  331</span>      <span class="keywordflow">if</span> (vertexGenCompute == <span class="keyword">null</span> || densityCompute == <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  332</span>      {</div>
+<div class="line"><span class="lineno">  333</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex test is not set up correctly&quot;</span>);</div>
+<div class="line"><span class="lineno">  334</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  335</span>      }</div>
+<div class="line"><span class="lineno">  336</span> </div>
+<div class="line"><span class="lineno">  337</span>      <span class="keywordflow">if</span> (_vertices == <span class="keyword">null</span> || _indices == <span class="keyword">null</span> || _allocatedResolution != resolution)</div>
+<div class="line"><span class="lineno">  338</span>      {</div>
+<div class="line"><span class="lineno">  339</span>        AllocateBuffers();</div>
+<div class="line"><span class="lineno">  340</span>        <span class="keywordflow">if</span> (_vertices == <span class="keyword">null</span>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  341</span>        <span class="keywordflow">if</span> (_material == <span class="keyword">null</span>) CreateMaterial();</div>
+<div class="line"><span class="lineno">  342</span>        _material.SetBuffer(<span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
+<div class="line"><span class="lineno">  343</span>      }</div>
 <div class="line"><span class="lineno">  344</span> </div>
-<div class="line"><span class="lineno">  345</span>      Stopwatch stopwatch = <span class="keyword">new</span>();</div>
-<div class="line"><span class="lineno">  346</span>      stopwatch.Start();</div>
+<div class="line"><span class="lineno">  345</span> </div>
+<div class="line"><span class="lineno">  346</span>      _counterInit = <span class="keyword">new</span> uint[chunks.Length];</div>
 <div class="line"><span class="lineno">  347</span> </div>
-<div class="line"><span class="lineno">  348</span>      densityCompute.SetBuffer(_densityKernel, <span class="stringliteral">&quot;_Densities&quot;</span>, _densities);</div>
-<div class="line"><span class="lineno">  349</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_Resolution&quot;</span>, resolution);</div>
-<div class="line"><span class="lineno">  350</span>      densityCompute.SetFloat(<span class="stringliteral">&quot;_Scale&quot;</span>, 1f);</div>
-<div class="line"><span class="lineno">  351</span>      densityCompute.SetFloats(<span class="stringliteral">&quot;_Radius&quot;</span>, 10.0f);</div>
-<div class="line"><span class="lineno">  352</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_Seed&quot;</span>, 10);</div>
-<div class="line"><span class="lineno">  353</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_Octaves&quot;</span>, workOctaves);</div>
-<div class="line"><span class="lineno">  354</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_WorkLayers&quot;</span>, workLayers);</div>
+<div class="line"><span class="lineno">  348</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> chunkCount = 19;</div>
+<div class="line"><span class="lineno">  349</span> </div>
+<div class="line"><span class="lineno">  350</span>      <span class="keywordtype">int</span> samples = resolution + 1;</div>
+<div class="line"><span class="lineno">  351</span>      <span class="keywordtype">int</span> samplesPerChunk = samples * samples * samples;</div>
+<div class="line"><span class="lineno">  352</span> </div>
+<div class="line"><span class="lineno">  353</span>      <span class="keywordtype">int</span> groupsPerDimension = Mathf.CeilToInt(resolution / 4f);</div>
+<div class="line"><span class="lineno">  354</span>      <span class="keywordtype">int</span> groupsPerChunk = groupsPerDimension * groupsPerDimension * groupsPerDimension;</div>
 <div class="line"><span class="lineno">  355</span> </div>
-<div class="line"><span class="lineno">  356</span>      densityCompute.SetBuffer(_densityKernel, <span class="stringliteral">&quot;_Chunks&quot;</span>, _chunks);</div>
-<div class="line"><span class="lineno">  357</span> </div>
-<div class="line"><span class="lineno">  358</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_GroupsPerDimension&quot;</span>, groupsPerDimension);</div>
-<div class="line"><span class="lineno">  359</span> </div>
+<div class="line"><span class="lineno">  356</span>      <span class="keywordtype">int</span> densityGroupsPerDimension = Mathf.CeilToInt((resolution + 1) / 4f);</div>
+<div class="line"><span class="lineno">  357</span>      <span class="keywordtype">int</span> densityGroupsPerChunk = densityGroupsPerDimension * densityGroupsPerDimension * densityGroupsPerDimension;</div>
+<div class="line"><span class="lineno">  358</span> </div>
+<div class="line"><span class="lineno">  359</span>      <span class="keywordtype">int</span> totalDensityCount = chunkCount * samplesPerChunk;</div>
 <div class="line"><span class="lineno">  360</span> </div>
-<div class="line"><span class="lineno">  361</span>      densityCompute.Dispatch(</div>
-<div class="line"><span class="lineno">  362</span>          _densityKernel,</div>
-<div class="line"><span class="lineno">  363</span>          totalGroups,</div>
-<div class="line"><span class="lineno">  364</span>          1,</div>
-<div class="line"><span class="lineno">  365</span>          1</div>
-<div class="line"><span class="lineno">  366</span>      );</div>
-<div class="line"><span class="lineno">  367</span>      </div>
-<div class="line"><span class="lineno">  368</span>      _edgeToVertex.SetData(_edgeInit);</div>
-<div class="line"><span class="lineno">  369</span>      _vertexCounts.SetData(_counterInit);</div>
-<div class="line"><span class="lineno">  370</span>      _indexCounts.SetData(_counterInit);</div>
-<div class="line"><span class="lineno">  371</span>      </div>
-<div class="line"><span class="lineno">  372</span>      vertexCountCompute.SetInt(<span class="stringliteral">&quot;_Resolution&quot;</span>, resolution);</div>
-<div class="line"><span class="lineno">  373</span>      vertexCountCompute.SetInt(<span class="stringliteral">&quot;_GroupsPerDimension&quot;</span>, groupsPerDimension);</div>
-<div class="line"><span class="lineno">  374</span>      </div>
-<div class="line"><span class="lineno">  375</span>      vertexGenCompute.SetFloat(<span class="stringliteral">&quot;_IsoLevel&quot;</span>, 0f);</div>
-<div class="line"><span class="lineno">  376</span> </div>
-<div class="line"><span class="lineno">  377</span>      </div>
-<div class="line"><span class="lineno">  378</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_Densities&quot;</span>, _densities);</div>
-<div class="line"><span class="lineno">  379</span>      </div>
-<div class="line"><span class="lineno">  380</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_RegularCellClass&quot;</span>, _mcRegularCellClass);</div>
-<div class="line"><span class="lineno">  381</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_RegularCellData&quot;</span>, _mcRegularCellData);</div>
-<div class="line"><span class="lineno">  382</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_RegularVertexData&quot;</span>, _mcRegularVertexData);</div>
-<div class="line"><span class="lineno">  383</span>      </div>
-<div class="line"><span class="lineno">  384</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_EdgeToVertex&quot;</span>, _edgeToVertex);</div>
-<div class="line"><span class="lineno">  385</span>      </div>
-<div class="line"><span class="lineno">  386</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_VertexCounts&quot;</span>, _vertexCounts);</div>
-<div class="line"><span class="lineno">  387</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_IndexCounts&quot;</span>, _indexCounts);</div>
-<div class="line"><span class="lineno">  388</span>      </div>
-<div class="line"><span class="lineno">  389</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_Chunks&quot;</span>, _chunks);</div>
-<div class="line"><span class="lineno">  390</span>      </div>
+<div class="line"><span class="lineno">  361</span> </div>
+<div class="line"><span class="lineno">  362</span>      _chunks.SetData(chunks);</div>
+<div class="line"><span class="lineno">  363</span> </div>
+<div class="line"><span class="lineno">  364</span> </div>
+<div class="line"><span class="lineno">  365</span>      Stopwatch stopwatch = <span class="keyword">new</span>();</div>
+<div class="line"><span class="lineno">  366</span>      stopwatch.Start();</div>
+<div class="line"><span class="lineno">  367</span> </div>
+<div class="line"><span class="lineno">  368</span>      densityCompute.SetBuffer(_densityKernel, <span class="stringliteral">&quot;_Densities&quot;</span>, _densities);</div>
+<div class="line"><span class="lineno">  369</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_Resolution&quot;</span>, resolution);</div>
+<div class="line"><span class="lineno">  370</span>      densityCompute.SetFloat(<span class="stringliteral">&quot;_Scale&quot;</span>, 1f);</div>
+<div class="line"><span class="lineno">  371</span>      densityCompute.SetFloats(<span class="stringliteral">&quot;_Radius&quot;</span>, 10.0f);</div>
+<div class="line"><span class="lineno">  372</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_Seed&quot;</span>, 10);</div>
+<div class="line"><span class="lineno">  373</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_Octaves&quot;</span>, workOctaves);</div>
+<div class="line"><span class="lineno">  374</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_WorkLayers&quot;</span>, workLayers);</div>
+<div class="line"><span class="lineno">  375</span> </div>
+<div class="line"><span class="lineno">  376</span>      densityCompute.SetBuffer(_densityKernel, <span class="stringliteral">&quot;_Chunks&quot;</span>, _chunks);</div>
+<div class="line"><span class="lineno">  377</span> </div>
+<div class="line"><span class="lineno">  378</span>      densityCompute.SetInt(<span class="stringliteral">&quot;_GroupsPerDimension&quot;</span>, densityGroupsPerDimension);</div>
+<div class="line"><span class="lineno">  379</span> </div>
+<div class="line"><span class="lineno">  380</span> </div>
+<div class="line"><span class="lineno">  381</span>      densityCompute.Dispatch(</div>
+<div class="line"><span class="lineno">  382</span>          _densityKernel,</div>
+<div class="line"><span class="lineno">  383</span>          chunkCount * densityGroupsPerChunk,</div>
+<div class="line"><span class="lineno">  384</span>          1,</div>
+<div class="line"><span class="lineno">  385</span>          1</div>
+<div class="line"><span class="lineno">  386</span>      );</div>
+<div class="line"><span class="lineno">  387</span> </div>
+<div class="line"><span class="lineno">  388</span>      _edgeToVertex.SetData(_edgeInit);</div>
+<div class="line"><span class="lineno">  389</span>      _vertexCounts.SetData(_counterInit);</div>
+<div class="line"><span class="lineno">  390</span>      _indexCounts.SetData(_counterInit);</div>
 <div class="line"><span class="lineno">  391</span> </div>
-<div class="line"><span class="lineno">  392</span>      vertexCountCompute.Dispatch(</div>
-<div class="line"><span class="lineno">  393</span>        _vertexCountKernel,</div>
-<div class="line"><span class="lineno">  394</span>        totalGroups,</div>
-<div class="line"><span class="lineno">  395</span>        1,</div>
-<div class="line"><span class="lineno">  396</span>        1</div>
-<div class="line"><span class="lineno">  397</span>      );</div>
-<div class="line"><span class="lineno">  398</span>      </div>
+<div class="line"><span class="lineno">  392</span>      vertexCountCompute.SetInt(<span class="stringliteral">&quot;_Resolution&quot;</span>, resolution);</div>
+<div class="line"><span class="lineno">  393</span>      vertexCountCompute.SetInt(<span class="stringliteral">&quot;_GroupsPerDimension&quot;</span>, groupsPerDimension);</div>
+<div class="line"><span class="lineno">  394</span> </div>
+<div class="line"><span class="lineno">  395</span>      vertexGenCompute.SetFloat(<span class="stringliteral">&quot;_IsoLevel&quot;</span>, 0f);</div>
+<div class="line"><span class="lineno">  396</span> </div>
+<div class="line"><span class="lineno">  397</span> </div>
+<div class="line"><span class="lineno">  398</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_Densities&quot;</span>, _densities);</div>
 <div class="line"><span class="lineno">  399</span> </div>
-<div class="line"><span class="lineno">  400</span>      </div>
-<div class="line"><span class="lineno">  401</span>      </div>
-<div class="line"><span class="lineno">  402</span>      </div>
+<div class="line"><span class="lineno">  400</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_RegularCellClass&quot;</span>, _mcRegularCellClass);</div>
+<div class="line"><span class="lineno">  401</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_RegularCellData&quot;</span>, _mcRegularCellData);</div>
+<div class="line"><span class="lineno">  402</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_RegularVertexData&quot;</span>, _mcRegularVertexData);</div>
 <div class="line"><span class="lineno">  403</span> </div>
-<div class="line"><span class="lineno">  404</span>      uint[] vertexCounts = <span class="keyword">new</span> uint[chunkCount];</div>
-<div class="line"><span class="lineno">  405</span>      uint[] indexCounts = <span class="keyword">new</span> uint[chunkCount];</div>
-<div class="line"><span class="lineno">  406</span>      _vertexCounts.GetData(vertexCounts);</div>
-<div class="line"><span class="lineno">  407</span>      _indexCounts.GetData(indexCounts);</div>
-<div class="line"><span class="lineno">  408</span>      </div>
-<div class="line"><span class="lineno">  409</span>      ChunkDataInfo[] chunkInfos = <span class="keyword">new</span> ChunkDataInfo[chunkCount];</div>
+<div class="line"><span class="lineno">  404</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_EdgeToVertex&quot;</span>, _edgeToVertex);</div>
+<div class="line"><span class="lineno">  405</span> </div>
+<div class="line"><span class="lineno">  406</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_VertexCounts&quot;</span>, _vertexCounts);</div>
+<div class="line"><span class="lineno">  407</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_IndexCounts&quot;</span>, _indexCounts);</div>
+<div class="line"><span class="lineno">  408</span> </div>
+<div class="line"><span class="lineno">  409</span>      vertexCountCompute.SetBuffer(_vertexCountKernel, <span class="stringliteral">&quot;_Chunks&quot;</span>, _chunks);</div>
 <div class="line"><span class="lineno">  410</span> </div>
-<div class="line"><span class="lineno">  411</span>      uint currentVertexOffset = 0;</div>
-<div class="line"><span class="lineno">  412</span>      uint currentIndexOffset = 0;</div>
-<div class="line"><span class="lineno">  413</span> </div>
-<div class="line"><span class="lineno">  414</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i&lt;vertexCounts.Length; i++)</div>
-<div class="line"><span class="lineno">  415</span>      {</div>
-<div class="line"><span class="lineno">  416</span>        uint vertexCount = vertexCounts[i]; </div>
-<div class="line"><span class="lineno">  417</span>        uint indexCount = indexCounts[i];</div>
-<div class="line"><span class="lineno">  418</span>        chunkInfos[i] = <span class="keyword">new</span> ChunkDataInfo(currentVertexOffset, vertexCount, currentIndexOffset, indexCount);</div>
-<div class="line"><span class="lineno">  419</span>        </div>
-<div class="line"><span class="lineno">  420</span>        currentVertexOffset += vertexCount;</div>
-<div class="line"><span class="lineno">  421</span>        currentIndexOffset += indexCount;</div>
-<div class="line"><span class="lineno">  422</span>      }</div>
-<div class="line"><span class="lineno">  423</span>      _currentIndexCount = (int) currentIndexOffset;</div>
-<div class="line"><span class="lineno">  424</span>      </div>
-<div class="line"><span class="lineno">  425</span>      _infos.SetData(chunkInfos);</div>
-<div class="line"><span class="lineno">  426</span> </div>
-<div class="line"><span class="lineno">  427</span> </div>
-<div class="line"><span class="lineno">  428</span>      _edgeToVertex.SetData(_edgeInit);</div>
-<div class="line"><span class="lineno">  429</span>      _vertexCounts.SetData(_counterInit);</div>
-<div class="line"><span class="lineno">  430</span>      _indexCounts.SetData(_counterInit);</div>
-<div class="line"><span class="lineno">  431</span>      </div>
-<div class="line"><span class="lineno">  432</span> </div>
+<div class="line"><span class="lineno">  411</span> </div>
+<div class="line"><span class="lineno">  412</span>      vertexCountCompute.Dispatch(</div>
+<div class="line"><span class="lineno">  413</span>        _vertexCountKernel,</div>
+<div class="line"><span class="lineno">  414</span>        chunkCount * groupsPerChunk,</div>
+<div class="line"><span class="lineno">  415</span>        1,</div>
+<div class="line"><span class="lineno">  416</span>        1</div>
+<div class="line"><span class="lineno">  417</span>      );</div>
+<div class="line"><span class="lineno">  418</span> </div>
+<div class="line"><span class="lineno">  419</span> </div>
+<div class="line"><span class="lineno">  420</span> </div>
+<div class="line"><span class="lineno">  421</span> </div>
+<div class="line"><span class="lineno">  422</span> </div>
+<div class="line"><span class="lineno">  423</span> </div>
+<div class="line"><span class="lineno">  424</span>      uint[] vertexCounts = <span class="keyword">new</span> uint[chunkCount];</div>
+<div class="line"><span class="lineno">  425</span>      uint[] indexCounts = <span class="keyword">new</span> uint[chunkCount];</div>
+<div class="line"><span class="lineno">  426</span>      _vertexCounts.GetData(vertexCounts);</div>
+<div class="line"><span class="lineno">  427</span>      _indexCounts.GetData(indexCounts);</div>
+<div class="line"><span class="lineno">  428</span> </div>
+<div class="line"><span class="lineno">  429</span>      ChunkDataInfo[] chunkInfos = <span class="keyword">new</span> ChunkDataInfo[chunkCount];</div>
+<div class="line"><span class="lineno">  430</span> </div>
+<div class="line"><span class="lineno">  431</span>      uint currentVertexOffset = 0;</div>
+<div class="line"><span class="lineno">  432</span>      uint currentIndexOffset = 0;</div>
 <div class="line"><span class="lineno">  433</span> </div>
-<div class="line"><span class="lineno">  434</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Infos&quot;</span>, _infos);</div>
-<div class="line"><span class="lineno">  435</span> </div>
-<div class="line"><span class="lineno">  436</span>      </div>
-<div class="line"><span class="lineno">  437</span>      </div>
-<div class="line"><span class="lineno">  438</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
-<div class="line"><span class="lineno">  439</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Indices&quot;</span>, _indices);</div>
-<div class="line"><span class="lineno">  440</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Densities&quot;</span>, _densities);</div>
-<div class="line"><span class="lineno">  441</span>      vertexGenCompute.SetInt(<span class="stringliteral">&quot;_Resolution&quot;</span>, resolution);</div>
-<div class="line"><span class="lineno">  442</span>      vertexGenCompute.SetFloat(<span class="stringliteral">&quot;_Scale&quot;</span>, 1f);</div>
-<div class="line"><span class="lineno">  443</span>      vertexGenCompute.SetFloat(<span class="stringliteral">&quot;_IsoLevel&quot;</span>, 0f);</div>
+<div class="line"><span class="lineno">  434</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; vertexCounts.Length; i++)</div>
+<div class="line"><span class="lineno">  435</span>      {</div>
+<div class="line"><span class="lineno">  436</span>        uint vertexCount = vertexCounts[i];</div>
+<div class="line"><span class="lineno">  437</span>        uint indexCount = indexCounts[i];</div>
+<div class="line"><span class="lineno">  438</span>        chunkInfos[i] = <span class="keyword">new</span> ChunkDataInfo(currentVertexOffset, vertexCount, currentIndexOffset, indexCount);</div>
+<div class="line"><span class="lineno">  439</span> </div>
+<div class="line"><span class="lineno">  440</span>        currentVertexOffset += vertexCount;</div>
+<div class="line"><span class="lineno">  441</span>        currentIndexOffset += indexCount;</div>
+<div class="line"><span class="lineno">  442</span>      }</div>
+<div class="line"><span class="lineno">  443</span>      _currentIndexCount = (int)currentIndexOffset;</div>
 <div class="line"><span class="lineno">  444</span> </div>
-<div class="line"><span class="lineno">  445</span> </div>
-<div class="line"><span class="lineno">  446</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Chunks&quot;</span>, _chunks);</div>
-<div class="line"><span class="lineno">  447</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_RegularCellClass&quot;</span>, _mcRegularCellClass);</div>
-<div class="line"><span class="lineno">  448</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_RegularCellData&quot;</span>, _mcRegularCellData);</div>
-<div class="line"><span class="lineno">  449</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_RegularVertexData&quot;</span>, _mcRegularVertexData);</div>
-<div class="line"><span class="lineno">  450</span> </div>
-<div class="line"><span class="lineno">  451</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_EdgeToVertex&quot;</span>, _edgeToVertex);</div>
-<div class="line"><span class="lineno">  452</span>      </div>
-<div class="line"><span class="lineno">  453</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_VertexCounts&quot;</span>, _vertexCounts);</div>
-<div class="line"><span class="lineno">  454</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_IndexCounts&quot;</span>, _indexCounts);</div>
-<div class="line"><span class="lineno">  455</span> </div>
-<div class="line"><span class="lineno">  456</span>      vertexGenCompute.SetInt(<span class="stringliteral">&quot;_GroupsPerDimension&quot;</span>, groupsPerDimension);</div>
+<div class="line"><span class="lineno">  445</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; chunkCount; i++)</div>
+<div class="line"><span class="lineno">  446</span>      {</div>
+<div class="line"><span class="lineno">  447</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log($<span class="stringliteral">&quot;Chunk {i}: {chunkInfos[i].VertexSize} vertices, {chunkInfos[i].IndexSize / 3} triangles.&quot;</span>);</div>
+<div class="line"><span class="lineno">  448</span>        <span class="keywordflow">if</span> (chunkInfos[i].IndexSize == 0)</div>
+<div class="line"><span class="lineno">  449</span>          <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogWarning($<span class="stringliteral">&quot;Chunk {i} generated no geometry (does not intersect the iso-surface).&quot;</span>);</div>
+<div class="line"><span class="lineno">  450</span>      }</div>
+<div class="line"><span class="lineno">  451</span> </div>
+<div class="line"><span class="lineno">  452</span>      _infos.SetData(chunkInfos);</div>
+<div class="line"><span class="lineno">  453</span> </div>
+<div class="line"><span class="lineno">  454</span> </div>
+<div class="line"><span class="lineno">  455</span>      _vertexCounts.SetData(_counterInit);</div>
+<div class="line"><span class="lineno">  456</span>      _indexCounts.SetData(_counterInit);</div>
 <div class="line"><span class="lineno">  457</span> </div>
-<div class="line"><span class="lineno">  458</span>      vertexGenCompute.Dispatch(_vertexGenKernel, chunkCount * groupsPerChunk, 1, 1);</div>
-<div class="line"><span class="lineno">  459</span>      <span class="keywordflow">if</span> (_material == <span class="keyword">null</span>)</div>
-<div class="line"><span class="lineno">  460</span>      {</div>
-<div class="line"><span class="lineno">  461</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex material is not set up correctly&quot;</span>);</div>
-<div class="line"><span class="lineno">  462</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  463</span>      }</div>
-<div class="line"><span class="lineno">  464</span> </div>
-<div class="line"><span class="lineno">  465</span>      _material.SetBuffer(<span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
-<div class="line"><span class="lineno">  466</span> </div>
-<div class="line"><span class="lineno">  467</span> </div>
-<div class="line"><span class="lineno">  468</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log($<span class="stringliteral">&quot;Marching cubes dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms, generated {_currentIndexCount} indices.&quot;</span>);</div>
-<div class="line"><span class="lineno">  469</span> </div>
-<div class="line"><span class="lineno">  470</span>      _testReady = _currentIndexCount &gt; 0;</div>
+<div class="line"><span class="lineno">  458</span> </div>
+<div class="line"><span class="lineno">  459</span> </div>
+<div class="line"><span class="lineno">  460</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Infos&quot;</span>, _infos);</div>
+<div class="line"><span class="lineno">  461</span> </div>
+<div class="line"><span class="lineno">  462</span> </div>
+<div class="line"><span class="lineno">  463</span> </div>
+<div class="line"><span class="lineno">  464</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
+<div class="line"><span class="lineno">  465</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Indices&quot;</span>, _indices);</div>
+<div class="line"><span class="lineno">  466</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Densities&quot;</span>, _densities);</div>
+<div class="line"><span class="lineno">  467</span>      vertexGenCompute.SetInt(<span class="stringliteral">&quot;_Resolution&quot;</span>, resolution);</div>
+<div class="line"><span class="lineno">  468</span>      vertexGenCompute.SetFloat(<span class="stringliteral">&quot;_Scale&quot;</span>, 1f);</div>
+<div class="line"><span class="lineno">  469</span>      vertexGenCompute.SetFloat(<span class="stringliteral">&quot;_IsoLevel&quot;</span>, 0f);</div>
+<div class="line"><span class="lineno">  470</span> </div>
 <div class="line"><span class="lineno">  471</span> </div>
-<div class="line"><span class="lineno">  472</span>      </div>
-<div class="line"><span class="lineno">  473</span>      DrawTestMesh();</div>
-<div class="line"><span class="lineno">  474</span> </div>
-<div class="line"><span class="lineno">  475</span><span class="preprocessor">#if UNITY_EDITOR</span></div>
-<div class="line"><span class="lineno">  476</span>      UnityEditor.EditorApplication.QueuePlayerLoopUpdate();</div>
-<div class="line"><span class="lineno">  477</span>      UnityEditor.SceneView.RepaintAll();</div>
-<div class="line"><span class="lineno">  478</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  479</span>    }</div>
+<div class="line"><span class="lineno">  472</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_Chunks&quot;</span>, _chunks);</div>
+<div class="line"><span class="lineno">  473</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_RegularCellClass&quot;</span>, _mcRegularCellClass);</div>
+<div class="line"><span class="lineno">  474</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_RegularCellData&quot;</span>, _mcRegularCellData);</div>
+<div class="line"><span class="lineno">  475</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_RegularVertexData&quot;</span>, _mcRegularVertexData);</div>
+<div class="line"><span class="lineno">  476</span> </div>
+<div class="line"><span class="lineno">  477</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_EdgeToVertex&quot;</span>, _edgeToVertex);</div>
+<div class="line"><span class="lineno">  478</span> </div>
+<div class="line"><span class="lineno">  479</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_VertexCounts&quot;</span>, _vertexCounts);</div>
+<div class="line"><span class="lineno">  480</span>      vertexGenCompute.SetBuffer(_vertexGenKernel, <span class="stringliteral">&quot;_IndexCounts&quot;</span>, _indexCounts);</div>
+<div class="line"><span class="lineno">  481</span> </div>
+<div class="line"><span class="lineno">  482</span>      vertexGenCompute.SetInt(<span class="stringliteral">&quot;_GroupsPerDimension&quot;</span>, groupsPerDimension);</div>
+<div class="line"><span class="lineno">  483</span> </div>
+<div class="line"><span class="lineno">  484</span>      vertexGenCompute.Dispatch(_vertexGenKernel, chunkCount * groupsPerChunk, 1, 1);</div>
+<div class="line"><span class="lineno">  485</span>      <span class="keywordflow">if</span> (_material == <span class="keyword">null</span>)</div>
+<div class="line"><span class="lineno">  486</span>      {</div>
+<div class="line"><span class="lineno">  487</span>        <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.LogError(<span class="stringliteral">&quot;Vertex material is not set up correctly&quot;</span>);</div>
+<div class="line"><span class="lineno">  488</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  489</span>      }</div>
+<div class="line"><span class="lineno">  490</span> </div>
+<div class="line"><span class="lineno">  491</span>      _material.SetBuffer(<span class="stringliteral">&quot;_Vertices&quot;</span>, _vertices);</div>
+<div class="line"><span class="lineno">  492</span> </div>
+<div class="line"><span class="lineno">  493</span> </div>
+<div class="line"><span class="lineno">  494</span>      <a class="code hl_typedef" href="PlanetManager_8cs.html#a0100be52d45f14348918ea69ec09f959">Debug</a>.Log($<span class="stringliteral">&quot;Marching cubes dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms, generated {_currentIndexCount} indices.&quot;</span>);</div>
+<div class="line"><span class="lineno">  495</span> </div>
+<div class="line"><span class="lineno">  496</span>      _testReady = _currentIndexCount &gt; 0;</div>
+<div class="line"><span class="lineno">  497</span> </div>
+<div class="line"><span class="lineno">  498</span> </div>
+<div class="line"><span class="lineno">  499</span>      DrawTestMesh();</div>
+<div class="line"><span class="lineno">  500</span> </div>
+<div class="line"><span class="lineno">  501</span><span class="preprocessor">#if UNITY_EDITOR</span></div>
+<div class="line"><span class="lineno">  502</span>      UnityEditor.EditorApplication.QueuePlayerLoopUpdate();</div>
+<div class="line"><span class="lineno">  503</span>      UnityEditor.SceneView.RepaintAll();</div>
+<div class="line"><span class="lineno">  504</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  505</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00067">_allocatedResolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00082">_chunks</a>, <a class="el" href="GpuManager_8cs_source.html#l00071">_counterInit</a>, <a class="el" href="GpuManager_8cs_source.html#l00069">_currentIndexCount</a>, <a class="el" href="GpuManager_8cs_source.html#l00059">_densities</a>, <a class="el" href="GpuManager_8cs_source.html#l00066">_densityKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00070">_edgeInit</a>, <a class="el" href="GpuManager_8cs_source.html#l00077">_edgeToVertex</a>, <a class="el" href="GpuManager_8cs_source.html#l00079">_indexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00060">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00083">_infos</a>, <a class="el" href="GpuManager_8cs_source.html#l00062">_material</a>, <a class="el" href="GpuManager_8cs_source.html#l00074">_mcRegularCellClass</a>, <a class="el" href="GpuManager_8cs_source.html#l00073">_mcRegularCellData</a>, <a class="el" href="GpuManager_8cs_source.html#l00075">_mcRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00068">_testReady</a>, <a class="el" href="GpuManager_8cs_source.html#l00064">_vertexCountKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00078">_vertexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00065">_vertexGenKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00058">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00016">densityCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00020">resolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00017">vertexCountCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00018">vertexGenCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00022">workLayers</a>, and <a class="el" href="GpuManager_8cs_source.html#l00021">workOctaves</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00070">_allocatedResolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00085">_chunks</a>, <a class="el" href="GpuManager_8cs_source.html#l00074">_counterInit</a>, <a class="el" href="GpuManager_8cs_source.html#l00072">_currentIndexCount</a>, <a class="el" href="GpuManager_8cs_source.html#l00062">_densities</a>, <a class="el" href="GpuManager_8cs_source.html#l00069">_densityKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00073">_edgeInit</a>, <a class="el" href="GpuManager_8cs_source.html#l00080">_edgeToVertex</a>, <a class="el" href="GpuManager_8cs_source.html#l00082">_indexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00063">_indices</a>, <a class="el" href="GpuManager_8cs_source.html#l00086">_infos</a>, <a class="el" href="GpuManager_8cs_source.html#l00065">_material</a>, <a class="el" href="GpuManager_8cs_source.html#l00077">_mcRegularCellClass</a>, <a class="el" href="GpuManager_8cs_source.html#l00076">_mcRegularCellData</a>, <a class="el" href="GpuManager_8cs_source.html#l00078">_mcRegularVertexData</a>, <a class="el" href="GpuManager_8cs_source.html#l00071">_testReady</a>, <a class="el" href="GpuManager_8cs_source.html#l00067">_vertexCountKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00081">_vertexCounts</a>, <a class="el" href="GpuManager_8cs_source.html#l00068">_vertexGenKernel</a>, <a class="el" href="GpuManager_8cs_source.html#l00061">_vertices</a>, <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00016">densityCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00020">resolution</a>, <a class="el" href="GpuManager_8cs_source.html#l00017">vertexCountCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00018">vertexGenCompute</a>, <a class="el" href="GpuManager_8cs_source.html#l00022">workLayers</a>, and <a class="el" href="GpuManager_8cs_source.html#l00021">workOctaves</a>.</p>
 <div id="dynsection-11" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary" style="display:block;">
 </div>
@@ -993,12 +1016,12 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00495">495</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  496</span>    {</div>
-<div class="line"><span class="lineno">  497</span>      DrawTestMesh();</div>
-<div class="line"><span class="lineno">  498</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00521">521</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  522</span>    {</div>
+<div class="line"><span class="lineno">  523</span>      DrawTestMesh();</div>
+<div class="line"><span class="lineno">  524</span>    }</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>.</p>
+<p class="reference">References <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>.</p>
 <div id="dynsection-12" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary" style="display:block;">
 </div>
@@ -1034,9 +1057,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00067">67</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00070">70</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1060,9 +1083,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00082">82</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00085">85</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1086,9 +1109,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00071">71</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00074">74</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1112,9 +1135,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00069">69</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00072">72</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1138,9 +1161,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00059">59</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00062">62</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1164,9 +1187,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00066">66</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00069">69</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1190,9 +1213,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00070">70</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00073">73</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1216,9 +1239,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00077">77</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00080">80</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1242,9 +1265,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00079">79</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00082">82</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1268,9 +1291,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00060">60</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00063">63</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1294,9 +1317,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00083">83</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00086">86</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1320,9 +1343,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00062">62</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00065">65</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00264">OnDisable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00265">OnDisable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1346,9 +1369,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00074">74</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00077">77</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1372,9 +1395,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00073">73</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00076">76</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1398,9 +1421,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00075">75</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00078">78</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1424,9 +1447,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00063">63</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00066">66</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>.</p>
 
 </div>
 </div>
@@ -1450,9 +1473,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00061">61</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00064">64</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>.</p>
 
 </div>
 </div>
@@ -1476,9 +1499,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00068">68</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00071">71</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00484">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00510">DrawTestMesh()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1502,9 +1525,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00064">64</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00067">67</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1528,9 +1551,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00078">78</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00081">81</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1554,9 +1577,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00065">65</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00068">68</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1580,9 +1603,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00058">58</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00061">61</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>, <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1606,9 +1629,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00057">57</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00060">60</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00230">ReleaseBuffers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00231">ReleaseBuffers()</a>.</p>
 
 </div>
 </div>
@@ -1634,7 +1657,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00016">16</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1660,7 +1683,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00020">20</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00127">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00122">OnValidate()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00130">AllocateBuffers()</a>, <a class="el" href="GpuManager_8cs_source.html#l00125">OnValidate()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1708,9 +1731,9 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00055">55</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00058">58</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>.</p>
 
 </div>
 </div>
@@ -1736,7 +1759,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00017">17</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1762,7 +1785,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00018">18</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00086">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00089">OnEnable()</a>, and <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1788,7 +1811,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00019">19</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00276">CreateMaterial()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00277">CreateMaterial()</a>.</p>
 
 </div>
 </div>
@@ -1814,7 +1837,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00022">22</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
@@ -1840,7 +1863,7 @@ Static Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GpuManager_8cs_source.html#l00021">21</a> of file <a class="el" href="GpuManager_8cs_source.html">GpuManager.cs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00311">TestVertices()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GpuManager_8cs_source.html#l00329">TestVertices()</a>.</p>
 
 </div>
 </div>
