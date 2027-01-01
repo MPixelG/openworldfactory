@@ -7,6 +7,7 @@ var hierarchy =
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkChange", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkChange.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.Core.ChunkData", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkData.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkData.html", null ],
+    [ "_Project.World.Planet.Scripts.GpuTest.GpuManager.ChunkDataInfo", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager_1_1ChunkDataInfo.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Data.ChunkDataStore", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Data_1_1ChunkDataStore.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGeneration", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGeneration.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.ChunkGenerationPipeline", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1ChunkGenerationPipeline.html", null ],

@@ -1,23 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,342,129,370"/>
-<area shape="rect" id="Node000001" href="$class__Project_1_1Gameplay_1_1BasicCameraMovement.html" title="Basic free&#45;fly camera movement using the new Unity Input System." alt="" coords="191,5,423,50"/>
-<area shape="poly" id="edge7_Node000000_Node000001" title=" " alt="" coords="68,326,76,270,94,198,108,161,125,124,148,90,175,60,194,48,191,53,178,64,152,93,130,127,113,163,99,200,81,271,73,327"/>
-<area shape="rect" id="Node000002" href="$class__Project_1_1Gameplay_1_1PlanetOrbitTransform.html" title=" " alt="" coords="213,75,400,119"/>
-<area shape="poly" id="edge8_Node000000_Node000002" title=" " alt="" coords="72,326,84,283,104,229,134,176,153,151,175,130,214,109,211,114,178,134,157,155,138,179,109,232,89,284,77,327"/>
-<area shape="rect" id="Node000003" href="$class__Project_1_1Rendering_1_1Debug_1_1BillboardText.html" title=" " alt="" coords="210,144,404,189"/>
-<area shape="poly" id="edge9_Node000000_Node000003" title=" " alt="" coords="78,326,115,262,143,228,175,199,211,182,208,186,178,203,146,231,120,265,83,328"/>
-<area shape="rect" id="Node000004" href="$class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html" title=" " alt="" coords="201,213,413,258"/>
-<area shape="poly" id="edge10_Node000000_Node000004" title=" " alt="" coords="91,330,129,297,175,268,206,257,203,261,178,273,133,302,96,333"/>
-<area shape="rect" id="Node000005" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetSettings.html" title=" " alt="" coords="177,282,437,344"/>
-<area shape="poly" id="edge11_Node000000_Node000005" title=" " alt="" coords="142,340,178,334,174,338,145,344"/>
-<area shape="rect" id="Node000006" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1Rendering_1_1PlanetRenderer.html" title=" " alt="" coords="177,368,437,429"/>
-<area shape="poly" id="edge12_Node000000_Node000006" title=" " alt="" coords="143,367,179,374,174,376,145,372"/>
-<area shape="rect" id="Node000007" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1Planet.html" title=" " alt="" coords="201,453,412,498"/>
-<area shape="poly" id="edge13_Node000000_Node000007" title=" " alt="" coords="93,378,133,410,178,439,207,452,202,454,175,443,129,414,94,383"/>
-<area shape="rect" id="Node000008" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1PlanetCube.html" title=" " alt="" coords="201,523,412,567"/>
-<area shape="poly" id="edge14_Node000000_Node000008" title=" " alt="" coords="81,381,120,447,146,480,178,508,203,523,198,524,175,513,143,484,115,450,80,387"/>
-<area shape="rect" id="Node000009" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager.html" title=" " alt="" coords="201,592,412,637"/>
-<area shape="poly" id="edge15_Node000000_Node000009" title=" " alt="" coords="74,382,89,427,109,480,138,533,157,557,178,578,204,595,198,595,175,582,153,560,134,536,104,482,84,429,74,387"/>
-<area shape="rect" id="Node000010" href="$class__Project_1_1World_1_1Planet_1_1Scripts_1_1v2_1_1Unity_1_1PlanetBootstrap.html" title=" " alt="" coords="191,661,422,706"/>
-<area shape="poly" id="edge16_Node000000_Node000010" title=" " alt="" coords="71,382,81,440,99,511,113,548,130,584,152,618,178,647,196,661,190,661,175,651,148,621,125,587,108,551,94,513,76,441,70,388"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,52,119,80"/>
+<area shape="rect" id="Node000001" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1BurstSphericalNoiseClassificationJob.html" title=" " alt="" coords="167,5,493,50"/>
+<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="133,53,173,50,168,52,135,59"/>
+<area shape="rect" id="Node000002" href="$struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1ParallelBurstSphericalNoiseSamplingJob.html" title=" " alt="" coords="196,74,464,136"/>
+<area shape="poly" id="edge6_Node000000_Node000002" title=" " alt="" coords="134,74,198,85,193,87,134,79"/>
 </map>
