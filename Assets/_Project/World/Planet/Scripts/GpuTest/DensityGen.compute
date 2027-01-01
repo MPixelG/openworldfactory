@@ -9,7 +9,7 @@ struct Voxel
     uint material;
 };
 
-RWStructuredBuffer<Voxel> _Voxels;
+RWStructuredBuffer<float> _Densities;
 int _Resolution;
 float3 _Min;
 float3 _Max;
@@ -161,9 +161,10 @@ float ExpensiveWorldGen(float3 p, int octaves, int layers)
 void GenerateDensity(uint3 id : SV_DispatchThreadID)
 {
     uint res = (uint)_Resolution;
-    if (any(id >= res)) return;
+    uint samples = res + 1; // corners of res^3 cells need res+1 samples per axis
+    if (any(id >= samples)) return;
 
-    float3 t = (float3)id / max((float)res - 1.0, 1.0);
+    float3 t = (float3)id / max((float)res, 1.0);
     float3 worldPos = lerp(_Min, _Max, t);
 
     float3 p = worldPos * 100.0;
@@ -174,6 +175,6 @@ void GenerateDensity(uint3 id : SV_DispatchThreadID)
     v.density = density;
     v.material = density > 0.0 ? 1u : 0u;
 
-    uint index = id.x + id.y * res + id.z * res * res;
-    _Voxels[index] = v;
+    uint index = id.x + id.y * samples + id.z * samples * samples;
+    _Densities[index] = v.density;
 }

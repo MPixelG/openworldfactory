@@ -1,5 +1,7 @@
 #pragma kernel GenerateTestCube
 
+#include "MortonHelpers.hlsl"
+
 struct RegularCellData
 {
   uint geometryCounts;
@@ -22,8 +24,9 @@ StructuredBuffer<uint> _RegularVertexData;
 //StructuredBuffer<TransitionCellData> _TransitionCellData;
 
 
-StructuredBuffer<double> _Scale;
-
+float _Scale;
+int _Resolution;
+float _IsoLevel;
 
 
 struct Vertex 
@@ -32,8 +35,14 @@ struct Vertex
   float3 normal;
 };
 
+RWStructuredBuffer<float> _Densities;
+
+
 RWStructuredBuffer<Vertex> _Vertices;
 RWStructuredBuffer<uint> _Indices;
+
+RWStructuredBuffer<uint> _EdgeToVertex;
+RWStructuredBuffer<uint> _Counters; // [0] is for vertices and [1] is for indices
 
 struct Chunk
 {
@@ -41,222 +50,264 @@ struct Chunk
   float3 size;
 };
 
-struct Morton128
-{
-  uint64_t low;
-  uint64_t high;
-};
-
-
-Morton128 bitshiftMorton(Morton128 input, uint shift)
-{
-    Morton128 output = { 0, 0 };
-    if (shift == 0)
-        return input;
-    if (shift >= 128)
-        return output;
-
-    if (shift >= 64)
-    {
-        output.high = input.low << (shift - 64);
-    }
-    else
-    {
-        output.low  = input.low << shift;
-        output.high = (input.high << shift) | (input.low >> (64 - shift));
-    }
-    return output;
-}
-
-Morton128 bitshiftDownMorton(Morton128 input, uint shift)
-{
-    Morton128 output = { 0, 0 };
-    if (shift == 0)
-        return input;
-    if (shift >= 128)
-        return output;
-
-    if (shift >= 64)
-    {
-        output.low = input.high >> (shift - 64);
-    }
-    else
-    {
-        output.low  = (input.low >> shift) | (input.high << (64 - shift));
-        output.high = input.high >> shift;
-    }
-    return output;
-}
-
-
-Morton128 bitorMorton(Morton128 first, Morton128 second) 
-{
-  Morton128 output = {first.low | second.low, first.high | second.high};
-  return output;
-}
-Morton128 bitandMorton(Morton128 first, Morton128 second) 
-{
-  Morton128 output = {first.low & second.low, first.high & second.high};
-  return output;
-}
-
-uint lzcnt(uint64_t x)
-{
-    if (x == 0) return 64u;
-    uint hi = uint(x >> 32);
-    uint lo = uint(x);
-    return (hi != 0u) ? (31u - firstbithigh(hi)) : (63u - firstbithigh(lo));
-}
-
-
-uint64_t ExpandBits21(uint v)
-{
-  uint64_t x = v & 0x1FFFFF; // only use the lowest 21 bits, since we can only encode up to 2^21 - 1 in each axis
-  x = (x | (x << 32)) & 0x1F00000000FFFF;
-  x = (x | (x << 16)) & 0x1F0000FF0000FF;
-  x = (x | (x << 8)) & 0x100F00F00F00F00F;
-  x = (x | (x << 4)) & 0x10C30C30C30C30C3;
-  x = (x | (x << 2)) & 0x1249249249249249;
-  return x;
-}
-
-Morton128 ExpandBits128(uint64_t v)
-{
-  uint64_t low = ExpandBits21((uint)(v & 0x1FFFFF));
-  uint64_t upperExpanded = ExpandBits21((uint)(v >> 21) & 0x1FFFFF);
-  low |= upperExpanded << 63;
-  uint64_t high = upperExpanded >> 1;
-  Morton128 morton = {low, high};
-  return morton;
-}
-
-
-uint CompactBits21(uint64_t x)
-{
-  x &= 0x1249249249249249;
-  x = (x ^ (x >> 2)) & 0x10C30C30C30C30C3;
-  x = (x ^ (x >> 4)) & 0x100F00F00F00F00F;
-  x = (x ^ (x >> 8)) & 0x1F0000FF0000FF;
-  x = (x ^ (x >> 16)) & 0x1F00000000FFFF;
-  x = (x ^ (x >> 32)) & 0x1FFFFF;
-  return (uint)x;
-}
-
-uint CompactBits128(Morton128 m)
-{
-  uint lowPart = CompactBits21(m.low);
-  uint64_t upperPacked = (m.high << 1) | (m.low >> 63);
-  uint highPart = CompactBits21(upperPacked);
-  return lowPart | (highPart << 21);
-}
-
-
-/// <summary>
-/// returns the morton code for the given 3d coordinate and depth. the coordinate should be in the range of [0, 2^depth) for each axis, where depth is the maximum depth of the octree.
-/// </summary>
-Morton128 EncodeToMorton(int3 coord, int depth) //TODO: still capped to max depth of 32 because of int3
-{
-  // we can encode the 3d coordinate into a morton code by interleaving the bits of the x, y and z coordinates
-  Morton128 morton = bitorMorton(bitorMorton(ExpandBits128((uint)coord.x),
-                  bitshiftMorton(ExpandBits128((uint)coord.y), 1)),
-                  bitshiftMorton(ExpandBits128((uint)coord.z), 2));
-
-  // set the sentinel bit to the left of the last used bit to encode the depth
-  int sentinelBit = depth * 3;
-  bool isFirstSentinel =sentinelBit < 64; 
-
-  Morton128 sentinel;
-  if (isFirstSentinel) {
-    Morton128 tmp = {uint64_t(1) << sentinelBit, 0}; 
-    sentinel = tmp;
-  } else {
-      Morton128 tmp = {0, uint64_t(1) << (sentinelBit - 64)}; 
-    sentinel = tmp;
-  };
-
-  Morton128 result = bitorMorton(morton, sentinel);
-
-  return result;
-}
-
-/// <summary>
-/// returns a 3d coordinate from that location
-/// </summary>
-int3 DecodeToCoord(Morton128 morton)
-{
-  //lzcnt returns the number of leading zeros, so we subtract that from 63 to get the index of the highest set bit (the sentinel bit). However if the second ulong is not even used the sentinel bit is stored in the first ulong. thats why we need to check bot ulongs.
-  int highestBitIndex = morton.high != 0 ? 127 - lzcnt(morton.high) : 63 - lzcnt(morton.low);
-
-
-  Morton128 mask; 
-  if(highestBitIndex < 64) {
-    Morton128 tmp = {(uint64_t(1) << highestBitIndex) - 1, 0}; 
-    mask=tmp;
-  } else {
-    Morton128 tmp = {~uint64_t(0), (uint64_t(1) << (highestBitIndex-64)) - 1}; 
-    mask=tmp;
-  } // a mask that sets all bits below that sentinel bit to 1 and all bits above to 0
-
-  Morton128 rawMortonRaw = {morton.low, morton.high};
-  Morton128 rawMorton = bitandMorton(rawMortonRaw, mask);
-
-
-  // now we can extract the x, y and z coordinates by compacting the bits. since we know that the x bits are at position 0, 3, 6... we can just shift the raw morton code to the right by 0, 1 and 2 bits and then compact the bits to get the original coordinates.
-  return int3(
-      (int)CompactBits128(rawMorton),
-      (int)CompactBits128(bitshiftDownMorton(rawMorton, 1)),
-      (int)CompactBits128(bitshiftDownMorton(rawMorton, 2))
-  );
-}
-
-/// <summary>
-/// reads the depth of that location extremely efficiently. make sure the location code contains a sentinel bit.
-/// </summary>
-uint GetDepth(Morton128 morton)
-{
-  uint highestBitIndex = morton.high != 0 ? 127 - lzcnt(morton.high) : 63 - lzcnt(morton.low);
-  return (highestBitIndex / 3);
-}
-
-/// <summary>
-/// returns the morton code of the child node
-/// </summary>
-Morton128 GetParent(Morton128 morton)
-{
-  Morton128 stripped = bitshiftDownMorton(morton, 3);
-  return stripped; //TODO: explaination
-}
-
-/// <summary>
-/// adds a new child index and returns the morton code of the child node. the child index is a value between 0 and 7 that indicates which child node it is.
-/// </summary>
-Morton128 AppendChild(Morton128 morton, uint childIndex)
-{
-  Morton128 stripped = bitshiftMorton(morton, 3);
-  stripped.low |= childIndex;
-  return stripped; //TODO: explaination
-}
 
 
 Chunk ChunkFromMorton(Morton128 morton) {
   uint depth = GetDepth(morton);
-  double sizeSingle = (double(1) / double(uint64_t(1) << depth)) * _Scale[0];
-  float3 startCoord = float3(double3(DecodeToCoord(morton)) * sizeSingle);
+  float sizeSingle = (1.0 / exp2((float)depth)) * _Scale;
+  float3 startCoord = (float3)DecodeToCoord(morton) * sizeSingle;
   float3 size = float3(sizeSingle, sizeSingle, sizeSingle);
 
   Chunk output = {startCoord, size};
   return output;
 }
 
-
-void GenerateCell() {
+float densityAt(int3 pos) {
+  uint resolution = (uint)_Resolution + 1;
+  uint index = pos.x + pos.y * resolution + pos.z * resolution * resolution;
+  return _Densities[index];
 }
 
-[numthreads(1, 1, 1)]
+/// <summary>
+/// TODO summary
+/// </summary>>
+/// <param name="pos">the grid position of the cube in the given grid</param>
+/// <param name="grid">the field that contains the density data</param>
+/// <param name="isoLevel">the given isoLevel for the algorithm</param>
+/// <returns>an 8-bit index for a unique variation of a cube</returns>
+int GetMcCubeIndexAt(int3 cell, float d0, float d1, float d2, float d3, float d4, float d5, float d6, float d7, float isoLevel) 
+{
+  int cubeIndex = 0;
+
+  if (d0 > isoLevel) cubeIndex |= 1; // the |= operator sets every bit that is set in the right operand to 1 in the left operand also to 1.   
+                                      // so if the left number (cubeIndex) is 0b11001000 and the right one (the mask, lets say 4) is 0b00000100 the result of that operation would be 0b11001100
+  if (d1 > isoLevel) cubeIndex |= 2;
+  if (d2 > isoLevel) cubeIndex |= 4;
+  if (d3 > isoLevel) cubeIndex |= 8;
+  if (d4 > isoLevel) cubeIndex |= 16;
+  if (d5 > isoLevel) cubeIndex |= 32;
+  if (d6 > isoLevel) cubeIndex |= 64;
+  if (d7 > isoLevel) cubeIndex |= 128;
+
+  return cubeIndex;
+}
+
+
+float3 VertexInterp(float isoLevel, int3 p1, int3 p2, float valP1, float valP2, float CellSize)
+{
+  float3 p;
+
+  if (abs(isoLevel - valP1) < 0.00001)
+    return float3(p1.x, p1.y, p1.z) * CellSize;
+  if (abs(isoLevel - valP2) < 0.00001)
+    return float3(p2.x, p2.y, p2.z) * CellSize;
+  if (abs(valP1 - valP2) < 0.00001)
+    return float3(p1.x, p1.y, p1.z) * CellSize;
+
+  float mu = (isoLevel - valP1) / (valP2 - valP1);
+  p.x = p1.x + mu * (p2.x - p1.x);
+  p.y = p1.y + mu * (p2.y - p1.y);
+  p.z = p1.z + mu * (p2.z - p1.z);
+
+  return p * CellSize;
+}
+
+
+static const uint2 EdgeCorners[12] = {
+    uint2(0, 1), uint2(1, 3), uint2(3, 2), uint2(2, 0),
+    uint2(4, 5), uint2(5, 7), uint2(7, 6), uint2(6, 4),
+    uint2(0, 4), uint2(1, 5), uint2(3, 7), uint2(2, 6)
+};
+
+uint GetEdgeIndex(int3 cornerA, int3 cornerB)
+{
+    uint resolution = (uint)_Resolution;
+
+    if (cornerA.y == cornerB.y && cornerA.z == cornerB.z)
+    {
+        int3 p = min(cornerA, cornerB);
+
+        return p.x
+             + p.y * resolution
+             + p.z * resolution * (resolution + 1);
+    }
+
+    if (cornerA.x == cornerB.x && cornerA.z == cornerB.z)
+    {
+        int3 p = min(cornerA, cornerB);
+
+        uint offset = resolution * (resolution + 1) * (resolution + 1);
+
+        return offset
+             + p.x
+             + p.y * (resolution + 1)
+             + p.z * resolution * (resolution + 1);
+    }
+
+    if (cornerA.x == cornerB.x && cornerA.y == cornerB.y)
+    {
+        int3 p = min(cornerA, cornerB);
+
+        uint offset = 2 * resolution * (resolution + 1) * (resolution + 1);
+
+        return offset
+             + p.x
+             + p.y * (resolution + 1)
+             + p.z * (resolution + 1) * (resolution + 1);
+    }
+
+    return 0xFFFFFFFF;
+}
+
+int GetOrCreateVertex(uint edgeIndex, float3 position)
+{
+    uint existingIndex = _EdgeToVertex[edgeIndex];
+
+    if (existingIndex != 0xFFFFFFFFu)
+        return existingIndex;
+
+    uint newIndex;
+    InterlockedAdd(_Counters[0], 1, newIndex);
+
+    uint originalValue;
+
+    InterlockedCompareExchange(
+        _EdgeToVertex[edgeIndex],
+        0xFFFFFFFFu,
+        newIndex,
+        originalValue
+    );
+
+    if (originalValue == 0xFFFFFFFFu)
+    {
+      Vertex newVertex = {
+        position, float3(1, 1, 1) //TODO: normals
+      };
+        _Vertices[newIndex] = newVertex;
+        return newIndex;
+    }
+
+    return originalValue;
+}
+
+void AddTriangle(
+    float3 pos1, uint edge1,
+    float3 pos2, uint edge2,
+    float3 pos3, uint edge3)
+{
+    uint index1 = GetOrCreateVertex(edge1, pos1);
+    uint index2 = GetOrCreateVertex(edge2, pos2);
+    uint index3 = GetOrCreateVertex(edge3, pos3);
+
+    uint offset;
+    InterlockedAdd(_Counters[1], 3, offset);
+
+    _Indices[offset] = index1;
+    _Indices[offset+1] = index2;
+    _Indices[offset+2] = index3;
+}
+
+struct Corner {
+  int3 pos;
+  float density;
+};
+struct VertexVal {
+  float3 pos;
+  uint edge;
+};
+
+void GenerateCell(uint3 cell, Morton128 morton) {
+  uint resolution = (uint)_Resolution;
+  float isoLevel = _IsoLevel;
+
+  Chunk chunk = ChunkFromMorton(morton);
+  float3 size = (chunk.size / resolution);
+  
+  float d0 = densityAt(cell);
+  float d1 = densityAt(cell + int3(1, 0, 0));
+  float d2 = densityAt(cell + int3(0, 1, 0));
+  float d3 = densityAt(cell + int3(1, 1, 0));
+  float d4 = densityAt(cell + int3(0, 0, 1));
+  float d5 = densityAt(cell + int3(1, 0, 1));
+  float d6 = densityAt(cell + int3(0, 1, 1));
+  float d7 = densityAt(cell + int3(1, 1, 1));
+
+  int cubeIndex = GetMcCubeIndexAt(cell, d0, d1, d2, d3, d4, d5, d6, d7, isoLevel);
+  if (cubeIndex == 255 || cubeIndex == 0) return;
+
+  Corner corners[8] = {
+    {cell, d0},
+    {cell + int3(1, 0, 0), d1},
+    {cell + int3(0, 1, 0), d2},
+    {cell + int3(1, 1, 0), d3},
+    {cell + int3(0, 0, 1), d4},
+    {cell + int3(1, 0, 1), d5},
+    {cell + int3(0, 1, 1), d6},
+    {cell + int3(1, 1, 1), d7},
+  };
+
+
+  uint cellClass = _RegularCellClass[cubeIndex];
+  RegularCellData cellData = _RegularCellData[cellClass];
+
+  int triangleCount = cellData.geometryCounts & 0x0F;
+  int vertexCount = cellData.geometryCounts >> 4;
+
+  if (triangleCount == 0) return;
+
+  VertexVal vertexVals[12];
+
+  int vDataOffset = cubeIndex * 12;
+
+  for (int i = 0; i < vertexCount && i < 12; i++)
+  {
+    uint vInfo = _RegularVertexData[vDataOffset + i];
+
+    uint cornerA = (vInfo >> 4) & 0x0F;
+    uint cornerB = vInfo & 0x0F;
+
+    Corner ca = corners[cornerA];
+    Corner cb = corners[cornerB];
+
+    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + chunk.localPos;
+
+
+    vertexVals[i].edge = GetEdgeIndex(ca.pos, cb.pos);
+  }
+
+
+
+  for (int i = 0; i < triangleCount * 3 && i < 150; i += 3)
+  {
+    int internalA = cellData.vertexIndex[i];
+    int internalB = cellData.vertexIndex[i + 1];
+    int internalC = cellData.vertexIndex[i + 2];
+
+    if (internalA >= vertexCount ||
+        internalB >= vertexCount ||
+        internalC >= vertexCount)
+    {
+      continue;
+    }
+
+    int vInfoA = _RegularVertexData[vDataOffset + internalA];
+    int vInfoB = _RegularVertexData[vDataOffset + internalB];
+    int vInfoC = _RegularVertexData[vDataOffset + internalC];
+
+
+
+    AddTriangle(
+        vertexVals[internalA].pos, vertexVals[internalA].edge,
+        vertexVals[internalC].pos, vertexVals[internalC].edge, // a, c, b (if you do a b c the winding order is incorrect and the wrong faces are being culled)
+        vertexVals[internalB].pos, vertexVals[internalB].edge
+    );
+  }
+
+}
+
+[numthreads(4, 4, 4)]
 void GenerateTestCube(uint3 id : SV_DispatchThreadID)
 {
-
-  
-  
-  
+  if (any(id >= (uint)_Resolution)) return;
+  GenerateCell(id, EncodeToMorton(int3(0, 0, 0), 0));
 }

@@ -1,8 +1,11 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using _Project.World.Atmosphere.Shader;
 using Unity.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UIElements;
 using Debug = UnityEngine.Debug;
 
 namespace _Project.World.Planet.Scripts.GpuTest
@@ -13,7 +16,7 @@ namespace _Project.World.Planet.Scripts.GpuTest
     [SerializeField] private ComputeShader densityCompute;
     [SerializeField] private ComputeShader vertexCompute;
     [SerializeField] private Shader vertexShader;
-    [SerializeField] private int resolution = 33;
+    [SerializeField] private int resolution = 32;
     [SerializeField] private int workOctaves = 5;
     [SerializeField] private int workLayers = 1;
     [SerializeField] private float seed = 1337f;
@@ -32,18 +35,29 @@ namespace _Project.World.Planet.Scripts.GpuTest
       public Vector3 normal;
     }
 
-    private const int TestVertexCount = 24;
-    private const int TestIndexCount = 36;
     private const float TestCubeScale = 2f;
 
     private GraphicsBuffer _voxels;
     private GraphicsBuffer _vertices;
+    private GraphicsBuffer _densities;
     private GraphicsBuffer _indices;
     private NativeArray<Voxel> _result;
     private Material _material;
     private RenderParams _renderParams;
     private int _vertexKernel;
+    private int _densityKernel;
+    private int _allocatedResolution = -1;
     private bool _testReady;
+    private int _currentIndexCount;
+    private uint[] _edgeInit;
+    private uint[] _counterInit = new uint[2];
+
+    private GraphicsBuffer _mcRegularCellData;
+    private GraphicsBuffer _mcRegularCellClass;
+    private GraphicsBuffer _mcRegularVertexData;
+
+    private GraphicsBuffer _edgeToVertex;
+    private GraphicsBuffer _counters;
 
     private void OnEnable()
     {
@@ -66,39 +80,136 @@ namespace _Project.World.Planet.Scripts.GpuTest
         _vertexKernel = vertexCompute.FindKernel("GenerateTestCube");
       else
         Debug.LogError("Vertex compute shader not assigned");
+      if (densityCompute != null)
+        _densityKernel = densityCompute.FindKernel("GenerateDensity");
+      else
+        Debug.LogError("Vertex compute shader not assigned");
 
-      int count = resolution * resolution * resolution;
+      AllocateBuffers();
+      if (_vertices == null) return;
+
+      CreateMaterial();
+    }
+
+    private void OnValidate()
+    {
+      resolution = Mathf.Max(1, resolution);
+    }
+
+    private void AllocateBuffers()
+    {
+      ReleaseBuffers();
+
+      resolution = Mathf.Max(1, resolution);
+      int res = resolution;
+      long cellsL = (long)res * res * res;
+      long samplesL = (long)res + 1;
+      long densityCountL = samplesL * samplesL * samplesL;
+      long edgeCountL = 3L * res * samplesL * samplesL;
+      long maxIndexCountL = 15L * cellsL; // worst case: 5 triangles per Marching Cubes cell
+
+      if (maxIndexCountL > int.MaxValue)
+      {
+        Debug.LogError($"Resolution {res} is too large for 32-bit buffer indices/memory.");
+        enabled = false;
+        return;
+      }
+
+      int count = (int)cellsL;
+      int densityCount = (int)densityCountL;
+      int edgeCount = (int)edgeCountL;
+      int maxIndexCount = (int)maxIndexCountL;
+
       _voxels = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
           count,
           Marshal.SizeOf<Voxel>());
       _result = new NativeArray<Voxel>(count, Allocator.Persistent);
 
+      // A vertex is allocated per triangle corner before deduplication, so
+      // maxIndexCount is a safe upper bound for the vertex buffer as well.
       _vertices = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
-          TestVertexCount,
+          maxIndexCount,
           Marshal.SizeOf<Vertex>());
 
       _indices = new GraphicsBuffer(
           GraphicsBuffer.Target.Index | GraphicsBuffer.Target.Structured,
-          TestIndexCount,
+          maxIndexCount,
           sizeof(uint));
 
-      CreateMaterial();
+      _densities = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          densityCount,
+          sizeof(float));
+
+      _mcRegularCellClass = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          TablesGpu.RawRegularCellClass.Length,
+          sizeof(uint));
+
+      _mcRegularCellData = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          TablesGpu.RawRegularCellData.Length,
+          Marshal.SizeOf<TablesGpu.RegularCellDataGpu>());
+
+      _mcRegularVertexData = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          TablesGpu.RawRegularVertexData.Length,
+          sizeof(uint));
+
+      _mcRegularCellClass.SetData(TablesGpu.RawRegularCellClass);
+      _mcRegularCellData.SetData(TablesGpu.RawRegularCellData);
+      _mcRegularVertexData.SetData(TablesGpu.RawRegularVertexData);
+
+      _edgeToVertex = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          edgeCount,
+          sizeof(uint));
+
+      _edgeInit = new uint[edgeCount];
+      for (int i = 0; i < edgeCount; i++)
+        _edgeInit[i] = 0xFFFFFFFFu;
+
+      _counters = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          2,
+          sizeof(uint));
+
+      _allocatedResolution = res;
     }
 
-    private void OnDisable()
+    private void ReleaseBuffers()
     {
       _testReady = false;
+      _currentIndexCount = 0;
+      _allocatedResolution = -1;
 
       _vertices?.Dispose();
       _indices?.Dispose();
       _voxels?.Dispose();
+      _densities?.Dispose();
+      _mcRegularCellClass?.Dispose();
+      _mcRegularCellData?.Dispose();
+      _mcRegularVertexData?.Dispose();
+      _edgeToVertex?.Dispose();
+      _counters?.Dispose();
       _vertices = null;
       _indices = null;
       _voxels = null;
+      _densities = null;
+      _mcRegularCellClass = null;
+      _mcRegularCellData = null;
+      _mcRegularVertexData = null;
+      _edgeToVertex = null;
+      _counters = null;
 
       if (_result.IsCreated) _result.Dispose();
+    }
+
+    private void OnDisable()
+    {
+      ReleaseBuffers();
 
       if (_material != null)
       {
@@ -138,19 +249,66 @@ namespace _Project.World.Planet.Scripts.GpuTest
     [ContextMenu("Test Vertices")]
     private void TestVertices()
     {
-      if (vertexCompute == null || _vertices == null || _indices == null)
+      if (vertexCompute == null || densityCompute == null)
       {
         Debug.LogError("Vertex test is not set up correctly");
         return;
       }
 
+      if (_vertices == null || _indices == null || _allocatedResolution != resolution)
+      {
+        AllocateBuffers();
+        if (_vertices == null) return;
+        if (_material == null) CreateMaterial();
+        _material.SetBuffer("_Vertices", _vertices);
+      }
+
       Stopwatch stopwatch = new();
       stopwatch.Start();
 
+      int sampleCount = resolution + 1;
+      int densityGroups = (sampleCount + 3) / 4;
+
+      densityCompute.SetBuffer(_densityKernel, "_Densities", _densities);
+      densityCompute.SetInt("_Resolution", resolution);
+      densityCompute.SetFloats("_Min", 0.0f, 0.0f, 0.0f);
+      // With Max = 1 the density is negative everywhere at seed 10, so no
+      // iso surface exists. 20 spans enough terrain to cross iso level 0.
+      densityCompute.SetFloats("_Max", 20.0f, 20.0f, 20.0f);
+      densityCompute.SetFloats("_Radius", 10.0f);
+      densityCompute.SetInt("_Seed", 10);
+      densityCompute.SetInt("_Octaves", workOctaves);
+      densityCompute.SetInt("_WorkLayers", workLayers);
+      densityCompute.Dispatch(_densityKernel, densityGroups, densityGroups, densityGroups);
+
+      _edgeToVertex.SetData(_edgeInit);
+      _counters.SetData(_counterInit);
+
+
       vertexCompute.SetBuffer(_vertexKernel, "_Vertices", _vertices);
       vertexCompute.SetBuffer(_vertexKernel, "_Indices", _indices);
+      vertexCompute.SetBuffer(_vertexKernel, "_Densities", _densities);
       vertexCompute.SetInt("_Resolution", resolution);
-      vertexCompute.Dispatch(_vertexKernel, 1, 1, 1);
+      vertexCompute.SetFloat("_Scale", 1f);
+      vertexCompute.SetFloat("_IsoLevel", 0f);
+
+
+
+
+      vertexCompute.SetBuffer(_vertexKernel, "_RegularCellClass", _mcRegularCellClass);
+      vertexCompute.SetBuffer(_vertexKernel, "_RegularCellData", _mcRegularCellData);
+      vertexCompute.SetBuffer(_vertexKernel, "_RegularVertexData", _mcRegularVertexData);
+
+      vertexCompute.SetBuffer(_vertexKernel, "_EdgeToVertex", _edgeToVertex);
+      vertexCompute.SetBuffer(_vertexKernel, "_Counters", _counters);
+
+      int cellGroups = (resolution + 3) / 4;
+      vertexCompute.Dispatch(_vertexKernel, cellGroups, cellGroups, cellGroups);
+
+      uint[] counters = new uint[2];
+      _counters.GetData(counters);
+      int vertexCount = (int)counters[0];
+      int indexCount = (int)counters[1];
 
       if (_material == null)
       {
@@ -159,10 +317,11 @@ namespace _Project.World.Planet.Scripts.GpuTest
       }
 
       _material.SetBuffer("_Vertices", _vertices);
-      _testReady = true;
+      _currentIndexCount = indexCount;
+      _testReady = indexCount > 0;
 
-      Debug.Log($"Test cube dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms " +
-                $"({TestVertexCount} vertices, {TestIndexCount} indices)");
+      Debug.Log($"Marching cubes dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms " +
+                $"({vertexCount} vertices, {indexCount} indices, {indexCount / 3} triangles)");
 
       DrawTestMesh();
 
@@ -174,13 +333,13 @@ namespace _Project.World.Planet.Scripts.GpuTest
 
     private void DrawTestMesh()
     {
-      if (!_testReady || _material == null || _indices == null) return;
+      if (!_testReady || _material == null || _indices == null || _currentIndexCount <= 0) return;
 
       Graphics.RenderPrimitivesIndexed(
           _renderParams,
           MeshTopology.Triangles,
           _indices,
-          TestIndexCount);
+          _currentIndexCount);
     }
 
     public void Update()
