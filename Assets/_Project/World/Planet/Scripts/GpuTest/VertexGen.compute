@@ -131,39 +131,18 @@ uint GetEdgeIndex(int3 cornerA, int3 cornerB)
   return 0xFFFFFFFF;
 }
 
-int GetOrCreateVertex(uint edgeIndex, float3 position, uint chunkIndex, uint vertexOffset)
+uint GetVertexIndex(uint edgeIndex, float3 position, uint chunkIndex, uint vertexOffset)
 {
   uint edgeTableOffset = 3 * (uint)_Resolution * ((uint)_Resolution + 1) * ((uint)_Resolution + 1) * chunkIndex;
-  uint existingIndex = _EdgeToVertex[edgeTableOffset + edgeIndex];
-  
-  if (existingIndex != 0xFFFFFFFFu) //TODO: possible race condition
-    return existingIndex;
+  uint localIndex = _EdgeToVertex[edgeTableOffset + edgeIndex];
+  uint vertexIndex = localIndex + vertexOffset;
 
-  uint newIndex;
-  InterlockedAdd(_VertexCounts[chunkIndex], 1, newIndex);
-  newIndex += vertexOffset;
+  Vertex newVertex = {
+    position, float3(1, 1, 1) //TODO: normals
+  };
+  _Vertices[vertexIndex] = newVertex;
 
-  uint originalValue;
-
-  InterlockedCompareExchange(
-      _EdgeToVertex[edgeTableOffset + edgeIndex],
-      0xFFFFFFFFu,
-      newIndex,
-      originalValue
-  );
-
-  if (originalValue == 0xFFFFFFFFu)
-  {
-    Vertex newVertex = {
-      position, float3(1, 1, 1) //TODO: normals
-    };
-    
-    
-    _Vertices[newIndex] = newVertex; 
-    return newIndex;
-  }
-
-  return originalValue;
+  return vertexIndex;
 }
 
 inline void AddTriangle(
@@ -175,9 +154,9 @@ inline void AddTriangle(
   
   uint vertexOffset = info.vertexOffset;
   
-  uint index1 = GetOrCreateVertex(edge1, pos1, chunkIndex, vertexOffset);
-  uint index2 = GetOrCreateVertex(edge2, pos2, chunkIndex, vertexOffset);
-  uint index3 = GetOrCreateVertex(edge3, pos3, chunkIndex, vertexOffset);
+  uint index1 = GetVertexIndex(edge1, pos1, chunkIndex, vertexOffset);
+  uint index2 = GetVertexIndex(edge2, pos2, chunkIndex, vertexOffset);
+  uint index3 = GetVertexIndex(edge3, pos3, chunkIndex, vertexOffset);
 
   uint offset;
   InterlockedAdd(_IndexCounts[chunkIndex], 3, offset);
@@ -250,7 +229,7 @@ void GenerateCell(uint3 cell, Morton128 morton, uint chunkIndex) {
     Corner ca = corners[cornerA];
     Corner cb = corners[cornerB];
 
-    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + (chunk.localPos * _Scale);
+    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + chunk.localPos;
 
 
     vertexVals[i].edge = GetEdgeIndex(ca.pos, cb.pos);

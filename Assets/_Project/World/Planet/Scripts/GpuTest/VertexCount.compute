@@ -130,22 +130,20 @@ uint GetEdgeIndex(int3 cornerA, int3 cornerB)
 
 void CountVertex(uint edgeIndex, uint chunkIndex)
 {
-    uint originalValue;
-    
     uint edgesPerChunk = 3 * (uint)_Resolution
     * ((uint)_Resolution + 1)
     * ((uint)_Resolution + 1);
 
-    InterlockedCompareExchange(
-        _EdgeToVertex[edgeIndex + chunkIndex * edgesPerChunk],
-        0xFFFFFFFFu,
-        0u,
-        originalValue
-    );
+    uint slot = edgeIndex + chunkIndex * edgesPerChunk;
+
+    uint originalValue;
+    InterlockedCompareExchange(_EdgeToVertex[slot], 0xFFFFFFFFu, 0xFFFFFFFEu, originalValue);
 
     if (originalValue == 0xFFFFFFFFu)
     {
-        InterlockedAdd(_VertexCounts[chunkIndex], 1);
+        uint localIndex;
+        InterlockedAdd(_VertexCounts[chunkIndex], 1, localIndex);
+        _EdgeToVertex[slot] = localIndex;
     }
 }
 
