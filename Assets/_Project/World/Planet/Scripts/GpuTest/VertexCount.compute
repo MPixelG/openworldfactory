@@ -39,8 +39,8 @@ RWStructuredBuffer<float> _Densities;
 
 
 inline float densityAt(int3 pos, uint chunkIndex) {
-  uint samples = (uint)_Resolution + 1;
-  uint index = pos.x + pos.y * samples + pos.z * samples * samples;
+  uint samples = (uint)_Resolution + 3;
+  uint index = (pos.x+1) + (pos.y+1) * samples + (pos.z+1) * samples * samples;
   return _Densities[index + chunkIndex*samples*samples*samples];
 }
 /// <summary>
@@ -98,31 +98,31 @@ uint GetEdgeIndex(int3 cornerA, int3 cornerB)
 
         return p.x
              + p.y * resolution
-             + p.z * resolution * (resolution + 1);
+             + p.z * resolution * (resolution + 3);
     }
 
     if (cornerA.x == cornerB.x && cornerA.z == cornerB.z)
     {
         int3 p = min(cornerA, cornerB);
 
-        uint offset = resolution * (resolution + 1) * (resolution + 1);
+        uint offset = resolution * (resolution + 3) * (resolution + 3);
 
         return offset
              + p.x
-             + p.y * (resolution + 1)
-             + p.z * resolution * (resolution + 1);
+             + p.y * (resolution + 3)
+             + p.z * resolution * (resolution + 3);
     }
 
     if (cornerA.x == cornerB.x && cornerA.y == cornerB.y)
     {
         int3 p = min(cornerA, cornerB);
 
-        uint offset = 2 * resolution * (resolution + 1) * (resolution + 1);
+        uint offset = 2 * resolution * (resolution + 3) * (resolution + 3);
 
         return offset
              + p.x
-             + p.y * (resolution + 1)
-             + p.z * (resolution + 1) * (resolution + 1);
+             + p.y * (resolution + 3)
+             + p.z * (resolution + 3) * (resolution + 3);
     }
 
     return 0xFFFFFFFF;
@@ -131,8 +131,8 @@ uint GetEdgeIndex(int3 cornerA, int3 cornerB)
 void CountVertex(uint edgeIndex, uint chunkIndex)
 {
     uint edgesPerChunk = 3 * (uint)_Resolution
-    * ((uint)_Resolution + 1)
-    * ((uint)_Resolution + 1);
+    * ((uint)_Resolution + 3)
+    * ((uint)_Resolution + 3);
 
     uint slot = edgeIndex + chunkIndex * edgesPerChunk;
 

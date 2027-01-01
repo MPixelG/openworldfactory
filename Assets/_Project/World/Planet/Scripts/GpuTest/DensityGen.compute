@@ -183,10 +183,10 @@ void GenerateDensity(
 
 
     uint res = (uint)_Resolution;
-    uint samples = res + 1; // corners of res^3 cells need res+1 samples per axis
+    uint samples = res + 3; // corners of res^3 cells need res+2 samples per axis
     if (any(id >= samples)) return;
 
-    float3 t = (float3)id / max((float)res, 1.0);
+    float3 t = (float3)(id+int3(1, 1, 1)) / max((float)res, 1.0);
     float3 worldPos = chunk.localPos + (chunk.size * t); //TODO: 10 is tmp
 
     float3 p = worldPos * 1800.0;

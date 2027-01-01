@@ -131,13 +131,13 @@ namespace _Project.World.Planet.Scripts.GpuTest
     {
       ReleaseBuffers();
 
-      const int chunkCount = 19; //TODO: DYNAMIC;
+      const int chunkCount = 8; //TODO: DYNAMIC;
 
 
       resolution = Mathf.Max(1, resolution);
       int res = resolution;
       long cellsL = (long)res * res * res;
-      long samplesL = (long)res + 1;
+      long samplesL = (long)res + 3;
       long densityCountL = samplesL * samplesL * samplesL;
       long edgeCountL = 3L * res * samplesL * samplesL * chunkCount;
       long maxIndexCountL = 15L * cellsL * chunkCount;
@@ -305,25 +305,14 @@ namespace _Project.World.Planet.Scripts.GpuTest
     private void TestVertices()
     {
       TestVertices(new[] {
-        new int3(0, 0, 1).EncodeToMorton(3),
-        new int3(0, 1, 0).EncodeToMorton(3),
-        new int3(1, 0, 0).EncodeToMorton(3),
-        new int3(1, 0, 1).EncodeToMorton(3),
-        new int3(1, 1, 1).EncodeToMorton(3),
-        new int3(1, 1, 0).EncodeToMorton(3),
-        new int3(0, 1, 1).EncodeToMorton(3),
-        new int3(0, 0, 0).EncodeToMorton(3),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
-        new int3(0, 0, 0).EncodeToMorton(0),
+        new int3(0, 0, 1).EncodeToMorton(1),
+        new int3(0, 1, 0).EncodeToMorton(1),
+        new int3(1, 0, 0).EncodeToMorton(1),
+        new int3(1, 0, 1).EncodeToMorton(1),
+        new int3(1, 1, 1).EncodeToMorton(1),
+        new int3(1, 1, 0).EncodeToMorton(1),
+        new int3(0, 1, 1).EncodeToMorton(1),
+        new int3(0, 0, 0).EncodeToMorton(1),
       });
     }
     private void TestVertices(Morton128[] chunks)
@@ -345,15 +334,15 @@ namespace _Project.World.Planet.Scripts.GpuTest
 
       _counterInit = new uint[chunks.Length];
 
-      const int chunkCount = 19;
+      const int chunkCount = 8;
 
-      int samples = resolution + 1;
+      int samples = resolution + 3;
       int samplesPerChunk = samples * samples * samples;
 
       int groupsPerDimension = Mathf.CeilToInt(resolution / 4f);
       int groupsPerChunk = groupsPerDimension * groupsPerDimension * groupsPerDimension;
 
-      int densityGroupsPerDimension = Mathf.CeilToInt((resolution + 1) / 4f);
+      int densityGroupsPerDimension = Mathf.CeilToInt((resolution + 3) / 4f);
       int densityGroupsPerChunk = densityGroupsPerDimension * densityGroupsPerDimension * densityGroupsPerDimension;
 
       int totalDensityCount = chunkCount * samplesPerChunk;

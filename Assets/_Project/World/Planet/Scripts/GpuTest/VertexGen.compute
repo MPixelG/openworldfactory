@@ -44,6 +44,7 @@ struct ChunkDataInfo
 
 
 
+
 RWStructuredBuffer<ChunkDataInfo> _Infos;
 
 
@@ -51,9 +52,9 @@ RWStructuredBuffer<ChunkDataInfo> _Infos;
 
 
 inline float densityAt(int3 pos, uint chunkIndex) {
-  uint resolution = (uint)_Resolution + 1;
-  uint index = pos.x + pos.y * resolution + pos.z * resolution * resolution;
-  return _Densities[index + chunkIndex*resolution*resolution*resolution];
+  uint samples = (uint)_Resolution + 3;
+  uint index = (pos.x+1) + (pos.y+1) * samples + (pos.z+1) * samples * samples;
+  return _Densities[index + chunkIndex*samples*samples*samples];
 }
 /// <summary>
 /// TODO summary
@@ -71,7 +72,7 @@ int GetMcCubeIndexAt(float d0, float d1, float d2, float d3, float d4, float d5,
   if (d1 > isoLevel) cubeIndex |= 2;
   if (d2 > isoLevel) cubeIndex |= 4;
   if (d3 > isoLevel) cubeIndex |= 8;
-  if (d4 > isoLevel) cubeIndex |= 16;
+  if (d4 > isoLevel) cubeIndex |= 16; 
   if (d5 > isoLevel) cubeIndex |= 32;
   if (d6 > isoLevel) cubeIndex |= 64;
   if (d7 > isoLevel) cubeIndex |= 128;
@@ -107,43 +108,93 @@ uint GetEdgeIndex(int3 cornerA, int3 cornerB)
   {
     int3 p = min(cornerA, cornerB);
 
-    return p.x + p.y * resolution + p.z * resolution * (resolution + 1);
+    return p.x + p.y * resolution + p.z * resolution * (resolution + 3);
   }
 
   if (cornerA.x == cornerB.x && cornerA.z == cornerB.z)
   {
       int3 p = min(cornerA, cornerB);
 
-      uint offset = resolution * (resolution + 1) * (resolution + 1);
+      uint offset = resolution * (resolution + 3) * (resolution + 3);
 
-      return offset + p.x + p.y * (resolution + 1) + p.z * resolution * (resolution + 1);
+      return offset + p.x + p.y * (resolution + 3) + p.z * resolution * (resolution + 3);
   }
 
   if (cornerA.x == cornerB.x && cornerA.y == cornerB.y)
   {
       int3 p = min(cornerA, cornerB);
 
-      uint offset = 2 * resolution * (resolution + 1) * (resolution + 1);
+      uint offset = 2 * resolution * (resolution + 3) * (resolution + 3);
 
-      return offset + p.x + p.y * (resolution + 1) + p.z * (resolution + 1) * (resolution + 1);
+      return offset + p.x + p.y * (resolution + 3) + p.z * (resolution + 3) * (resolution + 3);
   }
 
   return 0xFFFFFFFF;
 }
 
+
+float SampleDensity(float3 pos, uint chunkIndex)
+{
+    int3 p = (int3)floor(pos);
+    float3 f = frac(pos);
+
+    float d000 = densityAt(p, chunkIndex);
+    float d100 = densityAt(p + int3(1, 0, 0), chunkIndex);
+    float d010 = densityAt(p + int3(0, 1, 0), chunkIndex);
+    float d110 = densityAt(p + int3(1, 1, 0), chunkIndex);
+
+    float d001 = densityAt(p + int3(0, 0, 1), chunkIndex);
+    float d101 = densityAt(p + int3(1, 0, 1), chunkIndex);
+    float d011 = densityAt(p + int3(0, 1, 1), chunkIndex);
+    float d111 = densityAt(p + int3(1, 1, 1), chunkIndex);
+
+    float d00 = lerp(d000, d100, f.x);
+    float d10 = lerp(d010, d110, f.x);
+    float d01 = lerp(d001, d101, f.x);
+    float d11 = lerp(d011, d111, f.x);
+
+    return lerp(
+        lerp(d00, d10, f.y),
+        lerp(d01, d11, f.y),
+        f.z
+    );
+}
+
+float3 CalculateNormal(float3 worldPosition, uint chunkIndex)
+{
+    Chunk chunk = ChunkFromMorton(_Chunks[chunkIndex]);
+    float3 gridPosition =
+        (worldPosition - chunk.localPos) / (chunk.size / _Resolution);
+
+    float h = 1.0;
+
+    float dx = SampleDensity(gridPosition + float3(h, 0, 0), chunkIndex)
+             - SampleDensity(gridPosition - float3(h, 0, 0), chunkIndex);
+
+    float dy = SampleDensity(gridPosition + float3(0, h, 0), chunkIndex)
+             - SampleDensity(gridPosition - float3(0, h, 0), chunkIndex);
+
+    float dz = SampleDensity(gridPosition + float3(0, 0, h), chunkIndex)
+             - SampleDensity(gridPosition - float3(0, 0, h), chunkIndex);
+
+    return normalize(float3(dx, dy, dz));
+}
 uint GetVertexIndex(uint edgeIndex, float3 position, uint chunkIndex, uint vertexOffset)
 {
-  uint edgeTableOffset = 3 * (uint)_Resolution * ((uint)_Resolution + 1) * ((uint)_Resolution + 1) * chunkIndex;
+  uint edgeTableOffset = 3 * (uint)_Resolution * ((uint)_Resolution + 3) * ((uint)_Resolution + 3) * chunkIndex;
   uint localIndex = _EdgeToVertex[edgeTableOffset + edgeIndex];
   uint vertexIndex = localIndex + vertexOffset;
 
+  float3 normal = CalculateNormal(position, chunkIndex);
+
   Vertex newVertex = {
-    position, float3(1, 1, 1) //TODO: normals
+    position, normal 
   };
   _Vertices[vertexIndex] = newVertex;
 
   return vertexIndex;
 }
+
 
 inline void AddTriangle(
     uint edge1, 
