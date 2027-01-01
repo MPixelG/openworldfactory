@@ -16,17 +16,10 @@ RWStructuredBuffer<Vertex> _Vertices;
 RWStructuredBuffer<uint> _Indices;
 
 
-
+RWStructuredBuffer<uint> _VertexCounts;
+RWStructuredBuffer<uint> _IndexCounts;
 
 RWStructuredBuffer<Morton128> _Chunks;
-
-
-
-RWStructuredBuffer<uint> _Counters; // [0] is for vertices and [1] is for indices
-
-
-
-
 
 struct Chunk
 {

@@ -14,7 +14,8 @@ namespace _Project.World.Planet.Scripts.GpuTest
   public class GpuManager : MonoBehaviour
   {
     [SerializeField] private ComputeShader densityCompute;
-    [SerializeField] private ComputeShader vertexCompute;
+    [SerializeField] private ComputeShader vertexCountCompute;
+    [SerializeField] private ComputeShader vertexGenCompute;
     [SerializeField] private Shader vertexShader;
     [SerializeField] private int resolution = 32;
     [SerializeField] private int workOctaves = 5;
@@ -34,6 +35,22 @@ namespace _Project.World.Planet.Scripts.GpuTest
       public Vector3 localPos;
       public Vector3 normal;
     }
+    
+    struct ChunkDataInfo 
+    {
+      uint _vertexOffset;
+      uint _vertexSize;
+      uint _indexOffset;
+      uint _indexSize;
+      
+      public ChunkDataInfo(uint vertexOffset, uint vertexSize, uint indexOffset, uint indexSize)
+      {
+        _vertexOffset = vertexOffset;
+        _vertexSize = vertexSize;
+        _indexOffset = indexOffset;
+        _indexSize = indexSize;
+      }
+    };
 
     private const float TestCubeScale = 2f;
 
@@ -44,23 +61,27 @@ namespace _Project.World.Planet.Scripts.GpuTest
     private NativeArray<Voxel> _result;
     private Material _material;
     private RenderParams _renderParams;
-    private int _vertexKernel;
+    private int _vertexCountKernel;
+    private int _vertexGenKernel;
     private int _densityKernel;
     private int _allocatedResolution = -1;
     private bool _testReady;
     private int _currentIndexCount;
     private uint[] _edgeInit;
-    private uint[] _counterInit = new uint[2];
+    private uint[] _counterInit;
 
     private GraphicsBuffer _mcRegularCellData;
     private GraphicsBuffer _mcRegularCellClass;
     private GraphicsBuffer _mcRegularVertexData;
 
     private GraphicsBuffer _edgeToVertex;
-    private GraphicsBuffer _counters;
+    private GraphicsBuffer _vertexCounts;
+    private GraphicsBuffer _indexCounts;
 
 
     private GraphicsBuffer _chunks;
+    private GraphicsBuffer _infos;
+    
 
     private void OnEnable()
     {
@@ -79,10 +100,14 @@ namespace _Project.World.Planet.Scripts.GpuTest
       }
 
 
-      if (vertexCompute != null)
-        _vertexKernel = vertexCompute.FindKernel("GenerateTestCube");
+      if (vertexGenCompute != null)
+        _vertexGenKernel = vertexGenCompute.FindKernel("GenerateMesh");
       else
-        Debug.LogError("Vertex compute shader not assigned");
+        Debug.LogError("Vertex gen compute shader not assigned");
+      if (vertexCountCompute != null)
+        _vertexCountKernel = vertexCountCompute.FindKernel("CalculateVertexCounts");
+      else
+        Debug.LogError("Vertex count compute shader not assigned");
       if (densityCompute != null)
         _densityKernel = densityCompute.FindKernel("GenerateDensity");
       else
@@ -102,14 +127,17 @@ namespace _Project.World.Planet.Scripts.GpuTest
     private void AllocateBuffers()
     {
       ReleaseBuffers();
+      
+      const int chunkCount = 2; //TODO: DYNAMIC;
+
 
       resolution = Mathf.Max(1, resolution);
       int res = resolution;
       long cellsL = (long)res * res * res;
       long samplesL = (long)res + 1;
       long densityCountL = samplesL * samplesL * samplesL;
-      long edgeCountL = 3L * res * samplesL * samplesL;
-      long maxIndexCountL = 15L * cellsL; // worst case: 5 triangles per Marching Cubes cell
+      long edgeCountL = 3L * res * samplesL * samplesL * chunkCount;
+      long maxIndexCountL = 15L * cellsL * chunkCount; // worst case: 5 triangles per Marching Cubes cell
 
       if (maxIndexCountL > int.MaxValue)
       {
@@ -123,7 +151,6 @@ namespace _Project.World.Planet.Scripts.GpuTest
       int edgeCount = (int)edgeCountL;
       int maxIndexCount = (int)maxIndexCountL;
 
-      int chunkCount = 1; //TODO: DYNAMIC;
 
       _voxels = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
@@ -175,15 +202,27 @@ namespace _Project.World.Planet.Scripts.GpuTest
       for (int i = 0; i < edgeCount; i++)
         _edgeInit[i] = 0xFFFFFFFFu;
 
-      _counters = new GraphicsBuffer(
+      _vertexCounts = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
-          2,
+          chunkCount,
           sizeof(uint));
+      _indexCounts = new GraphicsBuffer(
+        GraphicsBuffer.Target.Structured,
+        chunkCount,
+        sizeof(uint));
 
       _chunks = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
           chunkCount,
           Marshal.SizeOf<Morton128>());
+      
+      _infos = new GraphicsBuffer(
+        GraphicsBuffer.Target.Structured,
+        chunkCount,
+        Marshal.SizeOf<ChunkDataInfo>());
+      
+      
+      
 
       _allocatedResolution = res;
     }
@@ -202,8 +241,10 @@ namespace _Project.World.Planet.Scripts.GpuTest
       _mcRegularCellData?.Dispose();
       _mcRegularVertexData?.Dispose();
       _edgeToVertex?.Dispose();
-      _counters?.Dispose();
+      _vertexCounts?.Dispose();
+      _indexCounts?.Dispose();
       _chunks?.Dispose();
+      _infos?.Dispose();
       _vertices = null;
       _indices = null;
       _voxels = null;
@@ -212,8 +253,10 @@ namespace _Project.World.Planet.Scripts.GpuTest
       _mcRegularCellData = null;
       _mcRegularVertexData = null;
       _edgeToVertex = null;
-      _counters = null;
+      _vertexCounts = null;
+      _indexCounts = null;
       _chunks = null;
+      _infos = null;
 
       if (_result.IsCreated) _result.Dispose();
     }
@@ -260,13 +303,14 @@ namespace _Project.World.Planet.Scripts.GpuTest
     [ContextMenu("Test Vertices")]
     private void TestVertices()
     {
-      TestVertices(new Morton128[] {
+      TestVertices(new[] {
         new int3(1, 0, 0).EncodeToMorton(2),
+        new int3(0, 1, 0).EncodeToMorton(2),
       });
     }
     private void TestVertices(Morton128[] chunks)
     {
-      if (vertexCompute == null || densityCompute == null)
+      if (vertexGenCompute == null || densityCompute == null)
       {
         Debug.LogError("Vertex test is not set up correctly");
         return;
@@ -279,13 +323,16 @@ namespace _Project.World.Planet.Scripts.GpuTest
         if (_material == null) CreateMaterial();
         _material.SetBuffer("_Vertices", _vertices);
       }
+      
+      
+      _counterInit = new uint[chunks.Length];
 
-      int chunkCount = 1;
+      const int chunkCount = 2;
 
       int samples = resolution + 1;
       int samplesPerChunk = samples * samples * samples;
 
-      int groupsPerDimension = Mathf.CeilToInt(samples / 4f);
+      int groupsPerDimension = Mathf.CeilToInt(resolution / 4f);
       int groupsPerChunk = groupsPerDimension * groupsPerDimension * groupsPerDimension;
 
       int totalGroups = chunkCount * groupsPerChunk;
@@ -317,39 +364,98 @@ namespace _Project.World.Planet.Scripts.GpuTest
           1,
           1
       );
+      
+      _edgeToVertex.SetData(_edgeInit);
+      _vertexCounts.SetData(_counterInit);
+      _indexCounts.SetData(_counterInit);
+      
+      vertexCountCompute.SetInt("_Resolution", resolution);
+      vertexCountCompute.SetInt("_GroupsPerDimension", groupsPerDimension);
+      
+      vertexGenCompute.SetFloat("_IsoLevel", 0f);
+
+      
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_Densities", _densities);
+      
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_RegularCellClass", _mcRegularCellClass);
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_RegularCellData", _mcRegularCellData);
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_RegularVertexData", _mcRegularVertexData);
+      
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_EdgeToVertex", _edgeToVertex);
+      
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_VertexCounts", _vertexCounts);
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_IndexCounts", _indexCounts);
+      
+      vertexCountCompute.SetBuffer(_vertexCountKernel, "_Chunks", _chunks);
+      
+
+      vertexCountCompute.Dispatch(
+        _vertexCountKernel,
+        totalGroups,
+        1,
+        1
+      );
+      
+
+      
+      
+      
+
+      uint[] vertexCounts = new uint[chunkCount];
+      uint[] indexCounts = new uint[chunkCount];
+      _vertexCounts.GetData(vertexCounts);
+      _indexCounts.GetData(indexCounts);
+      
+      ChunkDataInfo[] chunkInfos = new ChunkDataInfo[chunkCount];
+
+      uint currentVertexOffset = 0;
+      uint currentIndexOffset = 0;
+
+      for (int i = 0; i<vertexCounts.Length; i++)
+      {
+        uint vertexCount = vertexCounts[i]; 
+        uint indexCount = indexCounts[i];
+        chunkInfos[i] = new ChunkDataInfo(currentVertexOffset, vertexCount, currentIndexOffset, indexCount);
+        
+        currentVertexOffset += vertexCount;
+        currentIndexOffset += indexCount;
+      }
+      _currentIndexCount = (int) currentIndexOffset;
+      
+      _infos.SetData(chunkInfos);
 
 
       _edgeToVertex.SetData(_edgeInit);
-      _counters.SetData(_counterInit);
+      _vertexCounts.SetData(_counterInit);
+      _indexCounts.SetData(_counterInit);
+      
 
 
-      vertexCompute.SetBuffer(_vertexKernel, "_Vertices", _vertices);
-      vertexCompute.SetBuffer(_vertexKernel, "_Indices", _indices);
-      vertexCompute.SetBuffer(_vertexKernel, "_Densities", _densities);
-      vertexCompute.SetInt("_Resolution", resolution);
-      vertexCompute.SetFloat("_Scale", 1f);
-      vertexCompute.SetFloat("_IsoLevel", 0f);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_Infos", _infos);
+
+      
+      
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_Vertices", _vertices);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_Indices", _indices);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_Densities", _densities);
+      vertexGenCompute.SetInt("_Resolution", resolution);
+      vertexGenCompute.SetFloat("_Scale", 1f);
+      vertexGenCompute.SetFloat("_IsoLevel", 0f);
 
 
-      vertexCompute.SetBuffer(_vertexKernel, "_Chunks", _chunks);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_Chunks", _chunks);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_RegularCellClass", _mcRegularCellClass);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_RegularCellData", _mcRegularCellData);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_RegularVertexData", _mcRegularVertexData);
 
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_EdgeToVertex", _edgeToVertex);
+      
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_VertexCounts", _vertexCounts);
+      vertexGenCompute.SetBuffer(_vertexGenKernel, "_IndexCounts", _indexCounts);
 
-      vertexCompute.SetBuffer(_vertexKernel, "_RegularCellClass", _mcRegularCellClass);
-      vertexCompute.SetBuffer(_vertexKernel, "_RegularCellData", _mcRegularCellData);
-      vertexCompute.SetBuffer(_vertexKernel, "_RegularVertexData", _mcRegularVertexData);
+      vertexGenCompute.SetInt("_GroupsPerDimension", groupsPerDimension);
 
-      vertexCompute.SetBuffer(_vertexKernel, "_EdgeToVertex", _edgeToVertex);
-      vertexCompute.SetBuffer(_vertexKernel, "_Counters", _counters);
-
-      vertexCompute.SetInt("_GroupsPerDimension", groupsPerDimension);
-
-      vertexCompute.Dispatch(_vertexKernel, chunkCount * groupsPerChunk, 1, 1);
-
-      uint[] counters = new uint[2];
-      _counters.GetData(counters);
-      int vertexCount = (int)counters[0];
-      int indexCount = (int)counters[1];
-
+      vertexGenCompute.Dispatch(_vertexGenKernel, chunkCount * groupsPerChunk, 1, 1);
       if (_material == null)
       {
         Debug.LogError("Vertex material is not set up correctly");
@@ -357,13 +463,13 @@ namespace _Project.World.Planet.Scripts.GpuTest
       }
 
       _material.SetBuffer("_Vertices", _vertices);
-      _currentIndexCount = indexCount;
-      _testReady = indexCount > 0;
 
 
-      Debug.Log($"Marching cubes dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms " +
-                $"({vertexCount} vertices, {indexCount} indices, {indexCount / 3} triangles)");
+      Debug.Log($"Marching cubes dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms, generated {_currentIndexCount} indices.");
 
+      _testReady = _currentIndexCount > 0;
+
+      
       DrawTestMesh();
 
 #if UNITY_EDITOR

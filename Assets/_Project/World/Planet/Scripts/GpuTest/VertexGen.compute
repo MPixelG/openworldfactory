@@ -1,4 +1,4 @@
-#pragma kernel GenerateTestCube
+#pragma kernel GenerateMesh
 
 #include "MortonHelpers.hlsl"
 #include "ChunkHelpers.hlsl"
@@ -40,7 +40,6 @@ struct ChunkDataInfo
   uint vertexSize;
   uint indexOffset;
   uint indexSize;
-  Morton128 morton;
 };
 
 
@@ -51,10 +50,10 @@ RWStructuredBuffer<ChunkDataInfo> _Infos;
 
 
 
-inline float densityAt(int3 pos) {
+inline float densityAt(int3 pos, uint chunkIndex) {
   uint resolution = (uint)_Resolution + 1;
   uint index = pos.x + pos.y * resolution + pos.z * resolution * resolution;
-  return _Densities[index];
+  return _Densities[index + chunkIndex*resolution*resolution*resolution];
 }
 /// <summary>
 /// TODO summary
@@ -63,7 +62,7 @@ inline float densityAt(int3 pos) {
 /// <param name="grid">the field that contains the density data</param>
 /// <param name="isoLevel">the given isoLevel for the algorithm</param>
 /// <returns>an 8-bit index for a unique variation of a cube</returns>
-int GetMcCubeIndexAt(int3 cell, float d0, float d1, float d2, float d3, float d4, float d5, float d6, float d7, float isoLevel) 
+int GetMcCubeIndexAt(float d0, float d1, float d2, float d3, float d4, float d5, float d6, float d7, float isoLevel) 
 {
   int cubeIndex = 0;
 
@@ -100,99 +99,93 @@ float3 VertexInterp(float isoLevel, int3 p1, int3 p2, float valP1, float valP2, 
   return p * CellSize;
 }
 
-
-static const uint2 EdgeCorners[12] = {
-    uint2(0, 1), uint2(1, 3), uint2(3, 2), uint2(2, 0),
-    uint2(4, 5), uint2(5, 7), uint2(7, 6), uint2(6, 4),
-    uint2(0, 4), uint2(1, 5), uint2(3, 7), uint2(2, 6)
-};
-
 uint GetEdgeIndex(int3 cornerA, int3 cornerB)
 {
-    uint resolution = (uint)_Resolution;
+  uint resolution = (uint)_Resolution;
 
-    if (cornerA.y == cornerB.y && cornerA.z == cornerB.z)
-    {
-        int3 p = min(cornerA, cornerB);
+  if (cornerA.y == cornerB.y && cornerA.z == cornerB.z)
+  {
+    int3 p = min(cornerA, cornerB);
 
-        return p.x
-             + p.y * resolution
-             + p.z * resolution * (resolution + 1);
-    }
+    return p.x + p.y * resolution + p.z * resolution * (resolution + 1);
+  }
 
-    if (cornerA.x == cornerB.x && cornerA.z == cornerB.z)
-    {
-        int3 p = min(cornerA, cornerB);
+  if (cornerA.x == cornerB.x && cornerA.z == cornerB.z)
+  {
+      int3 p = min(cornerA, cornerB);
 
-        uint offset = resolution * (resolution + 1) * (resolution + 1);
+      uint offset = resolution * (resolution + 1) * (resolution + 1);
 
-        return offset
-             + p.x
-             + p.y * (resolution + 1)
-             + p.z * resolution * (resolution + 1);
-    }
+      return offset + p.x + p.y * (resolution + 1) + p.z * resolution * (resolution + 1);
+  }
 
-    if (cornerA.x == cornerB.x && cornerA.y == cornerB.y)
-    {
-        int3 p = min(cornerA, cornerB);
+  if (cornerA.x == cornerB.x && cornerA.y == cornerB.y)
+  {
+      int3 p = min(cornerA, cornerB);
 
-        uint offset = 2 * resolution * (resolution + 1) * (resolution + 1);
+      uint offset = 2 * resolution * (resolution + 1) * (resolution + 1);
 
-        return offset
-             + p.x
-             + p.y * (resolution + 1)
-             + p.z * (resolution + 1) * (resolution + 1);
-    }
+      return offset + p.x + p.y * (resolution + 1) + p.z * (resolution + 1) * (resolution + 1);
+  }
 
-    return 0xFFFFFFFF;
+  return 0xFFFFFFFF;
 }
 
-int GetOrCreateVertex(uint edgeIndex, float3 position)
+int GetOrCreateVertex(uint edgeIndex, float3 position, uint chunkIndex, uint vertexOffset)
 {
-    uint existingIndex = _EdgeToVertex[edgeIndex];
+  uint edgeTableOffset = 3 * (uint)_Resolution * ((uint)_Resolution + 1) * ((uint)_Resolution + 1) * chunkIndex;
+  uint existingIndex = _EdgeToVertex[edgeTableOffset + edgeIndex];
+  
+  if (existingIndex != 0xFFFFFFFFu) //TODO: possible race condition
+    return existingIndex;
 
-    if (existingIndex != 0xFFFFFFFFu)
-        return existingIndex;
+  uint newIndex;
+  InterlockedAdd(_VertexCounts[chunkIndex], 1, newIndex);
+  newIndex += vertexOffset;
 
-    uint newIndex;
-    InterlockedAdd(_Counters[0], 1, newIndex);
+  uint originalValue;
 
-    uint originalValue;
+  InterlockedCompareExchange(
+      _EdgeToVertex[edgeTableOffset + edgeIndex],
+      0xFFFFFFFFu,
+      newIndex,
+      originalValue
+  );
 
-    InterlockedCompareExchange(
-        _EdgeToVertex[edgeIndex],
-        0xFFFFFFFFu,
-        newIndex,
-        originalValue
-    );
+  if (originalValue == 0xFFFFFFFFu)
+  {
+    Vertex newVertex = {
+      position, float3(1, 1, 1) //TODO: normals
+    };
+    
+    
+    _Vertices[newIndex] = newVertex; 
+    return newIndex;
+  }
 
-    if (originalValue == 0xFFFFFFFFu)
-    {
-      Vertex newVertex = {
-        position, float3(1, 1, 1) //TODO: normals
-      };
-        _Vertices[newIndex] = newVertex;
-        return newIndex;
-    }
-
-    return originalValue;
+  return originalValue;
 }
 
 inline void AddTriangle(
-    float3 pos1, uint edge1,
-    float3 pos2, uint edge2,
-    float3 pos3, uint edge3)
+    uint edge1, 
+    uint edge2,
+    uint edge3, float3 pos1, float3 pos2, float3 pos3, uint chunkIndex)
 {
-    uint index1 = GetOrCreateVertex(edge1, pos1);
-    uint index2 = GetOrCreateVertex(edge2, pos2);
-    uint index3 = GetOrCreateVertex(edge3, pos3);
+  ChunkDataInfo info = _Infos[chunkIndex];
+  
+  uint vertexOffset = info.vertexOffset;
+  
+  uint index1 = GetOrCreateVertex(edge1, pos1, chunkIndex, vertexOffset);
+  uint index2 = GetOrCreateVertex(edge2, pos2, chunkIndex, vertexOffset);
+  uint index3 = GetOrCreateVertex(edge3, pos3, chunkIndex, vertexOffset);
 
-    uint offset;
-    InterlockedAdd(_Counters[1], 3, offset);
+  uint offset;
+  InterlockedAdd(_IndexCounts[chunkIndex], 3, offset);
+  offset += info.indexOffset;
 
-    _Indices[offset] = index1;
-    _Indices[offset+1] = index2;
-    _Indices[offset+2] = index3;
+  _Indices[offset] = index1;
+  _Indices[offset+1] = index2;
+  _Indices[offset+2] = index3;
 }
 
 struct Corner {
@@ -204,23 +197,23 @@ struct VertexVal {
   uint edge;
 };
 
-void GenerateCell(uint3 cell, Morton128 morton) {
+void GenerateCell(uint3 cell, Morton128 morton, uint chunkIndex) {
   uint resolution = (uint)_Resolution;
   float isoLevel = _IsoLevel;
 
   Chunk chunk = ChunkFromMorton(morton);
   float3 size = (chunk.size / resolution);
   
-  float d0 = densityAt(cell);
-  float d1 = densityAt(cell + int3(1, 0, 0));
-  float d2 = densityAt(cell + int3(0, 1, 0));
-  float d3 = densityAt(cell + int3(1, 1, 0));
-  float d4 = densityAt(cell + int3(0, 0, 1));
-  float d5 = densityAt(cell + int3(1, 0, 1));
-  float d6 = densityAt(cell + int3(0, 1, 1));
-  float d7 = densityAt(cell + int3(1, 1, 1));
+  float d0 = densityAt(cell, chunkIndex);
+  float d1 = densityAt(cell + int3(1, 0, 0), chunkIndex);
+  float d2 = densityAt(cell + int3(0, 1, 0), chunkIndex);
+  float d3 = densityAt(cell + int3(1, 1, 0), chunkIndex);
+  float d4 = densityAt(cell + int3(0, 0, 1), chunkIndex);
+  float d5 = densityAt(cell + int3(1, 0, 1), chunkIndex);
+  float d6 = densityAt(cell + int3(0, 1, 1), chunkIndex);
+  float d7 = densityAt(cell + int3(1, 1, 1), chunkIndex);
 
-  int cubeIndex = GetMcCubeIndexAt(cell, d0, d1, d2, d3, d4, d5, d6, d7, isoLevel);
+  int cubeIndex = GetMcCubeIndexAt(d0, d1, d2, d3, d4, d5, d6, d7, isoLevel);
   if (cubeIndex == 255 || cubeIndex == 0) return;
 
   Corner corners[8] = {
@@ -278,23 +271,17 @@ void GenerateCell(uint3 cell, Morton128 morton) {
       continue;
     }
 
-    int vInfoA = _RegularVertexData[vDataOffset + internalA];
-    int vInfoB = _RegularVertexData[vDataOffset + internalB];
-    int vInfoC = _RegularVertexData[vDataOffset + internalC];
-
-
 
     AddTriangle(
-        vertexVals[internalA].pos, vertexVals[internalA].edge,
-        vertexVals[internalC].pos, vertexVals[internalC].edge, // a, c, b (if you do a b c the winding order is incorrect and the wrong faces are being culled)
-        vertexVals[internalB].pos, vertexVals[internalB].edge
+        vertexVals[internalA].edge, vertexVals[internalC].edge,
+        vertexVals[internalB].edge, vertexVals[internalA].pos, vertexVals[internalC].pos, vertexVals[internalB].pos, chunkIndex
     );
   }
 
 }
 
 [numthreads(4, 4, 4)]
-void GenerateTestCube(
+void GenerateMesh(
     uint3 groupId : SV_GroupID,
     uint3 threadId : SV_GroupThreadID)
 {
@@ -320,6 +307,6 @@ void GenerateTestCube(
 
 
   if (any(id >= (uint)_Resolution)) return;
-  GenerateCell(id, morton);
+  GenerateCell(id, morton, chunkIndex);
 }
 

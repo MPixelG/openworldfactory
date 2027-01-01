@@ -1,0 +1,267 @@
+#pragma kernel CalculateVertexCounts
+
+#include "MortonHelpers.hlsl"
+#include "ChunkHelpers.hlsl"
+
+struct RegularCellData
+{
+  uint geometryCounts;
+  uint vertexIndex[15];
+};
+
+/*struct TransitionCellData
+{
+  uint geometryCounts;
+  uint vertexIndex[36];
+};*/
+
+StructuredBuffer<uint> _RegularCellClass;
+StructuredBuffer<RegularCellData> _RegularCellData;
+StructuredBuffer<uint> _RegularVertexData;
+
+//StructuredBuffer<uint> _TransitionCellClass;
+//StructuredBuffer<uint> _TransitionCornerData;
+//StructuredBuffer<uint> _TransitionVertexData;
+//StructuredBuffer<TransitionCellData> _TransitionCellData;
+
+
+float _IsoLevel;
+
+RWStructuredBuffer<uint> _EdgeToVertex;
+
+
+RWStructuredBuffer<float> _Densities;
+
+
+
+
+
+
+
+inline float densityAt(int3 pos, uint chunkIndex) {
+  uint samples = (uint)_Resolution + 1;
+  uint index = pos.x + pos.y * samples + pos.z * samples * samples;
+  return _Densities[index + chunkIndex*samples*samples*samples];
+}
+/// <summary>
+/// TODO summary
+/// </summary>>
+/// <param name="pos">the grid position of the cube in the given grid</param>
+/// <param name="grid">the field that contains the density data</param>
+/// <param name="isoLevel">the given isoLevel for the algorithm</param>
+/// <returns>an 8-bit index for a unique variation of a cube</returns>
+int GetMcCubeIndexAt(float d0, float d1, float d2, float d3, float d4, float d5, float d6, float d7, float isoLevel) 
+{
+  int cubeIndex = 0;
+
+  if (d0 > isoLevel) cubeIndex |= 1; // the |= operator sets every bit that is set in the right operand to 1 in the left operand also to 1.   
+                                      // so if the left number (cubeIndex) is 0b11001000 and the right one (the mask, lets say 4) is 0b00000100 the result of that operation would be 0b11001100
+  if (d1 > isoLevel) cubeIndex |= 2;
+  if (d2 > isoLevel) cubeIndex |= 4;
+  if (d3 > isoLevel) cubeIndex |= 8;
+  if (d4 > isoLevel) cubeIndex |= 16;
+  if (d5 > isoLevel) cubeIndex |= 32;
+  if (d6 > isoLevel) cubeIndex |= 64;
+  if (d7 > isoLevel) cubeIndex |= 128;
+
+  return cubeIndex;
+}
+
+
+float3 VertexInterp(float isoLevel, int3 p1, int3 p2, float valP1, float valP2, float CellSize)
+{
+  float3 p;
+
+  if (abs(isoLevel - valP1) < 0.00001)
+    return float3(p1.x, p1.y, p1.z) * CellSize;
+  if (abs(isoLevel - valP2) < 0.00001)
+    return float3(p2.x, p2.y, p2.z) * CellSize;
+  if (abs(valP1 - valP2) < 0.00001)
+    return float3(p1.x, p1.y, p1.z) * CellSize;
+
+  float mu = (isoLevel - valP1) / (valP2 - valP1);
+  p.x = p1.x + mu * (p2.x - p1.x);
+  p.y = p1.y + mu * (p2.y - p1.y);
+  p.z = p1.z + mu * (p2.z - p1.z);
+
+  return p * CellSize;
+}
+
+
+uint GetEdgeIndex(int3 cornerA, int3 cornerB)
+{
+    uint resolution = (uint)_Resolution;
+
+    if (cornerA.y == cornerB.y && cornerA.z == cornerB.z)
+    {
+        int3 p = min(cornerA, cornerB);
+
+        return p.x
+             + p.y * resolution
+             + p.z * resolution * (resolution + 1);
+    }
+
+    if (cornerA.x == cornerB.x && cornerA.z == cornerB.z)
+    {
+        int3 p = min(cornerA, cornerB);
+
+        uint offset = resolution * (resolution + 1) * (resolution + 1);
+
+        return offset
+             + p.x
+             + p.y * (resolution + 1)
+             + p.z * resolution * (resolution + 1);
+    }
+
+    if (cornerA.x == cornerB.x && cornerA.y == cornerB.y)
+    {
+        int3 p = min(cornerA, cornerB);
+
+        uint offset = 2 * resolution * (resolution + 1) * (resolution + 1);
+
+        return offset
+             + p.x
+             + p.y * (resolution + 1)
+             + p.z * (resolution + 1) * (resolution + 1);
+    }
+
+    return 0xFFFFFFFF;
+}
+
+void CountVertex(uint edgeIndex, uint chunkIndex)
+{
+    uint originalValue;
+    
+    uint edgesPerChunk = 3 * (uint)_Resolution
+    * ((uint)_Resolution + 1)
+    * ((uint)_Resolution + 1);
+
+    InterlockedCompareExchange(
+        _EdgeToVertex[edgeIndex + chunkIndex * edgesPerChunk],
+        0xFFFFFFFFu,
+        0u,
+        originalValue
+    );
+
+    if (originalValue == 0xFFFFFFFFu)
+    {
+        InterlockedAdd(_VertexCounts[chunkIndex], 1);
+    }
+}
+
+inline void AddTriangle(
+    uint edge1,
+    uint edge2,
+    uint edge3, uint chunkIndex)
+{
+    CountVertex(edge1, chunkIndex);
+    CountVertex(edge2, chunkIndex);
+    CountVertex(edge3, chunkIndex);
+    InterlockedAdd(_IndexCounts[chunkIndex], 3);
+}
+
+struct Corner {
+  int3 pos;
+};
+
+void GenerateCell(uint3 cell, uint chunkIndex) {
+  float isoLevel = _IsoLevel;
+    
+  float d0 = densityAt(cell, chunkIndex);
+  float d1 = densityAt(cell + int3(1, 0, 0), chunkIndex);
+  float d2 = densityAt(cell + int3(0, 1, 0), chunkIndex);
+  float d3 = densityAt(cell + int3(1, 1, 0), chunkIndex);
+  float d4 = densityAt(cell + int3(0, 0, 1), chunkIndex);
+  float d5 = densityAt(cell + int3(1, 0, 1), chunkIndex);
+  float d6 = densityAt(cell + int3(0, 1, 1), chunkIndex);
+  float d7 = densityAt(cell + int3(1, 1, 1), chunkIndex);
+
+  int cubeIndex = GetMcCubeIndexAt(d0, d1, d2, d3, d4, d5, d6, d7, isoLevel);
+  if (cubeIndex == 255 || cubeIndex == 0) return;
+
+  Corner corners[8] = {
+    {cell},
+    {cell + int3(1, 0, 0)},
+    {cell + int3(0, 1, 0)},
+    {cell + int3(1, 1, 0)},
+    {cell + int3(0, 0, 1)},
+    {cell + int3(1, 0, 1)},
+    {cell + int3(0, 1, 1)},
+    {cell + int3(1, 1, 1)},
+  };
+
+
+  uint cellClass = _RegularCellClass[cubeIndex];
+  RegularCellData cellData = _RegularCellData[cellClass];
+
+  int triangleCount = cellData.geometryCounts & 0x0F;
+  int vertexCount = cellData.geometryCounts >> 4;
+
+  if (triangleCount == 0) return;
+
+  uint edges[12];
+
+  int vDataOffset = cubeIndex * 12;
+
+  for (int i = 0; i < vertexCount && i < 12; i++)
+  {
+    uint vInfo = _RegularVertexData[vDataOffset + i];
+
+    uint cornerA = (vInfo >> 4) & 0x0F;
+    uint cornerB = vInfo & 0x0F;
+
+    Corner ca = corners[cornerA];
+    Corner cb = corners[cornerB];
+
+    edges[i] = GetEdgeIndex(ca.pos, cb.pos);
+  }
+
+
+  for (int i = 0; i < triangleCount * 3 && i < 150; i += 3)
+  {
+    int internalA = cellData.vertexIndex[i];
+    int internalB = cellData.vertexIndex[i + 1];
+    int internalC = cellData.vertexIndex[i + 2];
+
+    if (internalA >= vertexCount ||
+        internalB >= vertexCount ||
+        internalC >= vertexCount)
+    {
+      continue;
+    }
+
+    AddTriangle(
+        edges[internalA], edges[internalC],
+        edges[internalB], chunkIndex
+    );
+  }
+
+}
+
+[numthreads(4, 4, 4)]
+void CalculateVertexCounts(
+    uint3 groupId : SV_GroupID,
+    uint3 threadId : SV_GroupThreadID)
+{
+  uint groupsPerDimension = _GroupsPerDimension;
+
+  uint groupsPerChunk = groupsPerDimension
+                      * groupsPerDimension
+                      * groupsPerDimension;
+
+  uint chunkIndex = groupId.x / groupsPerChunk;
+
+  uint localGroupIndex = groupId.x % groupsPerChunk;
+
+  uint3 localGroupId = uint3(
+      localGroupIndex % groupsPerDimension,
+      (localGroupIndex / groupsPerDimension) % groupsPerDimension,
+      localGroupIndex / (groupsPerDimension * groupsPerDimension)
+  );
+
+  uint3 id = localGroupId * 4 + threadId;
+
+  if (any(id >= (uint)_Resolution)) return;
+  GenerateCell(id, chunkIndex);
+}
+
