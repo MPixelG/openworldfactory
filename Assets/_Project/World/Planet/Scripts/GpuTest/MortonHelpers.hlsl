@@ -132,12 +132,27 @@ uint CompactBits10(uint x)
   return x;
 }
 
-uint CompactBits128(Morton128 m)
+
+// schrödingers function
+uint CompactBits128(Morton128 m) // please dont touch this function
 {
   uint p0 = CompactBits10(m.w0 & 0x3FFFFFFF);
-  uint p1 = CompactBits10((m.w0 >> 30) | ((m.w1 & 0x0FFFFFFF) << 2));
-  uint p2 = CompactBits10((m.w1 >> 28) | ((m.w2 & 0x03FFFFFF) << 4));
-  uint p3 = CompactBits10((m.w2 >> 26) & 0x3F);
+
+  uint p1 = CompactBits10(
+      (m.w0 >> 30) |
+      ((m.w1 & 0x0FFFFFFF) << 2)
+  );
+
+  uint p2 = CompactBits10(
+      (m.w1 >> 28) |
+      ((m.w2 & 0x03FFFFFF) << 4)
+  );
+
+  uint p3 = CompactBits10(
+      (m.w2 >> 26) |
+      ((m.w3 & 0x00FFFFFF) << 6)
+  );
+
   return p0 | (p1 << 10) | (p2 << 20) | (p3 << 30);
 }
 

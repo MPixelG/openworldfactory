@@ -70,6 +70,7 @@ namespace _Project.World.Planet.Scripts.MarchingCubes.MeshGeneration
     {
       _tables.EnsureInitialized();
       int materialCount = System.Enum.GetValues(typeof(VoxelMaterial)).Length;
+
       BurstMeshGeneratorJob2 job = new BurstMeshGeneratorJob2()
       {
         IsoLevel = 0.5f,

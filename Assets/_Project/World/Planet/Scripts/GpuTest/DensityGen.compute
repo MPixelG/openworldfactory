@@ -1,5 +1,6 @@
 #pragma kernel GenerateDensity
 
+#include "ChunkHelpers.hlsl"
 
 // AI GENERATED FOR TESTING 
 
@@ -10,9 +11,6 @@ struct Voxel
 };
 
 RWStructuredBuffer<float> _Densities;
-int _Resolution;
-float3 _Min;
-float3 _Max;
 float _Radius;
 float _Seed;
 
@@ -158,16 +156,40 @@ float ExpensiveWorldGen(float3 p, int octaves, int layers)
 }
 
 [numthreads(4, 4, 4)]
-void GenerateDensity(uint3 id : SV_DispatchThreadID)
+void GenerateDensity(
+    uint3 groupId : SV_GroupID,
+    uint3 threadId : SV_GroupThreadID)
 {
+    uint groupsPerDimension = _GroupsPerDimension;
+
+    uint groupsPerChunk = groupsPerDimension
+                        * groupsPerDimension
+                        * groupsPerDimension;
+
+    uint chunkIndex = groupId.x / groupsPerChunk;
+
+    uint localGroupIndex = groupId.x % groupsPerChunk;
+
+    uint3 localGroupId = uint3(
+        localGroupIndex % groupsPerDimension,
+        (localGroupIndex / groupsPerDimension) % groupsPerDimension,
+        localGroupIndex / (groupsPerDimension * groupsPerDimension)
+    );
+
+    uint3 id = localGroupId * 4 + threadId;
+
+    Morton128 morton = _Chunks[chunkIndex];
+    Chunk chunk = ChunkFromMorton(morton);
+
+
     uint res = (uint)_Resolution;
     uint samples = res + 1; // corners of res^3 cells need res+1 samples per axis
     if (any(id >= samples)) return;
 
     float3 t = (float3)id / max((float)res, 1.0);
-    float3 worldPos = lerp(_Min, _Max, t);
+    float3 worldPos = chunk.localPos + (chunk.size * t); //TODO: 10 is tmp
 
-    float3 p = worldPos * 100.0;
+    float3 p = worldPos * 1800.0;
 
     float density = ExpensiveWorldGen(p, _Octaves, _WorkLayers);
 
@@ -175,6 +197,12 @@ void GenerateDensity(uint3 id : SV_DispatchThreadID)
     v.density = density;
     v.material = density > 0.0 ? 1u : 0u;
 
-    uint index = id.x + id.y * samples + id.z * samples * samples;
+    uint samplesPerChunk = samples * samples * samples;
+
+    uint index = chunkIndex * samplesPerChunk
+              + id.x
+              + id.y * samples
+              + id.z * samples * samples;
+
     _Densities[index] = v.density;
 }

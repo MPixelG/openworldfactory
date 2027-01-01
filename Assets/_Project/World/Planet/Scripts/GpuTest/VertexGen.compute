@@ -1,6 +1,7 @@
 #pragma kernel GenerateTestCube
 
 #include "MortonHelpers.hlsl"
+#include "ChunkHelpers.hlsl"
 
 struct RegularCellData
 {
@@ -24,50 +25,37 @@ StructuredBuffer<uint> _RegularVertexData;
 //StructuredBuffer<TransitionCellData> _TransitionCellData;
 
 
-float _Scale;
-int _Resolution;
 float _IsoLevel;
 
+RWStructuredBuffer<uint> _EdgeToVertex;
 
-struct Vertex 
-{
-  float3 localPos;
-  float3 normal;
-};
 
 RWStructuredBuffer<float> _Densities;
 
 
-RWStructuredBuffer<Vertex> _Vertices;
-RWStructuredBuffer<uint> _Indices;
 
-RWStructuredBuffer<uint> _EdgeToVertex;
-RWStructuredBuffer<uint> _Counters; // [0] is for vertices and [1] is for indices
-
-struct Chunk
+struct ChunkDataInfo 
 {
-  float3 localPos;
-  float3 size;
+  uint vertexOffset;
+  uint vertexSize;
+  uint indexOffset;
+  uint indexSize;
+  Morton128 morton;
 };
 
 
 
-Chunk ChunkFromMorton(Morton128 morton) {
-  uint depth = GetDepth(morton);
-  float sizeSingle = (1.0 / exp2((float)depth)) * _Scale;
-  float3 startCoord = (float3)DecodeToCoord(morton) * sizeSingle;
-  float3 size = float3(sizeSingle, sizeSingle, sizeSingle);
+RWStructuredBuffer<ChunkDataInfo> _Infos;
 
-  Chunk output = {startCoord, size};
-  return output;
-}
 
-float densityAt(int3 pos) {
+
+
+
+inline float densityAt(int3 pos) {
   uint resolution = (uint)_Resolution + 1;
   uint index = pos.x + pos.y * resolution + pos.z * resolution * resolution;
   return _Densities[index];
 }
-
 /// <summary>
 /// TODO summary
 /// </summary>>
@@ -190,7 +178,7 @@ int GetOrCreateVertex(uint edgeIndex, float3 position)
     return originalValue;
 }
 
-void AddTriangle(
+inline void AddTriangle(
     float3 pos1, uint edge1,
     float3 pos2, uint edge2,
     float3 pos3, uint edge3)
@@ -269,7 +257,7 @@ void GenerateCell(uint3 cell, Morton128 morton) {
     Corner ca = corners[cornerA];
     Corner cb = corners[cornerB];
 
-    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + chunk.localPos;
+    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + (chunk.localPos * _Scale);
 
 
     vertexVals[i].edge = GetEdgeIndex(ca.pos, cb.pos);
@@ -306,8 +294,32 @@ void GenerateCell(uint3 cell, Morton128 morton) {
 }
 
 [numthreads(4, 4, 4)]
-void GenerateTestCube(uint3 id : SV_DispatchThreadID)
+void GenerateTestCube(
+    uint3 groupId : SV_GroupID,
+    uint3 threadId : SV_GroupThreadID)
 {
+  uint groupsPerDimension = _GroupsPerDimension;
+
+  uint groupsPerChunk = groupsPerDimension
+                      * groupsPerDimension
+                      * groupsPerDimension;
+
+  uint chunkIndex = groupId.x / groupsPerChunk;
+
+  uint localGroupIndex = groupId.x % groupsPerChunk;
+
+  uint3 localGroupId = uint3(
+      localGroupIndex % groupsPerDimension,
+      (localGroupIndex / groupsPerDimension) % groupsPerDimension,
+      localGroupIndex / (groupsPerDimension * groupsPerDimension)
+  );
+
+  uint3 id = localGroupId * 4 + threadId;
+
+  Morton128 morton = _Chunks[chunkIndex];
+
+
   if (any(id >= (uint)_Resolution)) return;
-  GenerateCell(id, EncodeToMorton(int3(0, 0, 0), 0));
+  GenerateCell(id, morton);
 }
+

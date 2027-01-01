@@ -1,11 +1,11 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using _Project.World.Atmosphere.Shader;
+using _Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.UIElements;
 using Debug = UnityEngine.Debug;
 
 namespace _Project.World.Planet.Scripts.GpuTest
@@ -58,6 +58,9 @@ namespace _Project.World.Planet.Scripts.GpuTest
 
     private GraphicsBuffer _edgeToVertex;
     private GraphicsBuffer _counters;
+
+
+    private GraphicsBuffer _chunks;
 
     private void OnEnable()
     {
@@ -120,6 +123,8 @@ namespace _Project.World.Planet.Scripts.GpuTest
       int edgeCount = (int)edgeCountL;
       int maxIndexCount = (int)maxIndexCountL;
 
+      int chunkCount = 1; //TODO: DYNAMIC;
+
       _voxels = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
           count,
@@ -140,7 +145,7 @@ namespace _Project.World.Planet.Scripts.GpuTest
 
       _densities = new GraphicsBuffer(
           GraphicsBuffer.Target.Structured,
-          densityCount,
+          densityCount * chunkCount,
           sizeof(float));
 
       _mcRegularCellClass = new GraphicsBuffer(
@@ -166,7 +171,6 @@ namespace _Project.World.Planet.Scripts.GpuTest
           GraphicsBuffer.Target.Structured,
           edgeCount,
           sizeof(uint));
-
       _edgeInit = new uint[edgeCount];
       for (int i = 0; i < edgeCount; i++)
         _edgeInit[i] = 0xFFFFFFFFu;
@@ -175,6 +179,11 @@ namespace _Project.World.Planet.Scripts.GpuTest
           GraphicsBuffer.Target.Structured,
           2,
           sizeof(uint));
+
+      _chunks = new GraphicsBuffer(
+          GraphicsBuffer.Target.Structured,
+          chunkCount,
+          Marshal.SizeOf<Morton128>());
 
       _allocatedResolution = res;
     }
@@ -194,6 +203,7 @@ namespace _Project.World.Planet.Scripts.GpuTest
       _mcRegularVertexData?.Dispose();
       _edgeToVertex?.Dispose();
       _counters?.Dispose();
+      _chunks?.Dispose();
       _vertices = null;
       _indices = null;
       _voxels = null;
@@ -203,6 +213,7 @@ namespace _Project.World.Planet.Scripts.GpuTest
       _mcRegularVertexData = null;
       _edgeToVertex = null;
       _counters = null;
+      _chunks = null;
 
       if (_result.IsCreated) _result.Dispose();
     }
@@ -249,6 +260,12 @@ namespace _Project.World.Planet.Scripts.GpuTest
     [ContextMenu("Test Vertices")]
     private void TestVertices()
     {
+      TestVertices(new Morton128[] {
+        new int3(1, 0, 0).EncodeToMorton(2),
+      });
+    }
+    private void TestVertices(Morton128[] chunks)
+    {
       if (vertexCompute == null || densityCompute == null)
       {
         Debug.LogError("Vertex test is not set up correctly");
@@ -263,23 +280,44 @@ namespace _Project.World.Planet.Scripts.GpuTest
         _material.SetBuffer("_Vertices", _vertices);
       }
 
+      int chunkCount = 1;
+
+      int samples = resolution + 1;
+      int samplesPerChunk = samples * samples * samples;
+
+      int groupsPerDimension = Mathf.CeilToInt(samples / 4f);
+      int groupsPerChunk = groupsPerDimension * groupsPerDimension * groupsPerDimension;
+
+      int totalGroups = chunkCount * groupsPerChunk;
+      int totalDensityCount = chunkCount * samplesPerChunk;
+
+
+      _chunks.SetData(chunks);
+
+
       Stopwatch stopwatch = new();
       stopwatch.Start();
 
-      int sampleCount = resolution + 1;
-      int densityGroups = (sampleCount + 3) / 4;
-
       densityCompute.SetBuffer(_densityKernel, "_Densities", _densities);
       densityCompute.SetInt("_Resolution", resolution);
-      densityCompute.SetFloats("_Min", 0.0f, 0.0f, 0.0f);
-      // With Max = 1 the density is negative everywhere at seed 10, so no
-      // iso surface exists. 20 spans enough terrain to cross iso level 0.
-      densityCompute.SetFloats("_Max", 20.0f, 20.0f, 20.0f);
+      densityCompute.SetFloat("_Scale", 1f);
       densityCompute.SetFloats("_Radius", 10.0f);
       densityCompute.SetInt("_Seed", 10);
       densityCompute.SetInt("_Octaves", workOctaves);
       densityCompute.SetInt("_WorkLayers", workLayers);
-      densityCompute.Dispatch(_densityKernel, densityGroups, densityGroups, densityGroups);
+
+      densityCompute.SetBuffer(_densityKernel, "_Chunks", _chunks);
+
+      densityCompute.SetInt("_GroupsPerDimension", groupsPerDimension);
+
+
+      densityCompute.Dispatch(
+          _densityKernel,
+          totalGroups,
+          1,
+          1
+      );
+
 
       _edgeToVertex.SetData(_edgeInit);
       _counters.SetData(_counterInit);
@@ -293,6 +331,7 @@ namespace _Project.World.Planet.Scripts.GpuTest
       vertexCompute.SetFloat("_IsoLevel", 0f);
 
 
+      vertexCompute.SetBuffer(_vertexKernel, "_Chunks", _chunks);
 
 
       vertexCompute.SetBuffer(_vertexKernel, "_RegularCellClass", _mcRegularCellClass);
@@ -302,8 +341,9 @@ namespace _Project.World.Planet.Scripts.GpuTest
       vertexCompute.SetBuffer(_vertexKernel, "_EdgeToVertex", _edgeToVertex);
       vertexCompute.SetBuffer(_vertexKernel, "_Counters", _counters);
 
-      int cellGroups = (resolution + 3) / 4;
-      vertexCompute.Dispatch(_vertexKernel, cellGroups, cellGroups, cellGroups);
+      vertexCompute.SetInt("_GroupsPerDimension", groupsPerDimension);
+
+      vertexCompute.Dispatch(_vertexKernel, chunkCount * groupsPerChunk, 1, 1);
 
       uint[] counters = new uint[2];
       _counters.GetData(counters);
@@ -320,6 +360,7 @@ namespace _Project.World.Planet.Scripts.GpuTest
       _currentIndexCount = indexCount;
       _testReady = indexCount > 0;
 
+
       Debug.Log($"Marching cubes dispatched in {stopwatch.Elapsed.TotalMilliseconds:F3} ms " +
                 $"({vertexCount} vertices, {indexCount} indices, {indexCount / 3} triangles)");
 
@@ -330,6 +371,9 @@ namespace _Project.World.Planet.Scripts.GpuTest
       UnityEditor.SceneView.RepaintAll();
 #endif
     }
+
+
+
 
     private void DrawTestMesh()
     {
