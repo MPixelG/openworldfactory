@@ -168,7 +168,7 @@ $(function(){initNavTree('MortonCodeHelper_8cs_source.html','',''); });
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      <span class="keywordtype">int</span> highestBitIndex = morton.High != 0 ? 127 - math.lzcnt(morton.High) : 63 - math.lzcnt(morton.Low);</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      Morton128 mask = highestBitIndex &lt; 64 ? <span class="keyword">new</span> Morton128((1ul &lt;&lt; highestBitIndex) - 1ul, 0) : new Morton128(0, (1ul &lt;&lt; highestBitIndex) - 1ul); <span class="comment">// a mask that sets all bits below that sentinel bit to 1 and all bits above to 0</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      Morton128 mask = highestBitIndex &lt; 64 ? <span class="keyword">new</span> Morton128((1ul &lt;&lt; highestBitIndex) - 1ul, 0) : new Morton128(0, (1ul &lt;&lt; (highestBitIndex - 64)) - 1ul); <span class="comment">// a mask that sets all bits below that sentinel bit to 1 and all bits above to 0</span></div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>      Morton128 rawMorton = <span class="keyword">new</span> Morton128(morton.Low, morton.High) &amp; mask;</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>

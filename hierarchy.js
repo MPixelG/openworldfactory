@@ -53,6 +53,8 @@ var hierarchy =
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Unity.PlanetConfig", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Unity_1_1PlanetConfig.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.PlanetManager", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1PlanetManager.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.RegularCellData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1RegularCellData.html", null ],
+    [ "_Project.World.Atmosphere.Shader.TablesGpu.RegularCellDataGpu", "struct__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu_1_1RegularCellDataGpu.html", null ],
+    [ "_Project.World.Atmosphere.Shader.TablesGpu.RegularCellDataGpuOLD", "struct__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu_1_1RegularCellDataGpuOLD.html", null ],
     [ "_Project.World.Planet.Scripts.Chunking.OctreeChunkSystem.Core.OctreeBuilder.RunningJob", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1OctreeChunkSystem_1_1Core_1_1OctreeBuilder_1_1RunningJob.html", null ],
     [ "ScriptableObject", null, [
       [ "_Project.World.Atmosphere.Shader.AtmosphereSettings", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html", null ],
@@ -73,6 +75,7 @@ var hierarchy =
     [ "_Project.World.Ship.Generation.ShipTile", "struct__Project_1_1World_1_1Ship_1_1Generation_1_1ShipTile.html", null ],
     [ "_Project.World.Atmosphere.Shader.AtmospherePass.StarMapComputePassData", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass_1_1StarMapComputePassData.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.Tables", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1Tables.html", null ],
+    [ "_Project.World.Atmosphere.Shader.TablesGpu", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu.html", null ],
     [ "_Project.World.Planet.Scripts.Deprecated.TerrainFace", "class__Project_1_1World_1_1Planet_1_1Scripts_1_1Deprecated_1_1TerrainFace.html", null ],
     [ "_Project.World.Planet.Scripts.WorldGen.TerrainInfo", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1WorldGen_1_1TerrainInfo.html", null ],
     [ "_Project.World.Planet.Scripts.MarchingCubes.MeshGeneration.TransitionCellData", "struct__Project_1_1World_1_1Planet_1_1Scripts_1_1MarchingCubes_1_1MeshGeneration_1_1TransitionCellData.html", null ],

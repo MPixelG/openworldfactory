@@ -87,7 +87,8 @@ var annotated_dup =
             [ "AtmosphereController", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereController" ],
             [ "AtmosphereFeature", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereFeature.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereFeature" ],
             [ "AtmospherePass", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass" ],
-            [ "AtmosphereSettings", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings" ]
+            [ "AtmosphereSettings", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmosphereSettings" ],
+            [ "TablesGpu", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu.html", "class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1TablesGpu" ]
           ] ]
         ] ],
         [ "Ship", "namespace__Project_1_1World_1_1Ship.html", [
