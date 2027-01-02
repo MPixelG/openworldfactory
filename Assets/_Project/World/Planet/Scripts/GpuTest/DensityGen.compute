@@ -149,7 +149,7 @@ float ExpensiveWorldGen(float3 p, int octaves, int layers)
         }
 
         float cave = Fbm(p * 0.042 + fl * 13.7, max(octaves - 2, 1), 0.45);
-        acc += cave * 0.01;
+        //acc += cave * 0.01;
     }
 
     return acc;
@@ -166,7 +166,7 @@ void GenerateDensity(
                         * groupsPerDimension
                         * groupsPerDimension;
 
-    uint chunkIndex = groupId.x / groupsPerChunk;
+    uint chunkIndex = _ChunkOffset + groupId.x / groupsPerChunk;
 
     uint localGroupIndex = groupId.x % groupsPerChunk;
 
@@ -186,12 +186,16 @@ void GenerateDensity(
     uint samples = res + 3; // corners of res^3 cells need res+2 samples per axis
     if (any(id >= samples)) return;
 
-    float3 t = (float3)(id+int3(1, 1, 1)) / max((float)res, 1.0);
-    float3 worldPos = chunk.localPos + (chunk.size * t); //TODO: 10 is tmp
+    float3 t = (float3)((int3)id - int3(1, 1, 1)) / max((float)res, 1.0);
+    float3 worldPos = chunk.localPos + (chunk.size * t);
 
-    float3 p = worldPos * 1800.0;
+    float3 p = worldPos * 400;
 
-    float density = ExpensiveWorldGen(p, _Octaves, _WorkLayers);
+    float3 sphereCenter = float3(+0.5, +0.5, +0.5);
+
+    float sphere = distance(worldPos, sphereCenter) - _Radius;
+
+    float density = sphere + ExpensiveWorldGen(p, _Octaves, _WorkLayers)*2;
 
     Voxel v;
     v.density = density;

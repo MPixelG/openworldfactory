@@ -280,7 +280,7 @@ void GenerateCell(uint3 cell, Morton128 morton, uint chunkIndex) {
     Corner ca = corners[cornerA];
     Corner cb = corners[cornerB];
 
-    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + chunk.localPos;
+    vertexVals[i].pos = VertexInterp(isoLevel, ca.pos, cb.pos, ca.density, cb.density, size.x) + chunk.localPos;//*1.5;
 
 
     vertexVals[i].edge = GetEdgeIndex(ca.pos, cb.pos);
@@ -321,7 +321,7 @@ void GenerateMesh(
                       * groupsPerDimension
                       * groupsPerDimension;
 
-  uint chunkIndex = groupId.x / groupsPerChunk;
+  uint chunkIndex = _ChunkOffset + groupId.x / groupsPerChunk;
 
   uint localGroupIndex = groupId.x % groupsPerChunk;
 

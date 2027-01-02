@@ -247,7 +247,7 @@ void CalculateVertexCounts(
                       * groupsPerDimension
                       * groupsPerDimension;
 
-  uint chunkIndex = groupId.x / groupsPerChunk;
+  uint chunkIndex = _ChunkOffset + groupId.x / groupsPerChunk;
 
   uint localGroupIndex = groupId.x % groupsPerChunk;
 

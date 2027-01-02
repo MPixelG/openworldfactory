@@ -11,6 +11,7 @@ struct Vertex
 
 
 uint _GroupsPerDimension;
+uint _ChunkOffset;
 
 RWStructuredBuffer<Vertex> _Vertices;
 RWStructuredBuffer<uint> _Indices;

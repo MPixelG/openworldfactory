@@ -194,7 +194,7 @@ int3 DecodeToCoord(Morton128 morton)
   {
     Morton128 allOnes = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
     mask = bitshiftDownMorton(allOnes, 128 - (uint)highestBitIndex);
-  } // a mask that sets all bits below that sentinel bit to 1 and all bits above to 0
+  } // a mask that keeps all bits below that sentinel bit and sets all bits above to 0
 
   Morton128 rawMortonRaw = {morton.w0, morton.w1, morton.w2, morton.w3};
   Morton128 rawMorton = bitandMorton(rawMortonRaw, mask);
