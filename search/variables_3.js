@@ -31,5 +31,6 @@ var searchData=
   ['coord_28',['Coord',['../struct__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkChange.html#acac2241303ea93d7f1c861ed7e1003c6',1,'_Project.World.Planet.Scripts.Chunking.Core.ChunkChange.Coord'],['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1Chunking_1_1Core_1_1ChunkData.html#a43cfd4f6266cf9e5ebd00c23646d27a1',1,'_Project.World.Planet.Scripts.Chunking.Core.ChunkData.Coord']]],
   ['cs_5fresult_29',['CS_Result',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html#a05dc27c7640fe198d8e096aa7b0e5a40',1,'_Project::World::Atmosphere::Shader::AtmospherePass']]],
   ['cs_5fstarfrequency_30',['CS_StarFrequency',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html#a8eee54634f667cd9ec91aeafb3fbc573',1,'_Project::World::Atmosphere::Shader::AtmospherePass']]],
-  ['cs_5ftexturesize_31',['CS_TextureSize',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html#adc7007d2a96ccf0e4cd7d5f63a88dfcc',1,'_Project::World::Atmosphere::Shader::AtmospherePass']]]
+  ['cs_5ftexturesize_31',['CS_TextureSize',['../class__Project_1_1World_1_1Atmosphere_1_1Shader_1_1AtmospherePass.html#adc7007d2a96ccf0e4cd7d5f63a88dfcc',1,'_Project::World::Atmosphere::Shader::AtmospherePass']]],
+  ['currentlystoredchunks_32',['currentlyStoredChunks',['../class__Project_1_1World_1_1Planet_1_1Scripts_1_1GpuTest_1_1GpuManager.html#ab0aec8986b440a61aaccf26e96c8470f',1,'_Project::World::Planet::Scripts::GpuTest::GpuManager']]]
 ];
